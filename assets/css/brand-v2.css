@@ -1,0 +1,67 @@
+/* A version 2 brand pack's choices, for a site whose pack declares
+   contract: 2. The layout bundles this file after handbook.css only for
+   such a pack, and marks <html> with data-brand-contract="2" and the pack's
+   material, so a site on a version 1 pack is built exactly as before
+   (testdata/check-v1-output.sh). Sites stay light and keep the Handbook
+   layout: the derived dark colours wait behind data-brand-dark, which the
+   layout never sets, and the tab bar and sheets belong to apps.
+
+   The pill rule holds here as in apps: nothing is rounded beyond a quarter
+   of its height, so a control is at least the pack's control height and
+   anything short or able to wrap takes the small corner. */
+
+[data-brand-contract="2"] {
+  --text-xs: var(--brand-text-xs);
+  --text-sm: var(--brand-text-sm);
+  --text-body: var(--brand-text-body);
+  --text-lg: var(--brand-text-lg);
+  --text-xl: var(--brand-text-xl);
+  --radius-s: var(--brand-radius-s);
+  --radius-m: var(--brand-radius-m);
+  --radius-l: var(--brand-radius-l);
+  --hb-motion: var(--brand-dur-fast);
+  /* The theme's own stacks, where a Hextra element names them. */
+  --hx-font-sans: var(--brand-font-body);
+  --hx-default-font-family: var(--brand-font-body);
+}
+
+/* Titles in the pack's face, weight and tracking. */
+[data-brand-contract="2"] .hb h1, [data-brand-contract="2"] .hb h2,
+[data-brand-contract="2"] .hb h3, [data-brand-contract="2"] .hb h4,
+[data-brand-contract="2"] .hb-home, [data-brand-contract="2"] .hb-card-title,
+[data-brand-contract="2"] .hb-toc-title, [data-brand-contract="2"] .hb-menu-title {
+  font-weight: var(--brand-heading-weight);
+  letter-spacing: var(--brand-heading-tracking);
+}
+
+/* Controls are the pack's height, and short things take the small corner. */
+[data-brand-contract="2"] .hb-search-input,
+[data-brand-contract="2"] .hb-menu-button, [data-brand-contract="2"] .hb-menu-close,
+[data-brand-contract="2"] .hb-top { min-height: max(44px, var(--brand-control-h)); box-sizing: border-box; }
+[data-brand-contract="2"] .hb-recent a, [data-brand-contract="2"] .hb-saved-note,
+[data-brand-contract="2"] .hb-fact-icon, [data-brand-contract="2"] .hb-toast { border-radius: var(--radius-s); }
+[data-brand-contract="2"] .hb-hero-rule { border-radius: 0; }
+/* A card is never shorter than four times its corner, the height the
+   contract's layer cap assumes for a one-line card. */
+[data-brand-contract="2"] .hb-card a, [data-brand-contract="2"] .hb-section-card > a { min-height: calc(var(--radius-l) * 4); }
+/* The page's actions are text, but each is a full target. */
+[data-brand-contract="2"] .hb-actions button, [data-brand-contract="2"] .hb-actions a { padding-block: var(--space-2); }
+
+/* Layers (and glass, which a site draws as layers): the page and its cards
+   are surfaces on the ground, edged in the pack's border. */
+[data-material="layers"] .hb-main, [data-material="glass"] .hb-main,
+[data-material="layers"] .hb-card a, [data-material="glass"] .hb-card a,
+[data-material="layers"] .hb-section-card > a, [data-material="glass"] .hb-section-card > a,
+[data-material="layers"] .hb-pager a, [data-material="glass"] .hb-pager a { border-width: var(--brand-border); }
+
+/* Paper and sheet: the page is the ground itself, and cards become ruled
+   rows, so that an operator's or a staff member's site reads as a list. */
+[data-material="paper"] .hb-main, [data-material="sheet"] .hb-main {
+  border: 0; border-radius: 0; background: none; padding-top: var(--space-2);
+}
+[data-material="paper"] .hb-card a, [data-material="sheet"] .hb-card a,
+[data-material="paper"] .hb-section-card > a, [data-material="sheet"] .hb-section-card > a,
+[data-material="paper"] .hb-pager a, [data-material="sheet"] .hb-pager a {
+  border: 0; border-top: var(--brand-border) solid var(--brand-rule); border-radius: 0;
+  background: none; padding-left: 0; padding-right: 0;
+}

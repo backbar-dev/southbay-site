@@ -1,0 +1,26 @@
+{{- /* Project override of Hextra's navbar-title partial. The logo files are copied
+  into assets/ and fingerprinted (a content hash in the file name), so the
+  server's caching rule lets browsers keep them for a year instead of
+  revalidating through the login gate on every page. The static/images copies stay for the CMS (static/admin/config.yml). A path
+  not found in assets/ falls back to the theme's plain static URL. The logo is decorative
+  beside the site's name, so its alt text is empty. */ -}}
+{{- $logoPath := .Site.Params.navbar.logo.path | default "images/logo.svg" -}}
+{{- $logoLink := .Site.Params.navbar.logo.link | default .Site.Home.RelPermalink -}}
+{{- $logoWidth := .Site.Params.navbar.logo.width | default "20" -}}
+{{- $logoHeight := .Site.Params.navbar.logo.height | default "20" -}}
+{{- $logoDarkPath := .Site.Params.navbar.logo.dark | default $logoPath -}}
+{{- $src := $logoPath | relURL -}}
+{{- with resources.Get $logoPath }}{{ $src = (. | fingerprint).RelPermalink }}{{ end -}}
+{{- $darkSrc := $logoDarkPath | relURL -}}
+{{- with resources.Get $logoDarkPath }}{{ $darkSrc = (. | fingerprint).RelPermalink }}{{ end -}}
+
+<a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="{{ $logoLink }}">
+  {{- $displayTitle := (.Site.Params.navbar.displayTitle | default true) }}
+  {{- if (.Site.Params.navbar.displayLogo | default true) }}
+    <img class="hx:mr-2 hx:block hx:dark:hidden" src="{{ $src }}" alt="{{ cond $displayTitle `` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+    <img class="hx:mr-2 hx:hidden hx:dark:block" src="{{ $darkSrc }}" alt="{{ cond $displayTitle `` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+  {{- end }}
+  {{- if $displayTitle }}
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">{{- .Site.Title -}}</span>
+  {{- end }}
+</a>

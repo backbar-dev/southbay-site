@@ -1,0 +1,6 @@
+# The owner approves changes to the site's access, its CI and its vendored
+# files.
+/site.yaml        @uppertoe
+/.hugo-version    @uppertoe
+/.github/         @uppertoe
+/scripts/         @uppertoe

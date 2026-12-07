@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "template-docs/**", "README.md", "VENDOR.md"]
+  pull_request:
+    paths-ignore: ["docs/**", "template-docs/**", "README.md", "VENDOR.md"]
+
+permissions: {}
+
+jobs:
+  check:
+    # One job, so each run bills a single runner: the site's checks, the
+    # build, the leak check and the secret scan.
+    name: Site checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history, for the secret scan and the pages' dates.
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install PyYAML, Hugo and gitleaks
+        run: |
+          pip install pyyaml==6.0.3
+          scripts/install-tools.sh "$RUNNER_TEMP/tools"
+      - name: Check site.yaml, build the site and look for leaks
+        run: make check HUGO="$RUNNER_TEMP/tools/hugo"
+      - name: Scan for secrets
+        run: '"$RUNNER_TEMP/tools/gitleaks" git --redact --no-banner --config .gitleaks.toml .'

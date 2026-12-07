@@ -1,0 +1,23 @@
+{
+  "schema": "backbar.monitor.api/1",
+  "fixture": true,
+  "note": "Fixture data for a local preview, in the shape of Monitor's public summary. Nothing here was measured.",
+  "served_at": "2026-12-07T09:45:10Z",
+  "snapshot": {
+    "id": "fixture",
+    "freshness": {"state": "fresh", "generated_at": "2026-12-07T09:45:00Z", "age_seconds": 10, "stale_after_seconds": 90}
+  },
+  "data": {
+    "schema": "backbar.monitor.run/1",
+    "kind": "live measurement",
+    "generated_at": "2026-12-07T09:45:00Z",
+    "sample_interval_seconds": 30,
+    "memory_total_mib": {"value": 1967.1, "unit": "MiB", "status": "measured"},
+    "memory_available_mib": {"value": 884, "unit": "MiB", "status": "measured"},
+    "cpu_cores": {"value": 2, "unit": "cores", "status": "measured"},
+    "cpu_busy_share": {"value": 0.12, "unit": "share of all cores", "status": "measured"},
+    "apps_running": {"value": 6, "unit": "apps", "status": "measured"},
+    "request_rate": {"value": null, "unit": "requests per second", "status": "not measured", "reason": "Request aggregates from the proxy's log are not collected yet."},
+    "disks": [{"label": "data volume", "used_gib": {"value": 11.4, "unit": "GiB", "status": "measured"}, "total_gib": {"value": 38.2, "unit": "GiB", "status": "measured"}}]
+  }
+}

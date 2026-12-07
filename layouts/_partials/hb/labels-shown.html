@@ -1,0 +1,9 @@
+{{- /* Whether access labels are shown. On a site where the site and every
+  section are public, a label tells no reader anything, so none is drawn;
+  any section that needs sign-in brings back every section's label, so
+  that the public ones can be told apart. Follows site.yaml through
+  data/site.json. Returns a bool. */ -}}
+{{- $d := hugo.Data.site -}}
+{{- $shown := ne $d.access "public" -}}
+{{- range $d.sections }}{{ if ne .access "public" }}{{ $shown = true }}{{ end }}{{ end -}}
+{{- return $shown -}}

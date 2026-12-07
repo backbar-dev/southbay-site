@@ -1,0 +1,42 @@
+{
+  "_generated": "from site.yaml by `make access`; do not edit by hand",
+  "access": "public",
+  "brand": "sailcloth",
+  "cms": false,
+  "offline": true,
+  "offline_days": 30,
+  "recently_viewed": true,
+  "readers": "members",
+  "sections": [
+    {
+      "path": "about",
+      "access": "public",
+      "offline": true,
+      "colour": 0
+    },
+    {
+      "path": "news",
+      "access": "public",
+      "offline": true,
+      "colour": 1
+    },
+    {
+      "path": "racing",
+      "access": "public",
+      "offline": true,
+      "colour": 2
+    },
+    {
+      "path": "joining",
+      "access": "public",
+      "offline": true,
+      "colour": 3
+    },
+    {
+      "path": "handbook",
+      "access": "signed_in",
+      "offline": true,
+      "colour": 4
+    }
+  ]
+}

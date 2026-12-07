@@ -1,0 +1,16 @@
+# Hugo module settings. Every site imports this repository for the fonts, the
+# status colours and the kit's packs. A pack from another module mounts at
+# the same place, assets/brands/<name>/, where the site's layouts read it.
+[module]
+  [module.hugoVersion]
+    min = "0.153.0"
+  [[module.mounts]]
+    source = "brands"
+    target = "assets/brands"
+    files = ["! fonts/**"]
+  [[module.mounts]]
+    source = "status"
+    target = "assets/brands/status"
+  [[module.mounts]]
+    source = "brands/fonts"
+    target = "static/brands/fonts"

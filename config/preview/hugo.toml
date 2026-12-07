@@ -1,0 +1,7 @@
+# The preview environment (make preview): the same site, with the feeds read
+# from the fixtures that scripts/preview.py serves beside the build. Never
+# used by the server, which builds with --environment production.
+baseURL = "http://localhost:1414/"
+[params.club.feeds]
+  monitor = "/fixtures/monitor-summary.json"
+  noticeboard = "/fixtures/noticeboard.json"

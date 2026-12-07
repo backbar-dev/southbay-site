@@ -1,0 +1,32 @@
+{{- /* The brand header band: the pack's logo and the site's name, the search
+  box, and on a phone the Menu button and the menu panel. The pack's one
+  motif sits on the band, masked to the right, with the pack's line below.
+  South Bay: site.Params.club.textWordmark leaves the pack's logo out, because
+  the club's own burgee has not been drawn yet (owner, 7 December 2026). */ -}}
+{{- $brand := partialCached "hb/brand.html" "brand" -}}
+<header class="hb-header hb-motif-{{ $brand.info.motif | default "plain" }}">
+  <div class="hb-header-inner">
+    <a class="hb-home" href="{{ site.Home.RelPermalink }}">
+      {{- if not site.Params.club.textWordmark }}
+      <img src="{{ $brand.logo.RelPermalink }}" alt="" width="30" height="30" />
+      {{- end }}
+      <span>{{ site.Title }}</span>
+    </a>
+    <div class="hb-header-search">{{ partial "hb/search.html" (dict "id" "hb-q") }}</div>
+    <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu">Menu</button>
+  </div>
+  <div class="hb-line" aria-hidden="true"></div>
+</header>
+<div class="hb-backdrop" hidden></div>
+<nav id="hb-menu" class="hb-menu" aria-label="Site" hidden>
+  <div class="hb-menu-head">
+    <p class="hb-menu-title">{{ site.Title }}</p>
+    <button class="hb-menu-close" type="button">Close</button>
+  </div>
+  {{ partial "hb/search.html" (dict "id" "hb-q-phone") }}
+  <div class="hb-recent" hidden>
+    <h2>Recently viewed</h2>
+    <ul></ul>
+  </div>
+  {{ partial "hb/sections.html" (dict "page" . "id" "menu") }}
+</nav>

@@ -1,0 +1,16 @@
+{{- /* The footer band, in the pack's footer colour.
+  South Bay: the club's footer links "How our systems run" (Observatory) and
+  "How this was built" (the build journal), names the cost page, and says
+  that the club is fictional. The addresses are site.Params.club's. */ -}}
+{{- $c := site.Params.club -}}
+<footer class="hb-footer">
+  <div class="hb-footer-inner sb-footer">
+    <p class="sb-footer-name">{{ site.Title }}, Brannock Point.</p>
+    <ul class="sb-footer-links">
+      <li><a href="{{ $c.observatoryURL }}">How our systems run</a></li>
+      <li><a href="{{ $c.journalURL }}">How this was built</a></li>
+    </ul>
+    <p>The club's server and what it costs each month are set out on <a href="{{ $c.costsURL }}">Observatory's cost page</a>.</p>
+    <p class="sb-fiction">South Bay Sailing Club is a fictional club. Its members, boats and records are invented, and the software and the server that run it are real.</p>
+  </div>
+</footer>

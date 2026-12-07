@@ -1,0 +1,13 @@
+{{- /* A search box with results shown as you type, each with its section's
+  colour and access label. The Handbook script fills the list from the
+  theme's search index, which covers only the pages that the site's widest
+  readers may see. Arg: id, unique on the page. */ -}}
+{{- if (site.Params.search.enable | default true) }}
+<div class="hb-search" role="search">
+  <label class="hb-visually-hidden" for="{{ .id }}">Search the site</label>
+  <input id="{{ .id }}" class="hb-search-input" type="search" autocomplete="off" spellcheck="false"
+    placeholder="Search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="{{ .id }}-results" />
+  <button class="hb-kbd" type="button" tabindex="-1" aria-hidden="true">/</button>
+  <ul id="{{ .id }}-results" class="hb-results" role="listbox" hidden></ul>
+</div>
+{{- end }}

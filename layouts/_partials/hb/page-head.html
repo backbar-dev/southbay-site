@@ -1,0 +1,22 @@
+{{- /* The page's opening: the trail back to its section, the section's
+  access label, the title and the date it was last changed. */ -}}
+{{- $sec := partial "hb/section.html" . -}}
+<nav class="hb-crumbs" aria-label="Breadcrumb">
+  <a href="{{ site.Home.RelPermalink }}">Home</a>
+  {{- if and .IsPage $sec.path }}{{ with $sec.landing }} <span aria-hidden="true">›</span> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+</nav>
+<header class="hb-page-head {{ $sec.colour }}">
+  {{ partial "hb/chip.html" (dict "access" $sec.access) }}
+  <p class="hb-saved-note" hidden></p>
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<p class="hb-lede">{{ . }}</p>{{ end }}
+  {{- if and .IsPage (not .Lastmod.IsZero) }}
+  <p class="hb-updated">Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format (site.Params.dateFormat | default "2 January 2006") }}</time></p>
+  {{- end }}
+</header>
+{{- if and .IsPage (gt (len .Fragments.Headings) 0) (ne .Params.toc false) }}
+<details class="hb-toc-phone">
+  <summary>On this page</summary>
+  <div class="hb-toc-phone-body">{{ .TableOfContents }}</div>
+</details>
+{{- end }}

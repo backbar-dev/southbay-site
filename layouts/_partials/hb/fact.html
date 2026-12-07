@@ -1,0 +1,7 @@
+{{- /* One fact in the In short box, for the fact shortcode: icon (the
+  icon's SVG from the theme's set), label, and content (rendered HTML). */ -}}
+<div class="hb-fact">
+  <span class="hb-fact-icon" aria-hidden="true">{{ with .icon }}{{ . | safeHTML }}{{ end }}</span>
+  <dt>{{ .label }}</dt>
+  <dd>{{ .content }}</dd>
+</div>

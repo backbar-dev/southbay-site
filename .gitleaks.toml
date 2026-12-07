@@ -1,0 +1,14 @@
+# gitleaks settings for this site. The default rules apply; the allow-list
+# covers the vendored bundles, whose minified names trip the generic-key rule.
+title = "static site"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Vendored third-party bundles"
+paths = [
+  '''static/admin/decap-cms\.js''',
+  '''assets/js/flexsearch\.bundle\.min\.js''',
+  '''themes/hextra/.*''',
+]

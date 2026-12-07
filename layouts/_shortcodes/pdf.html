@@ -1,0 +1,4 @@
+{{- /* Replaces the theme's pdf shortcode, which can put raw HTML or a
+  script address into the page. The template keeps raw HTML off, so the
+  shortcode stops the build instead (validate names it first). */ -}}
+{{- errorf "%s: the %s shortcode is not available on this site, because it can carry raw HTML or script. Use cards, callouts or plain Markdown instead." .Position .Name -}}

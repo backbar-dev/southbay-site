@@ -1,0 +1,343 @@
+// The Handbook layout's script: moving around a page, search as you type,
+// the phone menu, and saving pages for offline use. It loads from the site
+// itself, deferred, and sets no inline style or script, so it runs under a
+// strict Content Security Policy. Every animation stops when the reader
+// asks for reduced motion.
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var phone = window.matchMedia('(max-width: 900px)');
+  var RECENT_KEY = 'hb-recent';
+  var FORGOT_KEY = 'hb-forgot-at';
+  var RECENT_MAX = 8;
+
+  function $(sel, el) { return (el || document).querySelector(sel); }
+  function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+
+  // Toast --------------------------------------------------------------------
+  var toastTimer;
+  function toast(text) {
+    var t = $('.hb-toast');
+    if (!t) return;
+    t.textContent = text;
+    t.classList.add('hb-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('hb-show'); }, 1800);
+  }
+
+  function copy(text) {
+    var done = function () { toast('Link copied'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    }
+  }
+
+  // Header, progress and back to top ------------------------------------------
+  var progress = $('.hb-progress');
+  var bar = progress && $('span', progress);
+  var top = $('.hb-top');
+  var ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = window.scrollY;
+      var screen = window.innerHeight;
+      var height = document.documentElement.scrollHeight;
+      root.classList.toggle('hb-compact', y > 40);
+      if (top) top.hidden = y < screen * 2;
+      // The progress bar shows only on pages longer than about three screens.
+      if (progress) {
+        var long = root.dataset.kind === 'page' && height > screen * 3;
+        progress.hidden = !long;
+        if (long && bar) bar.style.transform = 'scaleX(' + Math.min(1, y / (height - screen)) + ')';
+      }
+      spy();
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  if (top) {
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+      var skip = $('#content');
+      if (skip) { skip.setAttribute('tabindex', '-1'); skip.focus({ preventScroll: true }); }
+    });
+  }
+
+  // On this page: scroll spy --------------------------------------------------
+  // The theme puts a heading's id on an anchor inside it, a little above the
+  // text; idOf and headingOf move between the two.
+  function idOf(h) { var a = h.id ? h : h.querySelector('[id]'); return a ? a.id : ''; }
+  function headingOf(id) {
+    var el = id && document.getElementById(id);
+    return el ? (el.closest('h1, h2, h3, h4') || el) : null;
+  }
+  var tocLinks = $$('.hb-toc a');
+  var headings = tocLinks.map(function (a) { return headingOf(decodeURIComponent(a.hash.slice(1))); });
+  function spy() {
+    if (!tocLinks.length) return;
+    var current = -1;
+    for (var i = 0; i < headings.length; i++) {
+      if (headings[i] && headings[i].getBoundingClientRect().top < 160) current = i;
+    }
+    tocLinks.forEach(function (a, i) {
+      a.classList.toggle('hb-active', i === current);
+      if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  // Landing highlight on the heading a link points to --------------------------
+  function land() {
+    if (!location.hash) return;
+    var el = headingOf(decodeURIComponent(location.hash.slice(1)));
+    if (!el || !/^H[2-4]$/.test(el.tagName)) return;
+    el.classList.add('hb-landed');
+    setTimeout(function () { el.classList.remove('hb-landed'); }, 1100);
+  }
+  window.addEventListener('hashchange', land);
+
+  // Copy a link to a heading or the page ----------------------------------------
+  $$('.hb-main .content h2, .hb-main .content h3').forEach(function (h) {
+    if (h.closest('.hb-facts')) return;
+    var id = idOf(h);
+    if (!id) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hb-anchor';
+    b.textContent = '#';
+    b.setAttribute('aria-label', 'Copy a link to this section');
+    b.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '#' + id;
+      history.replaceState(null, '', '#' + id);
+      copy(url);
+    });
+    h.appendChild(b);
+  });
+  var copyPage = $('.hb-copy-page');
+  if (copyPage) copyPage.addEventListener('click', function () { copy(location.origin + location.pathname); });
+  var print = $('.hb-print');
+  if (print) print.addEventListener('click', function () { window.print(); });
+
+  // Phone menu ------------------------------------------------------------------
+  var menu = $('#hb-menu');
+  var menuButton = $('.hb-menu-button');
+  var backdrop = $('.hb-backdrop');
+  function openMenu(focusSearch) {
+    if (!menu) return;
+    menu.hidden = false;
+    backdrop.hidden = false;
+    menuButton.setAttribute('aria-expanded', 'true');
+    var target = focusSearch ? $('.hb-search-input', menu) : $('.hb-menu-close', menu);
+    if (target) target.focus();
+    markSaved();
+  }
+  function closeMenu() {
+    if (!menu || menu.hidden) return;
+    menuButton.setAttribute('aria-expanded', 'false');
+    var finish = function () { menu.hidden = true; backdrop.hidden = true; menu.classList.remove('hb-closing'); };
+    if (reduced.matches) { finish(); } else { menu.classList.add('hb-closing'); setTimeout(finish, 180); }
+    menuButton.focus();
+  }
+  if (menuButton) menuButton.addEventListener('click', function () { openMenu(false); });
+  if (backdrop) backdrop.addEventListener('click', closeMenu);
+  var closeButton = $('.hb-menu-close');
+  if (closeButton) closeButton.addEventListener('click', closeMenu);
+
+  // Search as you type ------------------------------------------------------------
+  var sections = {};
+  $$('.hb-side-sections .hb-section, #hb-menu .hb-section').forEach(function (li) {
+    var chip = $('.hb-chip', li);
+    sections[li.dataset.section] = { cls: (li.className.match(/hb-c[a-z0-9]+/) || ['hb-caccent'])[0], chip: chip ? chip.outerHTML : '' };
+  });
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  $$('.hb-search').forEach(function (box) {
+    var input = $('.hb-search-input', box);
+    var list = $('.hb-results', box);
+    var kbd = $('.hb-kbd', box);
+    var active = -1;
+    var seq = 0;
+    if (kbd) kbd.addEventListener('click', function () { input.focus(); });
+
+    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
+    function select(i) {
+      var items = $$('li[role="option"]', list);
+      items.forEach(function (li, n) { li.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
+      active = i;
+      if (items[i]) { input.setAttribute('aria-activedescendant', items[i].id); items[i].scrollIntoView({ block: 'nearest' }); }
+    }
+    function render(q, groups) {
+      list.innerHTML = '';
+      if (!groups.length) {
+        var none = document.createElement('li');
+        none.innerHTML = '<p>' + escapeHTML('No page matches “' + q + '”. Try a shorter word.') + '</p>';
+        list.appendChild(none);
+      }
+      groups.slice(0, 8).forEach(function (g, i) {
+        var route = g.route || (g.matches[0] && g.matches[0].route) || '';
+        var first = route.split('/').filter(Boolean)[0] || '';
+        var sec = sections[first] || { cls: 'hb-caccent', chip: '' };
+        var match = g.matches[0] || {};
+        var li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.id = input.id + '-opt-' + i;
+        li.className = sec.cls;
+        li.innerHTML = '<a href="' + escapeHTML(match.route || route) + '"><span class="hb-result-title">' + escapeHTML(g.title) + '</span>' +
+          (match.content ? '<span class="hb-result-text">' + escapeHTML(match.content.slice(0, 140)) + '</span>' : '') + sec.chip + '</a>';
+        list.appendChild(li);
+      });
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      active = -1;
+    }
+    input.addEventListener('focus', function () { if (window.hextraSearch) window.hextraSearch.preload(); });
+    input.addEventListener('input', function () {
+      var q = input.value.trim();
+      var mine = ++seq;
+      if (!q) { close(); return; }
+      if (!window.hextraSearch) return;
+      window.hextraSearch.search(q).then(function (groups) { if (mine === seq) render(q, groups); }, function () {});
+    });
+    input.addEventListener('keydown', function (e) {
+      var n = $$('li[role="option"]', list).length;
+      if (e.key === 'Escape') { close(); input.blur(); }
+      else if (e.key === 'ArrowDown' && n) { e.preventDefault(); select((active + 1) % n); }
+      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); select((active - 1 + n) % n); }
+      else if (e.key === 'Enter' && active >= 0) {
+        e.preventDefault();
+        var a = $('#' + input.id + '-opt-' + active + ' a', list);
+        if (a) location.href = a.href;
+      }
+    });
+    input.addEventListener('blur', function () { setTimeout(function () { if (!box.contains(document.activeElement)) close(); }, 150); });
+  });
+
+  // The / key focuses the search box; Escape closes the phone menu.
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeMenu(); return; }
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault();
+    if (phone.matches) { openMenu(true); return; }
+    var input = $('.hb-header-search .hb-search-input') || $('.hb-search-input');
+    if (input) input.focus();
+  });
+
+  // Recently viewed -------------------------------------------------------------
+  // Kept on this device only, and only for a person who has signed in: the
+  // service worker marks a page that the server answered for a person with
+  // data-reader="person". A page opened through the organisation's network or an
+  // access card is never recorded, and opening one clears the list, because
+  // the device is then being used by someone else.
+  function readRecent() {
+    try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch (e) { return []; }
+  }
+  function clearRecent() {
+    try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+  }
+  function forgetSaved() {
+    clearRecent();
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: 'forget-gated' });
+    }
+  }
+  var reader = root.dataset.reader;
+  // The gateway writes vps_signed_out=<unix seconds> when a session ends.
+  // A gateway that prefixes its cookies sets the mark under TLS as
+  // __Secure-vps_signed_out, and for a time under both names.
+  // The cookie lasts 30 days, so act once per ending: forget what was saved
+  // before that time, remember that it was done, and carry on as usual.
+  // Another site on the domain could plant an older copy of the cookie
+  // beside the gateway's, so the latest of every copy, under either name,
+  // counts.
+  var endedAt = 0, ended, endedRe = /(?:^|;\s*)(?:__Secure-)?vps_signed_out=(\d+)/g;
+  while ((ended = endedRe.exec(document.cookie))) {
+    endedAt = Math.max(endedAt, parseInt(ended[1], 10) || 0);
+  }
+  var forgotAt = 0;
+  try { forgotAt = parseInt(localStorage.getItem(FORGOT_KEY) || '0', 10) || 0; } catch (e) {}
+  if (endedAt > forgotAt) {
+    forgetSaved();
+    try { localStorage.setItem(FORGOT_KEY, String(endedAt)); } catch (e) {}
+  } else if (reader === 'network' || reader === 'card') {
+    clearRecent();
+  } else if (reader === 'person' && root.dataset.recent === 'true' && root.dataset.kind === 'page') {
+    var list = readRecent().filter(function (r) { return r.path !== location.pathname; });
+    var h1 = $('.hb-page-head h1');
+    list.unshift({ path: location.pathname, title: h1 ? h1.textContent.trim() : document.title, section: root.dataset.section || '' });
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX))); } catch (e) {}
+  }
+  if (root.dataset.recent === 'true') {
+    var recent = readRecent();
+    $$('.hb-recent').forEach(function (box) {
+      var ul = $('ul', box);
+      recent.forEach(function (r) {
+        if (typeof r.path !== 'string' || r.path.charAt(0) !== '/' || r.path.charAt(1) === '/') return;
+        var sec = sections[r.section] || { cls: 'hb-caccent' };
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = r.path;
+        a.className = sec.cls;
+        a.textContent = r.title;
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      box.hidden = !ul.children.length;
+    });
+  } else {
+    clearRecent();
+  }
+
+  // Offline ----------------------------------------------------------------------
+  var banner = $('.hb-offline');
+  function showOffline() { if (banner) banner.hidden = navigator.onLine; markSaved(); }
+  window.addEventListener('online', showOffline);
+  window.addEventListener('offline', showOffline);
+
+  // While offline, mark each listed page as saved on this device or as
+  // needing a connection.
+  function markSaved() {
+    if (navigator.onLine || !window.caches) { $$('.hb-saved').forEach(function (s) { s.hidden = true; }); return; }
+    $$('.hb-saved').forEach(function (s) {
+      var a = s.parentElement.querySelector('a');
+      if (!a) return;
+      caches.match(a.href, { ignoreSearch: true }).then(function (hit) {
+        s.textContent = hit ? 'Saved' : 'Needs a connection';
+        s.hidden = false;
+      });
+    });
+  }
+
+  // A page shown from this device's saved copy carries data-saved-at.
+  var savedAt = Number(root.dataset.savedAt);
+  var note = $('.hb-saved-note');
+  if (savedAt && note) {
+    var when = new Date(savedAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+    note.textContent = 'Saved for offline use on ' + when + '.';
+    note.hidden = false;
+  }
+
+  if ('serviceWorker' in navigator) {
+    if (root.dataset.siteOffline === 'true') {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    } else {
+      // The site no longer saves pages: remove the worker and its copies.
+      navigator.serviceWorker.getRegistrations().then(function (regs) { regs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) caches.keys().then(function (keys) { keys.forEach(function (k) { if (k.indexOf('hb-') === 0) caches.delete(k); }); });
+    }
+  }
+
+  showOffline();
+  onScroll();
+  land();
+})();

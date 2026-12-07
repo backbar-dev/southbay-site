@@ -1,0 +1,9 @@
+{{- /* A link's or image's address from Markdown, or "" when it would run
+  script: a javascript:, vbscript: or data: address. The render hooks print
+  the address with safeURL, which skips Go's own check, so they call this
+  first. Browsers ignore spaces and control characters in a scheme. */ -}}
+{{- $dest := . -}}
+{{- if findRE `^(javascript|vbscript|data):` (lower (replaceRE `[\x00-\x20]` "" $dest)) -}}
+  {{- $dest = "" -}}
+{{- end -}}
+{{- return $dest -}}

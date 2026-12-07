@@ -1,0 +1,96 @@
+# site.yaml: what this site is, where it is served, and who may read each
+# part of it.
+#
+# The server owner applies this file: `make snippet` prints the routes they
+# add to the server, and `make access` writes the settings that keep
+# protected pages out of the public parts of the site. Change access only
+# here, then run `make access` and commit both files. AGENTS.md explains how
+# to decide each section's access.
+
+# The server's name for the site: lower-case letters, digits and hyphens.
+slug: southbay
+
+# The site is served at https://<host>.<domain>/.
+host: southbay
+domain: backbar.run
+
+# The site's name as readers see it, in the header and the browser tab.
+title: "South Bay Sailing Club"
+
+# The organisation's brand pack: name is the pack, and module is the Go
+# module that holds it. AGENTS.md asks which. Run make access and make
+# brands after a change.
+brand:
+  name: sailcloth
+  module: github.com/uppertoe/vps-site-brands
+
+# The GitHub repository that holds this site, as owner/name.
+repo: backbar-dev/southbay-site
+branch: main
+
+# Who may read the site as a whole.
+#   public     anyone, apart from the sections below marked protected or
+#              emergency
+#   protected  only the site's User role, apart from emergency sections
+# The gateway gives the User role to people and to the organisation's network.
+access: public
+
+# Every folder directly under content/ is listed here once, with its access
+# and one sentence saying who reads it and why it has that access. The home
+# page and any page directly in content/ follow the site's access above, and
+# every page and folder inside a section follows the section's access.
+#   public     anyone; not allowed on a protected site
+#   protected  only the site's User role, which the gateway may also give
+#              to the organisation's network
+#   signed_in  only a person who has signed in with the site's User role;
+#              the organisation's network does not open it, and neither
+#              does a card
+#   emergency  the User role and Emergency access cards, which open
+#              nothing else
+# A section may also say offline: false to keep its pages off devices.
+# AGENTS.md lists the questions to answer before adding a section.
+sections:
+  - path: about
+    access: public
+    reason: The club's history, committee, clubhouse and fleet, written for anyone thinking of sailing with the club.
+  - path: news
+    access: public
+    reason: Club news and race reports, published for members and the public alike.
+  - path: racing
+    access: public
+    reason: The season's programme, last season's results and the regatta notice, which visiting sailors need to read.
+  - path: joining
+    access: public
+    reason: Membership, fees and courses, written for people who are not yet members.
+  - path: handbook
+    access: signed_in
+    reason: The members' handbook holds the club's safety rules, duty arrangements, local sailing guides and committee minutes, which only members who have signed in may read.
+
+# The pages a card's QR code can open, each with the label the gateway
+# shows. Each is in an emergency section, or in a protected section for a
+# User card; an emergency section needs one. For example:
+#   card_pages:
+#     - path: /handbook/
+#       label: Emergency handbook
+
+# Saving pages for offline use, for offline_days after they were saved,
+# and a "Recently viewed" list for a person who has signed in. AGENTS.md
+# asks about each.
+offline: true
+offline_days: 30
+recently_viewed: true
+
+# Who the site is for, which sets the wording of the access labels beside
+# each section: members, for the club (Block's readers setting, from
+# uppertoe/vps-static-site-template#17).
+readers: members
+
+# The content editor at /admin, which lets people edit pages in the browser
+# without a GitHub account.
+cms: false
+
+# Set to true if any page could identify a patient, even without a name: a
+# case description, a photograph or a rare combination of details. CI then
+# refuses to build the site until the server owner has decided how it can go
+# ahead.
+patient_information: false

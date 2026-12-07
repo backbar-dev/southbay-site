@@ -1,0 +1,8 @@
+{{- /* Changed from the theme's cards: only the cards inside are shown.
+  Each {{< card >}} stores its own HTML here, and any other text between
+  them is dropped, because the theme's version puts the inner text in the
+  page unrendered, which carries any HTML in it. */ -}}
+{{- $cols := .Get "cols" | default 3 -}}
+{{- $_ := .Inner -}}
+{{- $cards := .Store.Get "hb-cards" | default slice -}}
+{{- partial "shortcodes/cards" (dict "cols" $cols "content" (delimit $cards "" | safeHTML)) -}}

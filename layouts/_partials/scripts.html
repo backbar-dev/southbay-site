@@ -1,0 +1,33 @@
+{{- /* Project override of Hextra's scripts partial. It keeps the theme's core
+  scripts (tabs, code copy) and the search index, drops the search dialog,
+  which the Handbook header replaces with its own search box, and adds the
+  Handbook script. Nothing loads from another site. */ -}}
+{{- /* The theme's core scripts that the page content uses: code copy, tabs,
+  file trees, task lists and alerts. The ones for the theme's own navbar,
+  sidebar, table of contents and back-to-top button are left out, because
+  the Handbook layout replaces those parts. */ -}}
+{{- $core := slice -}}
+{{- range slice "alert" "code-copy" "filetree" "tabs" "task-list" -}}
+  {{- with resources.Get (printf "js/core/%s.js" .) }}{{ $core = $core | append (resources.ExecuteAsTemplate .Name $ .) }}{{ end -}}
+{{- end -}}
+{{- $coreJs := $core | resources.Concat "js/main.js" -}}
+{{- if hugo.IsProduction }}{{ $coreJs = $coreJs | minify | fingerprint }}{{ end }}
+<script defer src="{{ $coreJs.RelPermalink }}"{{ with $coreJs.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{- if (site.Params.search.enable | default true) -}}
+  {{- $jsSearch := resources.Get "js/flexsearch.js" | resources.ExecuteAsTemplate (printf "%s.search.js" .Language.Lang) . -}}
+  {{- if hugo.IsProduction }}{{ $jsSearch = $jsSearch | minify | fingerprint }}{{ end -}}
+  {{- with resources.Get site.Params.search.flexsearch.js -}}
+    {{- $flex := . | fingerprint }}
+    <script defer src="{{ $flex.RelPermalink }}" integrity="{{ $flex.Data.Integrity }}"></script>
+  {{- end }}
+    <script defer src="{{ $jsSearch.RelPermalink }}"{{ with $jsSearch.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{- end -}}
+{{- $hb := resources.Get "js/handbook.js" -}}
+{{- if hugo.IsProduction }}{{ $hb = $hb | minify | fingerprint }}{{ end }}
+<script defer src="{{ $hb.RelPermalink }}"{{ with $hb.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{- /* South Bay: the noticeboard and the live strip fetch their feeds. */ -}}
+{{- with resources.Get "js/club.js" -}}
+  {{- $club := . -}}
+  {{- if hugo.IsProduction }}{{ $club = $club | minify | fingerprint }}{{ end }}
+<script defer src="{{ $club.RelPermalink }}"{{ with $club.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{- end -}}

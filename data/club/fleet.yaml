@@ -1,0 +1,24 @@
+# The club's boats, shown on the home page and on /about/fleet/.
+# Public information only: no condition or availability, which belong to the
+# club's Register and Bookings apps.
+boats:
+  - name: "Single-handed training dinghies"
+    count: 6
+    kept: "The boat shed"
+    sailed_by: "Assessed members book them by the half-day."
+    symbol: sailboat
+  - name: "Two-person training dinghies"
+    count: 4
+    kept: "The boat shed"
+    sailed_by: "Learn to Sail uses them on Sundays, and assessed members book them on other days."
+    symbol: sailboat
+  - name: "The keelboat Southerly"
+    count: 1
+    kept: "Mooring 3"
+    sailed_by: "Members who hold the keelboat endorsement book her by the half-day."
+    symbol: sailboat
+  - name: "The rescue boats Sandbar and Ebb"
+    count: 2
+    kept: "The ramp trailers"
+    sailed_by: "Drivers who hold the club's powerboat assessment cover every race and course."
+    symbol: life-buoy

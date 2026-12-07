@@ -1,0 +1,23 @@
+{{- /* Below a page: printing, a link to the page and editing, then the
+  previous and next pages in the same section. */ -}}
+{{- $sec := partial "hb/section.html" . -}}
+<div class="hb-actions">
+  <button class="hb-print" type="button">Print this page</button>
+  <button class="hb-copy-page" type="button">Copy a link to this page</button>
+  {{- if and hugo.Data.site.cms .File $sec.path }}
+    {{- $rel := strings.TrimPrefix (print $sec.path "/") .File.Dir | strings.TrimSuffix "/" -}}
+    {{- $entry := cond (eq .File.ContentBaseName "index") (print $rel "/index") (print $rel "/" .File.ContentBaseName) | strings.TrimPrefix "/" -}}
+  <a class="hb-edit" href="{{ print "admin/#/collections/" $sec.path "/entries/" $entry | relURL }}">Edit this page</a>
+  {{- end }}
+</div>
+{{- if .IsPage }}
+  {{- /* Hugo's NextInSection is the page before this one in weight order, and
+    PrevInSection the page after it. */ -}}
+  {{- $before := .NextInSection -}}{{- $after := .PrevInSection -}}
+  {{- if or $before $after }}
+<nav class="hb-pager" aria-label="Previous and next pages">
+  {{- with $before }}<a class="hb-pager-prev" href="{{ .RelPermalink }}" rel="prev"><span>Previous</span>{{ .LinkTitle }}</a>{{ end }}
+  {{- with $after }}<a class="hb-pager-next" href="{{ .RelPermalink }}" rel="next"><span>Next</span>{{ .LinkTitle }}</a>{{ end }}
+</nav>
+  {{- end }}
+{{- end }}

@@ -1,0 +1,12 @@
+{{- /* Project override of Hextra's single.html: a page in the Handbook
+  layout, with the section menu and "On this page" beside it. */ -}}
+{{ define "main" }}
+<div class="hb-shell">
+  {{ partial "hb/side.html" . }}
+  <main id="content" class="hb-main">
+    {{ partial "hb/page-head.html" . }}
+    <div class="content">{{ .Content }}</div>
+    {{ partial "hb/page-end.html" . }}
+  </main>
+</div>
+{{ end }}

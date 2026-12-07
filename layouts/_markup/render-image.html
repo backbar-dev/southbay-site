@@ -1,0 +1,101 @@
+{{- /*
+  Project override of Hextra's image render hook.
+
+  Adds automatic optimisation for inline Markdown images: ![alt](photo.png)
+  When the image is a resource (a page-bundle file, or one under assets/) it is
+  resized down to a sensible max width, converted to WebP, and compressed — the
+  same .Process pipeline Hextra already uses for card images, extended to every
+  inline image. Explicit width/height are emitted to prevent layout shift.
+
+  Images in static/ are NOT resources and pass through untouched (by Hugo's
+  design) — use page bundles for anything you want optimised. SVGs (vector) and
+  GIFs (to preserve animation) are always passed through as-is.
+
+  Everything else (lazy loading, click-to-zoom, figure/caption, path handling)
+  is preserved from the theme's original hook. The address passes
+  through hb/safe-destination first, so that a javascript: or data: address is
+  not printed.
+*/ -}}
+
+{{- $alt := .PlainText | safeHTML -}}
+{{- $lazyLoading := .Page.Site.Params.enableImageLazyLoading | default true -}}
+{{- $enableImageZoom := .Page.Site.Params.imageZoom.enable | default false -}}
+{{- if not (eq .Page.Params.imageZoom nil) -}}
+  {{- $enableImageZoom = .Page.Params.imageZoom -}}
+{{- end -}}
+
+{{- /* Optimisation settings (tunable in hugo.toml under [params.imageProcessing]). */ -}}
+{{- $maxWidth := site.Params.imageProcessing.maxWidth | default 1600 -}}
+{{- $quality := site.Params.imageProcessing.quality | default 82 -}}
+
+{{- $dest := partial "hb/safe-destination.html" .Destination -}}
+{{- $url := urls.Parse $dest -}}
+{{- $isLocal := not $url.Scheme -}}
+{{- $isPage := and (eq .Page.Kind "page") (not .Page.BundleType) -}}
+{{- $startsWithSlash := hasPrefix $dest "/" -}}
+{{- $startsWithRelative := hasPrefix $dest "../" -}}
+
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+
+{{- if and $dest $isLocal -}}
+  {{- $query := cond $url.RawQuery (printf "?%s" $url.RawQuery) "" -}}
+  {{- $fragment := cond $url.Fragment (printf "#%s" $url.Fragment) "" -}}
+
+  {{- /* Try to resolve an actual resource: page-bundle first, then assets/. */ -}}
+  {{- $res := "" -}}
+  {{- if $startsWithSlash -}}
+    {{- $res = or (.PageInner.Resources.Get $url.Path) (resources.Get $url.Path) -}}
+  {{- else -}}
+    {{- $res = .PageInner.Resources.Get (strings.TrimPrefix "./" $url.Path) -}}
+  {{- end -}}
+
+  {{- with $res -}}
+    {{- $out := . -}}
+    {{- if and (eq .ResourceType "image") (not (in (slice "svg" "gif") .MediaType.SubType)) -}}
+      {{- if gt .Width $maxWidth -}}
+        {{- $out = .Resize (printf "%dx webp q%d" $maxWidth $quality) -}}
+      {{- else if ne .MediaType.SubType "webp" -}}
+        {{- $out = .Process (printf "webp q%d" $quality) -}}
+      {{- end -}}
+      {{- $width = $out.Width -}}
+      {{- $height = $out.Height -}}
+    {{- end -}}
+    {{- $dest = printf "%s%s%s" $out.RelPermalink $query $fragment -}}
+  {{- else -}}
+    {{- /* No resource (e.g. static/). Preserve the theme's original handling. */ -}}
+    {{- if $startsWithSlash -}}
+      {{- $dest = (relURL (strings.TrimPrefix "/" $dest)) -}}
+    {{- else if and $isPage (not $startsWithRelative) -}}
+      {{- $dest = (printf "../%s" $dest) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Build the attribute list from Markdown attributes, e.g. {width=480}. */ -}}
+{{- $attributes := "" -}}
+{{- range $key, $value := .Attributes -}}
+  {{- if $value -}}
+    {{- $pair := printf "%s=%q" $key ($value | transform.HTMLEscape) -}}
+    {{- $attributes = printf "%s %s" $attributes $pair -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Auto dimensions, unless the author set width themselves. */ -}}
+{{- $dims := "" -}}
+{{- if and $width (not (index .Attributes "width")) -}}
+  {{- $dims = printf ` width="%d" height="%d"` $width $height -}}
+{{- end -}}
+
+{{- if $enableImageZoom -}}
+  {{- .Page.Store.Set "hasImageZoom" true -}}
+{{- end -}}
+
+{{- with .Title -}}
+  <figure>
+    <img src="{{ $dest | safeURL }}" title="{{ . }}" alt="{{ $alt }}"{{ $dims | safeHTMLAttr }}{{ $attributes | safeHTMLAttr }}{{ if $enableImageZoom }} data-zoomable{{ end }}{{ if $lazyLoading }} loading="lazy"{{ end }} />
+    <figcaption>{{ . }}</figcaption>
+  </figure>
+{{- else -}}
+  <img src="{{ $dest | safeURL }}" alt="{{ $alt }}"{{ $dims | safeHTMLAttr }}{{ $attributes | safeHTMLAttr }}{{ if $enableImageZoom }} data-zoomable{{ end }}{{ if $lazyLoading }} loading="lazy"{{ end }} />
+{{- end -}}

@@ -1,0 +1,16 @@
+{{- /* One fact inside {{< facts >}}: icon (a name from the theme's icon set,
+  such as clock, phone, calendar or information-circle), label, and the
+  fact itself as the inner text, rendered as Markdown. South Bay: a name in
+  the club's Lucide sprite is drawn from it instead. The fact stores its
+  HTML on the facts shortcode, which shows it. */ -}}
+{{- $club := slice "sailboat" "life-buoy" "wind" "calendar-days" "clock" "user" "users" -}}
+{{- $icon := "" -}}
+{{- if in $club (.Get "icon") -}}
+  {{- $icon = partial "club/icon.html" (.Get "icon") -}}
+{{- else -}}
+  {{- $icon = index hugo.Data.icons (.Get "icon" | default "information-circle") -}}
+{{- end -}}
+{{- $html := partial "hb/fact.html" (dict "icon" $icon "label" (.Get "label") "content" (.Inner | .Page.RenderString)) -}}
+{{- with .Parent -}}
+  {{- .Store.Set "hb-facts" ((.Store.Get "hb-facts" | default slice) | append $html) -}}
+{{- end -}}

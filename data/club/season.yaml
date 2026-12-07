@@ -1,0 +1,30 @@
+# The 2026-27 season's programme, shown on the home page and on /racing/.
+# Public information only. Dates are in the club's time zone,
+# Australia/Melbourne.
+name: "2026–27"
+events:
+  - date: "2026-10-03"
+    when: "Saturday 3 October 2026"
+    title: "Opening day and the sail-past"
+  - date: "2026-11-04"
+    when: "Wednesday 4 November 2026"
+    title: "The twilight series begins, with one race and a barbecue each Wednesday until 31 March"
+  - date: "2026-12-26"
+    when: "Saturday 26 December 2026"
+    title: "No racing, and the clubhouse is closed"
+  - date: "2027-01-23"
+    when: "Saturday 23 and Sunday 24 January 2027"
+    title: "The Brannock Point Regatta, open to visiting clubs"
+  - date: "2027-03-13"
+    when: "Saturday 13 March 2027"
+    title: "The long-distance race around the bay's two marks and back"
+  - date: "2027-04-24"
+    when: "Saturday 24 April 2027"
+    title: "Closing day and prize-giving"
+weekly:
+  - when: "Saturdays, October to April"
+    title: "Club racing, with two races from 1.30 pm"
+  - when: "Saturday mornings"
+    title: "Junior squad training"
+  - when: "Sunday mornings in school term"
+    title: "Learn to Sail, levels 1 and 2"

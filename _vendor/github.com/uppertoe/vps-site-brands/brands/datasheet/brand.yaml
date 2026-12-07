@@ -1,0 +1,48 @@
+# Datasheet: a drawing sheet and an instrument panel. Near-monochrome graphite
+# with one signal blue; amber and red only past a limit. Public Sans with
+# tabular figures. States are a shape and a word; units take SI spacing
+# ("61 %"). The edge strip marks a crossed limit or a stretch with no data.
+# For Monitor and operator apps.
+#
+# A version 2 pack: it declares choices, and the generator derives every
+# colour in light and in dark. A fictional club's pack, for the Backbar
+# demonstration; it is not any real organisation's identity. Run
+# go run ./cmd/packgen . after changing it.
+contract: 2
+name: datasheet
+organisation: South Bay Sailing Club
+short_name: South Bay
+colour:
+  primary: "#1f5fbf"
+  highlight: "#c9a227"
+  accents: ["#5f7383", "#4d6a5a", "#7a6a8a"]
+  neutral: "#3b4450"
+  neutral_chroma: 0.006
+  footer: surface-2
+  light_ground: 0.972
+  light_surface_2: 0.95
+  dark_ground: 0.205
+type:
+  heading: Public Sans
+  body: Public Sans
+  figures: ""
+  body_size: 16
+  heading_weight: 600
+  heading_tracking: -0.01
+shape:
+  layer: 6
+  control: 4
+  small: 2
+  border: 1
+density: compact
+motion: productive
+material: sheet
+navigation: top
+texture: edge
+states: shapes
+units: si
+dark: true
+# For a static site's header band: plain, pinstripes or dots.
+motif: plain
+section_colours: ["#1f5fbf", "#5f7383", "#4d6a5a", "#7a6a8a"]
+line_colours: ["#1f5fbf"]

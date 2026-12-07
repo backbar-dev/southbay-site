@@ -1,0 +1,12 @@
+/* Status colours, the same in every pack, so that no organisation's palette
+   can make an emergency look routine. Text pairs keep 4.5:1. */
+:root {
+  --status-important-tint: #fff3d1;
+  --status-important-edge: #b7791f;
+  --status-important-ink: #4a2f00;
+  --status-danger: #b42318;
+  --status-danger-tint: #fde4e4;
+  --status-danger-ink: #7f1d1d;
+  --status-ok-tint: #e9f6e0;
+  --status-ok-ink: #2f5a10;
+}

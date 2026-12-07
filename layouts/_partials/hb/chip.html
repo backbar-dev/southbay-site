@@ -1,0 +1,28 @@
+{{- /* The access label for a section, from its access: (dict "access" "…").
+  The staff wording was approved on 2026-12-04, apart from signed_in's, which
+  is proposed. A site whose site.yaml says readers: members (a club or a
+  community group) uses the member wording instead, which the owner approved on
+  2026-12-07 (STRINGS.md). A site that leaves readers out is built exactly as before.
+  No label is drawn on a site that is public throughout
+  (hb/labels-shown.html). */ -}}
+{{- $a := .access -}}
+{{- if not (partialCached "hb/labels-shown.html" "labels-shown") }}{{ $a = "" }}{{ end -}}
+{{- if eq hugo.Data.site.readers "members" -}}
+{{- if eq $a "public" -}}
+  <span class="hb-chip hb-chip-public">Open to everyone</span>
+{{- else if eq $a "protected" -}}
+  <span class="hb-chip hb-chip-staff">Members sign in</span>
+{{- else if eq $a "signed_in" -}}
+  <span class="hb-chip hb-chip-person">Members sign in each time</span>
+{{- else if eq $a "emergency" -}}
+  <span class="hb-chip hb-chip-emergency">Members, or an access card</span>
+{{- end -}}
+{{- else if eq $a "public" -}}
+  <span class="hb-chip hb-chip-public">Open to everyone</span>
+{{- else if eq $a "protected" -}}
+  <span class="hb-chip hb-chip-staff">Staff sign in</span>
+{{- else if eq $a "signed_in" -}}
+  <span class="hb-chip hb-chip-person">Staff sign in on every computer</span>
+{{- else if eq $a "emergency" -}}
+  <span class="hb-chip hb-chip-emergency">Staff, or an access card</span>
+{{- end -}}

@@ -1,0 +1,27 @@
+{{- /* How a shortcode was written: "%" for {{% name %}} or "<" for
+  {{< name >}}, read from the content file at the shortcode's own position
+  (.Position), so that the answer does not depend on how the name is spelt
+  or spaced. The context is the shortcode. Hugo gives the column in bytes;
+  strings.Substr counts characters, so the loop finds the character offset
+  whose prefix is that many bytes long. Anything it cannot read counts as
+  "<", the unsafe notation. */ -}}
+{{- $notation := "<" -}}
+{{- with try (os.ReadFile .Position.Filename) -}}
+  {{- with .Value -}}
+    {{- $lines := split . "\n" -}}
+    {{- $n := sub $.Position.LineNumber 1 -}}
+    {{- if and (ge $n 0) (lt $n (len $lines)) -}}
+      {{- $line := index $lines $n -}}
+      {{- $bytes := sub $.Position.ColumnNumber 1 -}}
+      {{- range seq 0 (strings.RuneCount $line) -}}
+        {{- if eq (len (strings.Substr $line 0 .)) $bytes -}}
+          {{- if eq (strings.Substr $line . 2) "{{" -}}
+            {{- $c := strings.Substr $line (add . 2) 1 -}}
+            {{- if eq $c "%" }}{{ $notation = "%" }}{{ end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $notation -}}

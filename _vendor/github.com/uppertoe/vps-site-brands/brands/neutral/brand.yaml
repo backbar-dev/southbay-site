@@ -1,0 +1,9 @@
+# The neutral pack: what a site or app shows until it picks an
+# organisation's pack. It uses system fonts, so it needs no font files.
+name: neutral
+organisation: ""
+short_name: ""
+motif: plain
+heading_font: ""
+section_colours: ["#2f5d8a", "#2f7d6d", "#7a4f9a", "#b26a00"]
+line_colours: ["#2f5d8a"]

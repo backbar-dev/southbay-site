@@ -1,0 +1,24 @@
+{{- /* Project override of Hextra's list.html: a section's landing page, with
+  the section's own pages as cards. Only the pages of this section are
+  listed, because they share its readers. */ -}}
+{{ define "main" }}
+{{- $sec := partial "hb/section.html" . -}}
+<div class="hb-shell">
+  {{ partial "hb/side.html" . }}
+  <main id="content" class="hb-main">
+    {{ partial "hb/page-head.html" . }}
+    <div class="content">{{ .Content }}</div>
+    {{- with .Pages.ByWeight }}
+    <ul class="hb-cards">
+      {{- range . }}
+      <li class="hb-card {{ $sec.colour }}">
+        <a href="{{ .RelPermalink }}"><span class="hb-card-title">{{ .LinkTitle }}</span>
+        {{- with .Description }}<span class="hb-card-text">{{ . }}</span>{{ end }}</a>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{ partial "hb/page-end.html" . }}
+  </main>
+</div>
+{{ end }}

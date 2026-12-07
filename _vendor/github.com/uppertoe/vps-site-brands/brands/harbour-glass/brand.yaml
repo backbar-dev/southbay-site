@@ -1,0 +1,44 @@
+# Harbour glass: glass chrome over a plain cool ground, with content on opaque
+# layers. Titles in Source Serif 4 and text in Public Sans. Optional, and for
+# the demonstration only until it has been measured on a cheap Android phone.
+#
+# A version 2 pack: it declares choices, and the generator derives every
+# colour in light and in dark. A fictional club's pack, for the Backbar
+# demonstration; it is not any real organisation's identity. Run
+# go run ./cmd/packgen . after changing it.
+contract: 2
+name: harbour-glass
+organisation: South Bay Sailing Club
+short_name: South Bay
+colour:
+  primary: "#0b7a83"
+  highlight: "#7cc7c9"
+  accents: ["#5aa9b8", "#e07a5f", "#6b7fbf"]
+  neutral: "#3d5560"
+  neutral_chroma: 0.014
+  light_ground: 0.962
+  light_surface_2: 0.94
+type:
+  heading: Source Serif 4
+  body: Public Sans
+  figures: ""
+  body_size: 17
+  heading_weight: 600
+  heading_tracking: -0.012
+shape:
+  layer: 18
+  control: 12
+  small: 4
+  border: 1
+density: default
+motion: standard
+material: glass
+navigation: sidebar
+texture: none
+states: symbols
+units: plain
+dark: true
+# For a static site's header band: plain, pinstripes or dots.
+motif: plain
+section_colours: ["#0b7a83", "#5aa9b8", "#e07a5f", "#6b7fbf"]
+line_colours: ["#0b7a83"]

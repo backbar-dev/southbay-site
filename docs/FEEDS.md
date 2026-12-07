@@ -1,0 +1,83 @@
+# The home page's two feeds
+
+The home page shows two things that change while the site does not: the
+noticeboard ("Around the club") and the strip of the server's figures ("The
+club's server"). Both are fetched by `assets/js/club.js` from public, cached
+feeds. The page is built without them, so a reader without JavaScript sees a
+sentence saying the figures have not been loaded, and the link to
+Observatory.
+
+## The server's figures: Monitor's summary
+
+`params.club.feeds.monitor` is Monitor's public summary,
+`https://monitor.backbar.run/api/monitor/v1/summary` (`backbar.monitor.api/1`).
+Monitor sends `Access-Control-Allow-Origin` only to the origin in its
+`SITE_ORIGIN` setting, which must be `https://southbay.backbar.run`.
+
+| Figure | From | When it has no value |
+|---|---|---|
+| Memory in use | `memory_total_mib` less `memory_available_mib` | Not measured |
+| Processor in use | `cpu_busy_share`, with `cpu_cores` | Not measured |
+| Disk in use | the first of `disks`, `used_gib` of `total_gib` | Not measured |
+| Apps running | `apps_running` | Not measured |
+| Requests each second | `request_rate` | Not measured |
+
+A figure is shown only when its `status` is `measured` and it has a number.
+The strip is out of date when Monitor's `snapshot.freshness.state` is `stale`,
+or when the figures are older than `stale_after_seconds` by the reader's
+clock, and it is unavailable when the state is `unavailable`, `data` is null,
+or the request fails.
+
+## The noticeboard: `backbar.noticeboard/1`
+
+`params.club.feeds.noticeboard` is the Front desk's feed, which does not
+exist yet; the setting stays empty until it does, and the noticeboard says
+the front desk is not running. This is the shape the site reads, for the
+Front desk's builder:
+
+```json
+{
+  "schema": "backbar.noticeboard/1",
+  "generated_at": "2026-12-07T09:45:00Z",
+  "stale_after_seconds": 300,
+  "counts": [
+    {"name": "visitors_this_week", "value": 24, "scope": "current", "sampled_at": "2026-12-07T09:45:00Z"},
+    {"name": "visits_all_time", "value": null, "scope": "lifetime", "reason": "…"}
+  ],
+  "events": [
+    {"event": "booking.made", "tag": "7F2", "at": "2026-12-07T09:44:00Z", "resource": "dinghy"},
+    {"event": "backup.verified", "at": "2026-12-07T09:30:00Z"}
+  ]
+}
+```
+
+- `counts[].name` is one of `visitors_this_week`, `bookings_today` and
+  `visits_all_time`; any other name is ignored. A count with a null value, or
+  without `sampled_at`, is shown as "Not counted", never as 0. `scope` is
+  `current` or `lifetime`.
+- `events[].event` is one of the fixed vocabulary the owner approved on
+  7 December 2026 (backbar-dev/examples, docs/living-demo-roadmap.md,
+  section 5): `booking.made`, `booking.cancelled`, `request.submitted`,
+  `request.resolved`, `loan.made`, `access.refused`, `visit.started`,
+  `backup.verified`, `update.applied` and `update.held`. Any other event is
+  dropped.
+- `tag` is three characters from `0-9A-F`, required for the six visitor
+  events and ignored for the rest. An event with a missing or malformed tag
+  is dropped.
+- `resource` is used by the five events that can name one (bookings,
+  requests and loans), and only when it is one of the approved keys:
+  `dinghy`, `keelboat`, `clubroom`, `training_room`, `rescue_boat`,
+  `boat_shed`, `ramp`, `buoyancy_aid`, `radio` and `sail`. Otherwise the
+  event's resource-free line is shown.
+- `at` is UTC, rounded to the minute. An event without a valid time is
+  dropped. At most eight events are shown, in the order the feed gives.
+- Every sentence on the noticeboard is the site's own (STRINGS.md). Nothing
+  from the feed is shown except the tag, the time and the counts' numbers,
+  and the script writes them as text.
+
+## Fixtures
+
+`fixtures/` holds one file of each feed for a local preview; its README says
+how they are kept from ever being shown as live. `make preview` serves the
+site with them, and `testdata/club/test_feeds.py` tests every rule above in
+a browser.

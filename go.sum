@@ -1,0 +1,11 @@
+github.com/uppertoe/vps-site-brands v0.1.0 h1:rVewN/IYhn5AAJ7zDWcvB5jmR5MiwEPeVGRQVVKvxCg=
+github.com/uppertoe/vps-site-brands v0.1.0/go.mod h1:7XnWbYTpU9CHtGRDfqR0Qii8aQlIzJUeSFka4INrWnA=
+github.com/uppertoe/vps-site-brands v0.1.1 h1:nf/MPgV6F+3sy1M15PK2RhJ6hQ28HDaVZ5gEr0Ne4XQ=
+github.com/uppertoe/vps-site-brands v0.1.1/go.mod h1:7XnWbYTpU9CHtGRDfqR0Qii8aQlIzJUeSFka4INrWnA=
+github.com/uppertoe/vps-site-brands v0.2.0 h1:6sEh/s4TKf+xri+R7ztsITlX+DxOZ9hXqudQP/GZESc=
+github.com/uppertoe/vps-site-brands v0.2.0/go.mod h1:BQlYxo7U+L5IGpCO8OqgUQJKrXMLU5GOkQci/DZlvBs=
+github.com/uppertoe/vps-site-brands v0.3.0 h1:VN1vU/rabcZQ9Klxzvw9cUqZArOsQMY3+ivRbe6+EIU=
+github.com/uppertoe/vps-site-brands v0.3.0/go.mod h1:BQlYxo7U+L5IGpCO8OqgUQJKrXMLU5GOkQci/DZlvBs=
+gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
+gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=

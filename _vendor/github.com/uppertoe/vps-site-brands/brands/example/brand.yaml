@@ -1,0 +1,15 @@
+# The example pack: a fictional organisation, to show what an
+# organisation's own pack looks like. It is not any real organisation's
+# identity. Copy it to start a pack of your own; CONTRACT.md lists the rules.
+name: example
+organisation: Example Organisation
+short_name: Example
+# The header motif: pinstripes, dots or plain. Each pack keeps one.
+motif: pinstripes
+heading_font: Figtree
+# Colours a site or app picks from for its sections, in order. They are used
+# only as borders and bars, never as text colour, and each keeps at least
+# 1.6:1 against white.
+section_colours: ["#1d6a72", "#e8a33d", "#7b4b94", "#c4553a"]
+# The line under the header and across the home page hero.
+line_colours: ["#1d6a72", "#e8a33d", "#7b4b94"]

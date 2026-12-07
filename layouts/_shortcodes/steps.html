@@ -1,0 +1,7 @@
+{{- /* Changed from the theme's steps, so that it works with raw HTML off.
+  Write it {{% steps %}} ... {{% /steps %}}, as the theme's documentation
+  does. The text becomes a Markdown blockquote marked [!HBSTEPS], which the
+  blockquote render hook wraps in the theme's steps markup, so each step's
+  heading stays in the page's contents and search. See
+  layouts/_partials/hb/markdown-block.html. */ -}}
+{{- partial "hb/markdown-block.html" (dict "sc" . "head" "> [!HBSTEPS]" "text" .InnerDeindent) -}}

@@ -1,0 +1,48 @@
+/* The example pack, for a fictional organisation. Text pairs keep 4.5:1;
+   check with `make check`. The status colours (important, emergency) are
+   not set here: status.css fixes them for every pack. */
+@import url("../fonts/fonts.css");
+
+:root {
+  --brand-accent: #1d6a72;
+  --brand-accent-ink: #ffffff;
+  --brand-ground: #f5f8f7;
+  --brand-surface: #ffffff;
+  --brand-ink: #1b2727;
+  --brand-muted: #4b5d5d;
+  --brand-rule: #d5e0de;
+  --brand-font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --brand-font-heading: "Figtree", var(--brand-font-body);
+
+  --brand-band: #1d6a72;
+  --brand-band-ink: #ffffff;
+  --brand-band-deep: #0f4248;
+  --brand-footer: #0f4248;
+  --brand-footer-ink: #ffffff;
+  --brand-highlight: #e8a33d;
+  --brand-accent-tint: #e2f0ee;
+  --brand-accent-tint-ink: #0f4a50;
+  --brand-line: linear-gradient(90deg, #1d6a72 0 34%, #e8a33d 34% 67%, #7b4b94 67%);
+  --brand-motif: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 9px);
+  --brand-hero-wash:
+    radial-gradient(60% 80% at 0% 0%, rgba(29, 106, 114, 0.14), transparent 70%),
+    radial-gradient(40% 60% at 100% 0%, rgba(232, 163, 61, 0.16), transparent 70%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-brand-dark] {
+    --brand-accent: #6cc3c9;
+    --brand-accent-ink: #08222a;
+    --brand-ground: #0f1819;
+    --brand-surface: #162223;
+    --brand-ink: #e5eeee;
+    --brand-muted: #a0b3b3;
+    --brand-rule: #2a3a3b;
+    --brand-band: #14525a;
+    --brand-band-deep: #0a3136;
+    --brand-footer: #0a3136;
+    --brand-accent-tint: #173839;
+    --brand-accent-tint-ink: #cdebea;
+    --brand-hero-wash: none;
+  }
+}

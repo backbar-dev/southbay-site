@@ -1,0 +1,189 @@
+# >>> generated from site.yaml by `make access`; do not edit by hand
+# The site's address and name come from site.yaml. On a public site with
+# protected sections, the cascade keeps each protected section out of the
+# search index, the sitemap, the feeds and the site-wide page lists, and
+# asks search engines not to index it. The server's Caddy rules decide who
+# may read it.
+baseURL = "https://southbay.backbar.run/"
+title = "South Bay Sailing Club"
+# Signed_in sections are kept out of everything that the organisation's network
+# or a card can fetch, on a protected site as on a public one.
+cascade = [
+  { target = { path = "{/handbook,/handbook/**}" }, build = { list = "local" }, sitemap = { disable = true }, params = { excludeSearch = true, noindex = true } },
+  { target = { path = "/handbook" }, params = { sidebar = { exclude = true } } },
+]
+# Tag and category pages list every page that carries the term, local
+# pages included, so a site with protected sections has none.
+disableKinds = ["taxonomy", "term"]
+# <<< end of generated block
+
+# =============================================================================
+#  Hugo settings (Hextra theme)
+#
+#  The site's address, its name and who may read each part come from
+#  site.yaml, through the block above. Most edits happen in content/; this
+#  file sets the navigation bar, search and the theme's options.
+# =============================================================================
+
+# Build a robots.txt. Protected pages also carry a noindex tag.
+enableRobotsTXT = true
+
+# Show "Last updated" dates from git history. The build server clones the
+# repository, so this works there as it does locally.
+enableGitInfo = true
+
+defaultContentLanguage = "en"
+locale = "en-AU"
+
+theme = "hextra"
+
+# The brand pack comes from a Hugo module, vendored under _vendor/ so that
+# the build server needs neither Go, the network nor access to the pack's
+# repository. vps-site-brands holds the fonts, the status colours and the
+# kit's packs; an organisation's own pack comes from its own module, which
+# `make access` imports below when site.yaml's `brand` names it. Renovate
+# updates go.mod; then run `make brands` to refresh _vendor/.
+[module]
+  [[module.imports]]
+    path = "hextra"
+  [[module.imports]]
+    path = "github.com/uppertoe/vps-site-brands"
+  # >>> the brand pack's module, written from site.yaml by `make access`
+  # The pack comes from github.com/uppertoe/vps-site-brands, imported above.
+  # <<< end of the brand pack's module
+
+[frontmatter]
+  lastmod = [":git", "lastmod", "date", "publishDate"]
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # Raw HTML in Markdown is off, so that page content cannot carry script.
+      unsafe = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+# -----------------------------------------------------------------------------
+#  The Handbook layout lists every section from site.yaml beside each page,
+#  with its colour and access label, and does not use this menu. A section's
+#  name shows to everyone, so name a protected section in a way that gives
+#  nothing away, such as "Staff resources".
+# -----------------------------------------------------------------------------
+[menu]
+  [[menu.main]]
+    name = "Search"
+    weight = 9
+    [menu.main.params]
+      type = "search"
+
+[params]
+  description = "South Bay Sailing Club"
+  externalLinkDecoration = true
+  # Must stay a direct [params] key, above every [params.*] table.
+  displayUpdatedDate = true
+  dateFormat = "2 January 2006"
+
+  [params.navbar]
+    displayTitle = true
+    displayLogo = true
+    width = "wide"
+    [params.navbar.logo]
+      path = "images/logo.svg"
+      width = 28
+      height = 28
+
+  [params.theme]
+    default = "light"
+    displayToggle = false
+
+  [params.footer]
+    enable = true
+    displayCopyright = false
+    displayPoweredBy = false
+
+  # Search runs in the browser from a file the build writes. The search
+  # library is vendored in assets/js, so the site never calls another
+  # server. On a public site with protected sections, the search covers the
+  # public pages only.
+  [params.search]
+    enable = true
+    type = "flexsearch"
+    [params.search.flexsearch]
+      index = "content"
+      tokenize = "forward"
+      js = "js/flexsearch.bundle.min.js"
+
+  [params.editURL]
+    enable = false
+
+  [params.page]
+    width = "normal"
+    [params.page.contextMenu]
+      enable = false
+
+  # Image zoom loads its script from a CDN unless the script is vendored, so
+  # it stays off.
+  # Icons are the theme's own set only. A name such as lucide:x would make
+  # the build fetch an SVG from a CDN and paste it into the page.
+  [params.icons.remote]
+    enable = false
+
+  [params.imageZoom]
+    enable = false
+
+  # layouts/_markup/render-image.html resizes images in page bundles and
+  # converts them to WebP.
+  [params.imageProcessing]
+    maxWidth = 1600
+    quality = 82
+
+  [params.highlight.copy]
+    enable = true
+    display = "hover"
+
+# HTML for every page, and a feed for each section. Hextra's llms.txt output
+# is left out on purpose.
+[outputFormats]
+  # The service worker that saves pages for offline use, built from
+  # layouts/home.serviceworker.js and served at /sw.js.
+  [outputFormats.serviceworker]
+    mediaType = "text/javascript"
+    baseName = "sw"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["html", "serviceworker"]
+  page = ["html"]
+  section = ["html", "rss"]
+
+# -----------------------------------------------------------------------------
+#  South Bay Sailing Club: the club's own settings, read by layouts/home.html,
+#  the footer and assets/js/club.js.
+# -----------------------------------------------------------------------------
+[params.club]
+  # The club's own burgee and wordmark have not been made yet (owner,
+  # 7 December 2026), so the header shows the club's name in text and leaves
+  # the pack's logo out.
+  textWordmark = true
+  # "Visit the club" is a plain link until the Front desk runs. It points to
+  # a page that says so.
+  visitURL = "/visit/"
+  # Observatory (Monitor), "How our systems run".
+  observatoryURL = "https://monitor.backbar.run/"
+  # Observatory's cost page; Observatory's front page until that page exists.
+  costsURL = "https://monitor.backbar.run/"
+  # The build journal's page for this site, with the site's edit history
+  # (backbar-dev/build-journal, /apps/website/).
+  journalURL = "https://journal.backbar.run/apps/website/"
+  [params.club.feeds]
+    # Monitor's public summary (backbar.monitor.api/1). Monitor allows this
+    # site's origin to read it (its SITE_ORIGIN setting).
+    monitor = "https://monitor.backbar.run/api/monitor/v1/summary"
+    # The Front desk's noticeboard feed (backbar.noticeboard/1, docs/FEEDS.md).
+    # Empty until the Front desk runs; the noticeboard then says it is not
+    # open yet. Fixtures never go here: see fixtures/README.md.
+    noticeboard = ""

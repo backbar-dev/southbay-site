@@ -1,0 +1,32 @@
+{{- /* Project override of Hextra's baseof.html for the Handbook layout: the
+  brand header band, the section menu, the footer and the Handbook script's
+  hooks (offline banner, progress bar, toast, back to top). The theme's
+  navbar, sidebar, footer and search dialog are not used. The <html>
+  element carries what the Handbook script needs to know about the site and
+  the page; the service worker adds data-reader and data-saved-at. */ -}}
+{{- $sec := partial "hb/section.html" . -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}" dir="ltr"
+  data-brand="{{ hugo.Data.site.brand | default "neutral" }}"{{ with partialCached "hb/brand.html" "brand" }}{{ if .v2 }} data-brand-contract="2" data-material="{{ .material }}"{{ end }}{{ end }}
+  data-access="{{ $sec.access }}"
+  data-section="{{ $sec.path }}"
+  data-site-offline="{{ cond (hugo.Data.site.offline | default false) "true" "false" }}"
+  data-offline="{{ cond (and hugo.Data.site.offline (ne $sec.offline false)) "true" "false" }}"
+  data-recent="{{ cond (hugo.Data.site.recently_viewed | default false) "true" "false" }}"
+  {{- if .IsPage }} data-kind="page"{{ end }}>
+  {{- partial "head.html" . -}}
+  <body class="hb">
+    <a class="hb-skip" href="#content">Skip to content</a>
+    {{- partial "hb/header.html" . -}}
+    <div class="hb-progress" hidden><span></span></div>
+    <p class="hb-offline" role="status" hidden>
+      <span class="hb-offline-phone">This phone is offline. Pages saved for offline use are still available.</span>
+      <span class="hb-offline-device">This device is offline. Pages saved for offline use are still available.</span>
+    </p>
+    {{- block "main" . }}{{ end -}}
+    {{- partial "hb/footer.html" . -}}
+    <button class="hb-top" type="button" aria-label="Back to the top of the page" hidden>Top</button>
+    <p class="hb-toast" role="status" aria-live="polite"></p>
+    {{- partial "scripts.html" . -}}
+  </body>
+</html>

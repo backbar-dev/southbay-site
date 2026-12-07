@@ -1,0 +1,20 @@
+{{- /* The section a page belongs to, from data/site.json: returns a dict
+  with path, access (public, protected, signed_in, emergency), colour (the class
+  that sets --hb-colour) and the landing page. Pages directly in content/ follow the
+  site's access and have no section. Emergency sections always take the
+  danger colour, so that no palette makes an emergency look routine. */ -}}
+{{- $page := . -}}
+{{- $brand := partialCached "hb/brand.html" "brand" -}}
+{{- $out := dict "path" "" "access" hugo.Data.site.access "colour" "hb-caccent" "landing" site.Home -}}
+{{- with $page.Section -}}
+  {{- $path := . -}}
+  {{- range hugo.Data.site.sections -}}
+    {{- if eq .path $path -}}
+      {{- $colours := $brand.colours -}}
+      {{- $colour := print "hb-c" (mod (int .colour) (len $colours)) -}}
+      {{- if eq .access "emergency" }}{{ $colour = "hb-cdanger" }}{{ end -}}
+      {{- $out = dict "path" $path "access" .access "colour" $colour "landing" (site.GetPage (print "/" $path)) "offline" .offline -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

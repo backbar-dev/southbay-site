@@ -1,0 +1,38 @@
+{{- /* The section menu, used beside the page and in the phone menu: every
+  section's landing page, with its colour and access label, and the pages
+  of the current section only. A page never lists the pages of another
+  section, whose readers may differ; a section's landing page is its door,
+  which every reader may see. Args: page, id (a prefix for element ids). */ -}}
+{{- $page := .page -}}
+{{- $cur := partial "hb/section.html" $page -}}
+{{- $brand := partialCached "hb/brand.html" "brand" -}}
+<ul class="hb-sections">
+  {{- range hugo.Data.site.sections }}
+    {{- $s := . -}}
+    {{- with site.GetPage (print "/" $s.path) }}
+      {{- $landing := . -}}
+      {{- $colour := print "hb-c" (mod (int $s.colour) (len $brand.colours)) -}}
+      {{- if eq $s.access "emergency" }}{{ $colour = "hb-cdanger" }}{{ end -}}
+      {{- $here := eq $cur.path $s.path }}
+  <li class="hb-section {{ $colour }}{{ if $here }} hb-section-current{{ end }}" data-section="{{ $s.path }}" data-access="{{ $s.access }}">
+    <a class="hb-section-link" href="{{ $landing.RelPermalink }}"{{ if eq $page $landing }} aria-current="page"{{ end }}>
+      <span class="hb-swatch" aria-hidden="true"></span>
+      <span class="hb-section-title">{{ $landing.LinkTitle }}</span>
+    </a>
+    {{ partial "hb/chip.html" (dict "access" $s.access) }}
+    <span class="hb-saved" hidden></span>
+    {{- if $here }}
+      {{- with $landing.Pages.ByWeight }}
+    <ul class="hb-pages">
+        {{- range . }}
+      <li><a href="{{ .RelPermalink }}"{{ if eq $page . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a><span class="hb-saved" hidden></span></li>
+        {{- end }}
+    </ul>
+      {{- end }}
+    {{- else if and (eq $cur.access "public") (ne $s.access "public") }}
+    <p class="hb-signin-hint">Sign in to see these pages</p>
+    {{- end }}
+  </li>
+    {{- end }}
+  {{- end }}
+</ul>

@@ -1,0 +1,109 @@
+/* South Bay Sailing Club: the home page, the noticeboard and the strip of
+   the server's figures. Bundled after the pack and the Handbook layout, so
+   the pack's tokens (Sailcloth, contract 2) are already set.
+
+   The design rules: no pills (nothing that can wrap is rounded beyond a
+   quarter of its height), lists are rows divided by rules, symbols only where
+   they identify something and never in tinted tiles, flush left, and one
+   texture, the edge strip, which marks only what is outside normal: a feed
+   that is out of date or cannot be read. */
+
+.i { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
+
+.sb-home { background: var(--brand-ground); color: var(--brand-ink); padding-bottom: var(--space-8); }
+.sb-wrap { max-width: 72rem; margin: 0 auto; padding-inline: clamp(var(--space-4), 4vw, var(--space-8)); box-sizing: border-box; }
+.sb-home h2 { font-family: var(--brand-font-heading); font-size: var(--text-xl); line-height: 1.2; margin: 0 0 var(--space-3); }
+.sb-home h3 { font-family: var(--brand-font-heading); font-size: var(--text-lg); line-height: 1.25; margin: var(--space-5) 0 var(--space-3); }
+.sb-home p { max-width: var(--measure, 68ch); }
+.sb-home a { color: var(--brand-link); text-decoration: underline; text-underline-offset: 0.18em; }
+.sb-home a:focus-visible, .sb-footer a:focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 2px; border-radius: 2px; }
+.sb-small { display: block; font-size: var(--text-sm); color: var(--brand-muted); line-height: 1.45; }
+
+/* The opening: the club's name at display size, a sentence, two links. */
+.sb-hero { padding: var(--space-8) 0 var(--space-7); border-bottom: 1px solid var(--brand-rule); }
+.sb-hero h1 { font-family: var(--brand-font-heading); font-size: var(--text-display, clamp(2.5rem, 6vw, 4.25rem));
+  line-height: 1.05; margin: 0 0 var(--space-4); max-width: 14ch; letter-spacing: var(--brand-heading-tracking); }
+.sb-lede { font-size: var(--text-lg); line-height: 1.5; margin: 0 0 var(--space-5); }
+.sb-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+.sb-home .sb-button { display: inline-flex; align-items: center; min-height: max(44px, var(--brand-control-h)); box-sizing: border-box;
+  padding: 0.7em 1.15em; line-height: 1.25; border: var(--brand-border, 1px) solid var(--brand-edge); border-radius: var(--brand-radius-s);
+  background: var(--brand-surface); color: var(--brand-ink); text-decoration: none; font-weight: 600; }
+.sb-home .sb-button--primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--brand-on-primary); }
+.sb-home .sb-button:hover { text-decoration: underline; }
+
+/* The season beside the noticeboard on a wide screen. */
+.sb-columns { display: grid; gap: var(--space-7); padding-top: var(--space-7); }
+@media (min-width: 60rem) { .sb-columns { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+.sb-fleet, .sb-news, .sb-members, .sb-strip { padding-top: var(--space-7); }
+
+/* Rows that lead with a date or a count. */
+.sb-dates, .sb-rows, .sb-events { list-style: none; margin: 0 0 var(--space-4); padding: 0; }
+.sb-dates li, .sb-rows li, .sb-events li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0; border-top: 1px solid var(--brand-rule); }
+.sb-dates li:last-child, .sb-rows li:last-child, .sb-events li:last-child { border-bottom: 1px solid var(--brand-rule); }
+.sb-events li { grid-template-columns: 5.5rem minmax(0, 1fr); }
+.sb-date { font-variant-numeric: tabular-nums; color: var(--brand-muted); font-size: var(--text-sm); padding-top: 0.15em; }
+.sb-rows li { grid-template-columns: 4.5rem minmax(0, 1fr); align-items: start; }
+.sb-row-lead { display: inline-flex; align-items: center; gap: var(--space-2); font-variant-numeric: tabular-nums; }
+.sb-count { font-family: var(--brand-font-heading); font-size: var(--text-xl); line-height: 1; }
+.sb-row-main { display: block; }
+.sb-row-main strong { font-weight: 600; }
+.sb-news .sb-rows li { grid-template-columns: 11rem minmax(0, 1fr); }
+@media (max-width: 40rem) {
+  .sb-dates li, .sb-news .sb-rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+}
+
+/* The noticeboard is the one layer on the page: a list that changes. */
+.sb-board { align-self: start; background: var(--brand-surface); border: var(--brand-border, 1px) solid var(--brand-rule);
+  border-radius: var(--brand-radius-l); padding: var(--space-5); }
+.sb-board .sb-events li:last-child { border-bottom: 0; }
+
+/* Counts and figures: a value set large beside its label. */
+.sb-counts, .sb-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: var(--space-4) var(--space-5);
+  margin: 0 0 var(--space-4); }
+.sb-counts[hidden], .sb-figures[hidden], .sb-events[hidden] { display: none; }
+.sb-counts dt, .sb-figures dt { font-size: var(--text-sm); color: var(--brand-muted); margin: 0; }
+.sb-counts dd, .sb-figures dd { margin: 0; }
+.sb-value { display: block; font-size: var(--text-lg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sb-missing { color: var(--brand-muted); font-weight: 400; }
+
+/* The state line: a symbol and a sentence. The edge strip marks a feed that
+   is out of date or cannot be read, and nothing else. */
+.sb-state { margin: 0 0 var(--space-4); }
+.sb-state-text { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; padding: var(--space-2) 0; }
+.sb-state-text[data-state="loading"] { color: var(--brand-muted); }
+.sb-state-text[data-state="stale"], .sb-state-text[data-state="unavailable"] {
+  position: relative; padding: var(--space-3) var(--space-3) var(--space-3) calc(5px + var(--space-3));
+  background: color-mix(in oklab, var(--brand-ink) 4%, var(--brand-surface)); border-radius: 0;
+}
+.sb-state-text[data-state="stale"]::before, .sb-state-text[data-state="unavailable"]::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 5px;
+  background: repeating-linear-gradient(45deg, color-mix(in oklab, var(--brand-ink) 48%, transparent) 0 2.5px, transparent 2.5px 5px);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), print {
+  .sb-state-text[data-state="stale"]::before, .sb-state-text[data-state="unavailable"]::before { background: color-mix(in oklab, var(--brand-ink) 48%, var(--brand-surface)); }
+}
+@media (forced-colors: active) {
+  .sb-state-text[data-state="stale"]::before, .sb-state-text[data-state="unavailable"]::before { background: none; border-left: 5px solid CanvasText; }
+}
+/* While loading, a quiet placeholder in the shape of the list. */
+.sb-board[data-state="loading"] .sb-state::after, .sb-strip[data-state="loading"] .sb-state::after {
+  content: ""; display: block; height: 4.5rem; margin-top: var(--space-3); border-radius: var(--brand-radius-s);
+  background: color-mix(in oklab, var(--brand-ink) 6%, var(--brand-surface));
+}
+
+/* A preview with fixture data says so above everything else. */
+.sb-fixture { margin: 0 0 var(--space-3); padding: var(--space-3); border: 2px dashed var(--brand-edge); border-radius: var(--brand-radius-s);
+  font-weight: 600; }
+
+/* The strip of the server's figures sits on the page, ruled above. */
+.sb-strip { border-top: 1px solid var(--brand-rule); margin-top: var(--space-7); }
+
+/* The footer's links and the line that says the club is fictional. */
+.sb-footer { display: grid; gap: var(--space-2); }
+.sb-footer p { margin: 0; max-width: var(--measure, 68ch); }
+.sb-footer a { color: inherit; text-decoration: underline; }
+.sb-footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
+.sb-footer-links a { display: inline-block; padding-block: var(--space-2); }
+.sb-fiction { font-size: var(--text-sm); }

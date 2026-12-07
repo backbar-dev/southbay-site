@@ -1,0 +1,21 @@
+{
+  "schema": "backbar.noticeboard/1",
+  "fixture": true,
+  "note": "Fixture data for a local preview. Nobody did these things.",
+  "generated_at": "2026-12-07T09:45:00Z",
+  "stale_after_seconds": 300,
+  "counts": [
+    {"name": "visitors_this_week", "value": 24, "scope": "current", "sampled_at": "2026-12-07T09:45:00Z"},
+    {"name": "bookings_today", "value": 7, "scope": "current", "sampled_at": "2026-12-07T09:45:00Z"},
+    {"name": "visits_all_time", "value": null, "scope": "lifetime", "reason": "The front desk has not counted visits since it opened."}
+  ],
+  "events": [
+    {"event": "booking.made", "tag": "7F2", "at": "2026-12-07T09:44:00Z", "resource": "dinghy"},
+    {"event": "access.refused", "tag": "B14", "at": "2026-12-07T09:41:00Z"},
+    {"event": "request.submitted", "tag": "C82", "at": "2026-12-07T09:37:00Z", "resource": "rescue_boat"},
+    {"event": "backup.verified", "at": "2026-12-07T09:30:00Z"},
+    {"event": "booking.made", "tag": "91A", "at": "2026-12-07T09:22:00Z", "resource": "clubroom"},
+    {"event": "visit.started", "at": "2026-12-07T09:20:00Z"},
+    {"event": "request.resolved", "tag": "C82", "at": "2026-12-07T09:05:00Z"}
+  ]
+}

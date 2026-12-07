@@ -1,0 +1,9 @@
+{{- /* Changed from the theme's details, so that it works with raw HTML off.
+  Write it {{% details title="..." closed="true" %}} ... {{% /details %}},
+  as the theme's documentation does. The text becomes a Markdown blockquote
+  marked [!HBDETAILS], with + (open) or - (closed) and the title, which the
+  blockquote render hook renders as the theme's details markup. See
+  layouts/_partials/hb/markdown-block.html. */ -}}
+{{- $title := replaceRE `\s+` " " (.Get "title" | default "") -}}
+{{- $sign := cond (eq (.Get "closed") "true") "-" "+" -}}
+{{- partial "hb/markdown-block.html" (dict "sc" . "head" (printf "> [!HBDETAILS]%s %s" $sign $title) "text" .InnerDeindent) -}}

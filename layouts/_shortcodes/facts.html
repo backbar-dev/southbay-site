@@ -1,0 +1,15 @@
+{{- /* The "In short" box at the top of a page: the few facts a reader needs
+  first, each with an icon and a label. Usage:
+    {{< facts >}}
+    {{< fact icon="clock" label="Food" >}}Up to six hours before{{< /fact >}}
+    {{< /facts >}}
+  An optional title replaces "In short". Only the facts inside are shown:
+  each {{< fact >}} stores its own HTML here, and any other text between
+  them is dropped, so that raw HTML cannot reach the page through it. */ -}}
+{{- $title := .Get "title" | default "In short" -}}
+{{- $id := print "in-short-" .Ordinal -}}
+{{- $_ := .Inner -}}
+<section class="hb-facts" aria-labelledby="{{ $id }}">
+  <h2 id="{{ $id }}">{{ $title }}</h2>
+  <dl>{{ delimit (.Store.Get "hb-facts" | default slice) "" | safeHTML }}</dl>
+</section>

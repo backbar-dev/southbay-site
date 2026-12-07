@@ -1,0 +1,46 @@
+# Chartroom: the chart table. Material: chart paper. Chart magenta, which marks
+# lights and cautions on real charts, is the one accent. IBM Plex Sans
+# throughout, with Plex Mono for codes only. The edge strip marks a thing out
+# of service. For staff apps.
+#
+# A version 2 pack: it declares choices, and the generator derives every
+# colour in light and in dark. A fictional club's pack, for the Backbar
+# demonstration; it is not any real organisation's identity. Run
+# go run ./cmd/packgen . after changing it.
+contract: 2
+name: chartroom
+organisation: South Bay Sailing Club
+short_name: South Bay
+colour:
+  primary: "#a3195b"
+  highlight: "#e0b84a"
+  accents: ["#3e8fc4", "#0f9f6e", "#5b6b7a"]
+  neutral: "#26313b"
+  neutral_chroma: 0.008
+  footer: surface-2
+  light_ground: 0.978
+  light_surface_2: 0.955
+type:
+  heading: IBM Plex Sans
+  body: IBM Plex Sans
+  figures: "IBM Plex Mono"
+  body_size: 16
+  heading_weight: 600
+  heading_tracking: -0.02
+shape:
+  layer: 10
+  control: 8
+  small: 3
+  border: 1
+density: compact
+motion: productive
+material: paper
+navigation: sidebar
+texture: edge
+states: symbols
+units: plain
+dark: true
+# For a static site's header band: plain, pinstripes or dots.
+motif: plain
+section_colours: ["#a3195b", "#3e8fc4", "#0f9f6e", "#5b6b7a"]
+line_colours: ["#a3195b"]

@@ -1,0 +1,105 @@
+{{- /* South Bay Sailing Club's home page, replacing the Handbook home.
+
+  The club comes first: its name and a sentence, the season, the noticeboard,
+  the fleet, the latest news and the members' handbook, then the strip of the
+  server's figures. Only public pages are listed. The handbook is named by its
+  landing page alone, which AGENTS.md allows on a public page.
+
+  The noticeboard and the strip are drawn here in the state a reader without
+  JavaScript sees: a sentence saying the figures have not been loaded, and a
+  link to where they are published. assets/js/club.js then fetches each feed
+  and shows it, or says honestly that it is loading, out of date or
+  unavailable. Nothing here holds a figure. */ -}}
+{{ define "main" }}
+{{- $c := site.Params.club -}}
+{{- $season := hugo.Data.club.season -}}
+{{- $fleet := hugo.Data.club.fleet -}}
+<main id="content" class="sb-home">
+  <section class="sb-hero">
+    <div class="sb-wrap">
+      <h1>{{ site.Title }}</h1>
+      <p class="sb-lede">{{ .Description }}</p>
+      <p class="sb-actions">
+        <a class="sb-button sb-button--primary" href="{{ $c.visitURL | relURL }}">Visit the club</a>
+        <a class="sb-button" href="{{ "joining/" | relURL }}">Join the club</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="sb-wrap sb-columns">
+    <section class="sb-season" aria-labelledby="sb-season-title">
+      <h2 id="sb-season-title">The {{ $season.name }} season</h2>
+      <ol class="sb-dates">
+        {{- range $season.events }}
+        <li><span class="sb-date">{{ .when }}</span><span>{{ .title }}.</span></li>
+        {{- end }}
+      </ol>
+      <h3>Every week in the season</h3>
+      <ul class="sb-dates sb-dates--weekly">
+        {{- range $season.weekly }}
+        <li><span class="sb-date">{{ .when }}</span><span>{{ .title }}.</span></li>
+        {{- end }}
+      </ul>
+      <p><a href="{{ "racing/" | relURL }}">The full programme and last season's results</a></p>
+    </section>
+
+    <section class="sb-board" aria-labelledby="sb-board-title" aria-describedby="sb-board-about"
+      data-club-feed="noticeboard"{{ with $c.feeds.noticeboard }} data-src="{{ . }}"{{ end }}>
+      <h2 id="sb-board-title">Around the club</h2>
+      <p id="sb-board-about" class="sb-small">The noticeboard lists what visitors to the club have done recently. It never shows a visitor's name or anything a visitor typed.</p>
+      <div class="sb-state" role="status">
+        {{- if $c.feeds.noticeboard }}
+        <p class="sb-state-text" data-state="static">The noticeboard has not been loaded. Your browser needs JavaScript to fetch it from the club's front desk.</p>
+        {{- else }}
+        <p class="sb-state-text" data-state="closed">The club's front desk is not running yet, so the noticeboard has nothing to show.</p>
+        {{- end }}
+      </div>
+      <dl class="sb-counts" hidden></dl>
+      <ol class="sb-events" hidden></ol>
+    </section>
+  </div>
+
+  <section class="sb-wrap sb-fleet" aria-labelledby="sb-fleet-title">
+    <h2 id="sb-fleet-title">The club's boats</h2>
+    <ul class="sb-rows">
+      {{- range $fleet.boats }}
+      <li>
+        <span class="sb-row-lead">{{ partial "club/icon.html" .symbol }}<span class="sb-count">{{ .count }}</span></span>
+        <span class="sb-row-main"><strong>{{ .name }}</strong><span class="sb-small">Kept at {{ lower .kept }}. {{ .sailed_by }}</span></span>
+      </li>
+      {{- end }}
+    </ul>
+    <p><a href="{{ "about/fleet/" | relURL }}">More about the club's boats</a></p>
+  </section>
+
+  <section class="sb-wrap sb-news" aria-labelledby="sb-news-title">
+    <h2 id="sb-news-title">News</h2>
+    <ul class="sb-rows">
+      {{- range first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
+      <li>
+        <span class="sb-row-lead sb-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></span>
+        <span class="sb-row-main"><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a><span class="sb-small">{{ .Description }}</span></span>
+      </li>
+      {{- end }}
+    </ul>
+    <p><a href="{{ "news/" | relURL }}">All the club's news</a></p>
+  </section>
+
+  <section class="sb-wrap sb-members" aria-labelledby="sb-members-title">
+    <h2 id="sb-members-title">For members</h2>
+    <p>The members' handbook holds the rules members sail under, the duty arrangements, guides to the club's water and the committee's minutes. Members sign in to read it.</p>
+    <p><a href="{{ "handbook/" | relURL }}">Open the members' handbook</a></p>
+  </section>
+
+  <section class="sb-wrap sb-strip" aria-labelledby="sb-strip-title"
+    data-club-feed="monitor"{{ with $c.feeds.monitor }} data-src="{{ . }}"{{ end }}>
+    <h2 id="sb-strip-title">The club's server</h2>
+    <p class="sb-small">One small server runs this website and all of the club's apps. Observatory measures the server and publishes what it finds.</p>
+    <div class="sb-state" role="status">
+      <p class="sb-state-text" data-state="static">The server's figures have not been loaded. Your browser needs JavaScript to fetch them from Observatory.</p>
+    </div>
+    <dl class="sb-figures" hidden></dl>
+    <p><a href="{{ $c.observatoryURL }}">How our systems run</a></p>
+  </section>
+</main>
+{{ end }}

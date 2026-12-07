@@ -1,0 +1,25 @@
+{{- /* The output of the steps and details shortcodes: the shortcode's text
+  as a Markdown blockquote whose first line is .head (such as > [!HBSTEPS]),
+  which layouts/_markup/render-blockquote-alert.html renders. .sc is the
+  shortcode.
+
+  Hugo renders this as Markdown only when the shortcode is written with %,
+  {{% steps %}}. Written with <, however the name is spelt or spaced, Hugo
+  would put the text into the page as it stands, raw HTML included. Two
+  things stop that. The output in that notation is the text with every <
+  and & escaped, so it cannot carry markup; and the build stops, both when
+  hb/shortcode-notation finds < at the shortcode's position and when the
+  page's source has the < notation for this name in any case or spacing. */ -}}
+{{- $name := lower .sc.Name -}}
+{{- $sp := `[\s\x0B\x{85}\p{Z}]*` -}}
+{{- $angle := or (eq (partial "hb/shortcode-notation.html" .sc) "<") (findRE (printf `(?i)\{\{<%s/?%s%s(?:[\s\x0B\x{85}\p{Z}]|>)` $sp $sp $name) .sc.Page.RawContent) -}}
+{{- if $angle -}}
+  {{- errorf "%s writes {{< %s >}}, which would put its text into the page as raw HTML. Write {{%% %s %%}} instead." .sc.Position $name $name -}}
+  {{- htmlEscape (printf "%s\n%s" .head .text) -}}
+{{- else -}}
+  {{- $lines := slice .head -}}
+  {{- range split (strings.TrimRight "\n" .text) "\n" -}}
+    {{- $lines = $lines | append (printf "> %s" .) -}}
+  {{- end -}}
+  {{- printf "\n%s\n\n" (delimit $lines "\n") | safeHTML -}}
+{{- end -}}

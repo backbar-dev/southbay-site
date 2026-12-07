@@ -1,0 +1,21 @@
+# Hugo build output
+/public/
+/resources/_gen/
+.hugo_build.lock
+hugo_stats.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Machine-local assistant settings
+.claude/settings.local.json
+
+# Word drafts dropped in for conversion; the content lives in content/.
+*.docx
+
+# Python caches from scripts/site.py
+__pycache__/
