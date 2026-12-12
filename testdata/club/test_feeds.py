@@ -294,6 +294,39 @@ class Feeds(unittest.TestCase):
                 self.assertEqual(link.locator("..").inner_text(),
                                  "Monitor's cost page lists any recorded monthly costs for the club's server.")
 
+    def test_journal_link_clear_of_top_button(self):
+        page = self.open("localhost")
+        page.set_viewport_size({"width": 320, "height": 844})
+        page.emulate_media(reduced_motion="reduce")
+        page.goto("http://localhost/racing/regatta-2027/")
+        page.evaluate("document.documentElement.style.fontSize = '200%'")
+        page.evaluate("document.fonts.ready")
+        top = page.locator(".hb-top")
+        page.evaluate("window.scrollTo(0, 1800)")
+        top.wait_for(state="visible")
+        page.wait_for_function("getComputedStyle(document.querySelector('.hb-top')).position === 'fixed'")
+
+        link = page.get_by_role("link", name="How this was built", exact=True)
+        page.evaluate("window.scrollTo(0, 0)")
+        for _ in range(60):
+            page.keyboard.press("Tab")
+            if link.evaluate("a => a === document.activeElement"):
+                break
+        self.assertTrue(link.evaluate("a => a.matches(':focus-visible')"))
+        page.wait_for_function("""() => {
+            const a = document.activeElement;
+            const r = a.getBoundingClientRect();
+            const top = document.querySelector('.hb-top');
+            return getComputedStyle(top).position === 'static' &&
+                   a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        }""", timeout=2000)
+        page.keyboard.press("Enter")
+        page.wait_for_url("https://journal.backbar.run/apps/website/")
+        page.go_back()
+        top.click()
+        page.wait_for_function("window.scrollY === 0")
+        self.assertEqual(page.evaluate("document.activeElement.id"), "content")
+
     def test_stale_feeds_say_so(self):
         page = self.open("localhost", board(generated_at=now(30), events=[{"event": "visit.started", "at": now(30)}]),
                          monitor(minutes=30))

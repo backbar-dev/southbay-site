@@ -68,6 +68,13 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   if (top) {
+    // Keep the floating button clear of links when the footer enters view.
+    var footer = $('.hb-footer');
+    if (footer && typeof IntersectionObserver !== 'undefined') {
+      new IntersectionObserver(function (entries) {
+        top.classList.toggle('sb-floating', !entries[entries.length - 1].isIntersecting);
+      }).observe(footer);
+    }
     top.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
       var skip = $('#content');
