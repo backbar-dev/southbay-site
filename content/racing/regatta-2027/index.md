@@ -13,7 +13,7 @@ Regatta on Saturday 23 and Sunday 24 January 2027.
 {{< fact icon="sailboat" label="Divisions" >}}Dinghies, and keelboats under 8 metres{{< /fact >}}
 {{< /facts >}}
 
-[Visitor handout (TXT)](visitor-handout.txt)
+[Visitor handout (TXT)](/racing/regatta-2027/visitor-handout.txt)
 
 ## Racing
 

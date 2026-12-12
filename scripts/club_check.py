@@ -11,8 +11,8 @@
    index or any public page's links, and no handbook page's own sentences
    appear in any public file. Block's leak check covers this too; this
    check names the club's own promise directly.
-4. The public regatta page links to its visitor handout, published byte for
-   byte from the page bundle.
+4. The public regatta page and Racing feed link to the visitor handout,
+   published byte for byte from the page bundle.
 """
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ import re
 import sys
 import tomllib
 from pathlib import Path
+from urllib.parse import urljoin
+from xml.etree import ElementTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESTRICTED = "handbook"
@@ -30,6 +32,34 @@ RESTRICTED = "handbook"
 
 def fail(msg, problems):
     problems.append(msg)
+
+
+def links_to(html, base_url, destination):
+    hrefs = re.findall(r'<a\b[^>]*\shref="([^"]+)"', html)
+    return any(urljoin(base_url, href) == destination for href in hrefs)
+
+
+def check_regatta_links(out, regatta, handout, problems):
+    feed = out / regatta.parent / "index.xml"
+    try:
+        channel = ElementTree.parse(feed).find("channel")
+    except (OSError, ElementTree.ParseError):
+        fail(f"{regatta.parent}/index.xml is missing or invalid RSS", problems)
+        return
+    self_link = channel.find("{http://www.w3.org/2005/Atom}link[@rel='self']") if channel is not None else None
+    if self_link is None or not (feed_url := self_link.get("href")):
+        fail(f"{regatta.parent}/index.xml has no RSS self link", problems)
+        return
+
+    page_url = urljoin(feed_url, f"{regatta.name}/")
+    handout_url = urljoin(page_url, handout)
+    page = out / regatta / "index.html"
+    if not page.is_file() or not links_to(page.read_text(encoding="utf-8"), page_url, handout_url):
+        fail(f"{regatta}/index.html does not link to {handout}", problems)
+
+    item = next((item for item in channel.findall("item") if item.findtext("link") == page_url), None)
+    if item is None or not links_to(item.findtext("description", ""), feed_url, handout_url):
+        fail(f"{regatta.parent}/index.xml: the regatta item does not link to {handout} from the feed URL", problems)
 
 
 def main(argv):
@@ -101,14 +131,10 @@ def main(argv):
                 fail(f"{rel} repeats a sentence from the members' handbook: {s[:60]}...", problems)
                 break
 
-    # 4. The public regatta page publishes the linked handout.
+    # 4. The regatta handout has working links and matches its source.
     regatta = Path("racing/regatta-2027")
     handout = "visitor-handout.txt"
-    page = Path(out) / regatta / "index.html"
-    if not page.is_file() or not re.search(
-        rf'<a\s[^>]*\bhref="{re.escape(handout)}"', page.read_text(encoding="utf-8")
-    ):
-        fail(f"{regatta}/index.html does not link to {handout}", problems)
+    check_regatta_links(Path(out), regatta, handout, problems)
     source = Path(ROOT) / "content" / regatta / handout
     published = Path(out) / regatta / handout
     if not published.is_file() or not source.is_file():
