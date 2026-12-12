@@ -15,12 +15,9 @@ demonstration shows the site's real edit history instead.
 - `layouts/home.html`, `assets/css/club.css` and `assets/js/club.js` make the
   club's home page: the season, the noticeboard, the fleet, the news and the
   strip of the server's figures. `docs/FEEDS.md` describes the two feeds.
-- `fixtures/` holds fixture feeds for a local preview only. Its README says
-  how they are kept from ever being shown as live. Run `make preview` to see
-  the home page with them, at http://localhost:1414/.
-- `scripts/club_check.py` runs in `make check`, and
-  `testdata/club/test_feeds.py` tests the noticeboard and the strip in a
-  browser (it needs Playwright).
+- `scripts/club_check.py` runs in `make check`. The browser tests in
+  `testdata/club/test_feeds.py` and `testdata/review/test_review.py` use
+  temporary builds and intercept fixture responses in Playwright.
 - `STRINGS.md` lists every visible string, for the owner's approval. The
   site is not deployed until the owner approves it.
 

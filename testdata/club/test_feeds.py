@@ -1,8 +1,7 @@
 """Browser tests for the noticeboard and the server strip (assets/js/club.js).
 
-Builds the site in the preview environment, serves it through Playwright's
-request routing under any host name, and answers the two feeds with chosen
-JSON, so each rule in club.js is tested in a real browser:
+Builds a temporary copy with test feed URLs and intercepts all browser
+requests in Playwright, including the fixture responses. Tests club.js with:
 
   python3 -m unittest testdata/club/test_feeds.py      (needs Playwright and Chromium)
 
@@ -53,7 +52,10 @@ class Feeds(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         hugo = os.environ.get("HUGO", "hugo")
-        subprocess.run([hugo, "--quiet", "--environment", "preview", "--destination", cls.tmp.name], cwd=ROOT, check=True)
+        env = dict(os.environ, HUGO_PARAMS_CLUB_FEEDS_NOTICEBOARD="/fixtures/noticeboard.json",
+                   HUGO_PARAMS_CLUB_FEEDS_MONITOR="/fixtures/monitor-summary.json")
+        subprocess.run([hugo, "--quiet", "--environment", "production", "--destination", cls.tmp.name],
+                       cwd=ROOT, env=env, check=True)
         cls.pw = sync_playwright().start()
         cls.browser = cls.pw.chromium.launch()
 
@@ -64,7 +66,7 @@ class Feeds(unittest.TestCase):
         cls.tmp.cleanup()
 
     def open(self, host, noticeboard=None, summary=None, status=200, at=None):
-        page = self.browser.new_page()
+        page = self.browser.new_page(service_workers="block")
         if at is not None:
             page.clock.set_fixed_time(at)
         root = self.tmp.name

@@ -78,12 +78,9 @@ def main(argv):
                 fail(f"{os.path.relpath(path, out)} carries a fixture's marker", problems)
 
     # 2. The production feeds.
-    # Every place a production build can take them from: hugo.toml, any
-    # config directory other than the local preview's, and Hugo's
-    # environment variables.
+    # Inspect the base config, config overlays, and Hugo's environment.
     sources = [os.path.join(ROOT, "hugo.toml")]
-    sources += [p for p in glob.glob(os.path.join(ROOT, "config", "**", "*.toml"), recursive=True)
-                if os.sep + os.path.join("config", "preview") + os.sep not in p]
+    sources += glob.glob(os.path.join(ROOT, "config", "**", "*.toml"), recursive=True)
     for path in sources:
         with open(path, "rb") as f:
             conf = tomllib.load(f)
