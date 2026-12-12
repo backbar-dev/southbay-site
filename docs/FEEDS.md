@@ -77,7 +77,7 @@ Front desk's builder:
 
 ## Fixtures
 
-`fixtures/` holds one file of each feed for a local preview; its README says
-how they are kept from ever being shown as live. `make preview` serves the
-site with them, and `testdata/club/test_feeds.py` tests every rule above in
-a browser.
+Fixture feeds live in `testdata/club/fixtures/`. The browser tests inject
+matching responses into temporary builds through Playwright. The site refuses
+feeds marked as fixtures on every host. The normal site
+is built without those test feed overrides.

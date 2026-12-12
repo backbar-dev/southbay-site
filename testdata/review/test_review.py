@@ -43,6 +43,7 @@ from urllib.parse import urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HUGO = os.environ.get("HUGO", "hugo")
+FIXTURES = os.path.join(ROOT, "testdata", "club", "fixtures")
 PROD_HOST = "southbay.backbar.run"
 MONITOR_URL = "https://monitor.backbar.run/api/monitor/v1/summary"
 TEXT_EXT = (".html", ".xml", ".json", ".js", ".txt", ".webmanifest", ".css", ".md", ".map", ".svg")
@@ -53,10 +54,10 @@ except ImportError:  # pragma: no cover
     sync_playwright = None
 
 
-def hugo_build(src, dest, env_name="production", extra_env=None):
+def hugo_build(src, dest, extra_env=None):
     env = dict(os.environ)
     env.update(extra_env or {})
-    r = subprocess.run([HUGO, "--quiet", "--environment", env_name, "--destination", dest,
+    r = subprocess.run([HUGO, "--quiet", "--environment", "production", "--destination", dest,
                         "--cleanDestinationDir"], cwd=src, env=env, capture_output=True, text=True)
     if r.returncode != 0:
         raise AssertionError(f"hugo failed: {r.stdout}{r.stderr}")
@@ -372,11 +373,11 @@ class FixtureBuild(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_fixtures_are_labelled_in_the_repository(self):
-        for f in glob.glob(os.path.join(ROOT, "fixtures", "*.json")):
+        for f in glob.glob(os.path.join(FIXTURES, "*.json")):
             d = json.loads(read(f))
             self.assertIs(d.get("fixture"), True, f)
             self.assertIn("ixture", d.get("note", ""), f)
-        self.assertIn("not live", read(os.path.join(ROOT, "fixtures", "README.md")).lower())
+        self.assertIn("not live", read(os.path.join(FIXTURES, "README.md")).lower())
 
     def test_production_build_publishes_no_fixture(self):
         self.assertFalse(os.path.exists(os.path.join(self.out, "fixtures")))
@@ -477,13 +478,16 @@ class Feeds(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.preview = os.path.join(cls.tmp.name, "preview")
         cls.prod = os.path.join(cls.tmp.name, "prod")
-        hugo_build(ROOT, cls.preview, "preview")
-        hugo_build(ROOT, cls.prod, "production")
+        hugo_build(ROOT, cls.preview, extra_env={
+            "HUGO_PARAMS_CLUB_FEEDS_NOTICEBOARD": "/fixtures/noticeboard.json",
+            "HUGO_PARAMS_CLUB_FEEDS_MONITOR": "/fixtures/monitor-summary.json",
+        })
+        hugo_build(ROOT, cls.prod)
         cls.pw = sync_playwright().start()
         cls.browser = cls.pw.chromium.launch()
-        with open(os.path.join(ROOT, "fixtures", "monitor-summary.json")) as f:
+        with open(os.path.join(FIXTURES, "monitor-summary.json")) as f:
             cls.fixture_summary = json.load(f)
-        with open(os.path.join(ROOT, "fixtures", "noticeboard.json")) as f:
+        with open(os.path.join(FIXTURES, "noticeboard.json")) as f:
             cls.fixture_board = json.load(f)
 
     @classmethod
@@ -494,7 +498,7 @@ class Feeds(unittest.TestCase):
 
     def open(self, host, noticeboard=None, monitor=None, build="preview", scheme="http",
              js=True, status=200, hang=False, path="/"):
-        ctx = self.browser.new_context(java_script_enabled=js)
+        ctx = self.browser.new_context(java_script_enabled=js, service_workers="block")
         page = ctx.new_page()
         self.addCleanup(ctx.close)
         root = self.preview if build == "preview" else self.prod
@@ -517,7 +521,7 @@ class Feeds(unittest.TestCase):
                 return answer(route, monitor)
             if u.path == "/fixtures/noticeboard.json":
                 return answer(route, noticeboard)
-            if u.hostname != host:
+            if u.hostname != host.strip("[]"):
                 self.offsite.append(url)
                 return route.abort()
             f = os.path.join(root, u.path.lstrip("/"))
@@ -574,13 +578,15 @@ class Feeds(unittest.TestCase):
             self.assertEqual(self.state(page, ".sb-board"), "unavailable", host)
             self.assertEqual(self.state(page, ".sb-strip"), "unavailable", host)
 
-    def test_fixture_on_localhost_carries_a_notice(self):
+    def test_fixture_is_refused_on_loopback(self):
         nb = dict(self.fixture_board, generated_at=iso())
-        page = self.open("localhost", nb, dict(self.fixture_summary))
-        self.assertEqual(page.locator(".sb-board").get_attribute("data-fixture"), "true")
-        self.assertEqual(page.locator(".sb-strip").get_attribute("data-fixture"), "true")
-        self.assertIn("fixture", self.board_text(page).lower())
-        self.assertIn("fixture", self.strip_text(page).lower())
+        fx = dict(summary(), fixture=True)
+        for host in ("localhost", "127.0.0.1", "[::1]"):
+            with self.subTest(host=host):
+                page = self.open(host, nb, fx)
+                self.assertEqual(self.state(page, ".sb-board"), "unavailable")
+                self.assertEqual(self.state(page, ".sb-strip"), "unavailable")
+                self.assertEqual(page.locator(".sb-events li, .sb-counts > *, .sb-figures > *").count(), 0)
 
     def test_loosely_marked_fixture_is_refused_off_localhost(self):
         """Advisory: a feed marked "fixture": "true" or 1 is still a fixture."""
