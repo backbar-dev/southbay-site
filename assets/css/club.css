@@ -217,3 +217,23 @@ html[data-section]:not([data-section=""]) .hb-side {
 @media (scripting: none) {
   html[data-section]:not([data-section=""]) .hb-header { position: static; }
 }
+
+.sb-not-found {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+  padding: var(--space-5);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.sb-not-found h1 {
+  margin: 0;
+  font-size: var(--text-display);
+  line-height: 1.1;
+}
+.sb-not-found p {
+  margin: var(--space-3) 0 0;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--brand-rule);
+}
