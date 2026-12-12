@@ -61,8 +61,11 @@ tag a release, and let Renovate update `go.mod`, then run `make brands`.
 South Bay uses the approved Sailcloth revision in `assets/club/sailcloth/`.
 The shared brand partial selects it when the site selects Sailcloth.
 The manifest, generated stylesheet and marks come from [Label at
-8a559e8](https://github.com/backbar-dev/label/tree/8a559e80c6bc75086d9e254504d2efb6cfb2b786/brands/sailcloth).
-The community illustration comes from the same revision's showcase.
+8a559e8](https://github.com/uppertoe/vps-site-brands/tree/8a559e80c6bc75086d9e254504d2efb6cfb2b786/brands/sailcloth).
+The original community illustration, `community.svg`, comes from the same
+revision's showcase. The home page uses `community-daylight.svg`, South Bay's
+recolour of the sky, water, sail and neutral cloth. It preserves the original
+composition, skin tones, timber and yellow signal details.
 The MIT licence accompanies those assets. The pinned module already
 contains the matching Source Sans 3 and Atkinson Hyperlegible Next fonts
 and their licences.
