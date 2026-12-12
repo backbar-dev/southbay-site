@@ -241,7 +241,7 @@
       var n = $$('li[role="option"]', list).length;
       if (e.key === 'Escape') { close(); input.blur(); }
       else if (e.key === 'ArrowDown' && n) { e.preventDefault(); select((active + 1) % n); }
-      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); select((active - 1 + n) % n); }
+      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); select(active < 0 ? n - 1 : (active - 1 + n) % n); }
       else if (e.key === 'Enter' && active >= 0) {
         e.preventDefault();
         var a = $('#' + input.id + '-opt-' + active + ' a', list);
