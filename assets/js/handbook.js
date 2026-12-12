@@ -248,7 +248,16 @@
         if (a) location.href = a.href;
       }
     });
-    input.addEventListener('blur', function () { setTimeout(function () { if (!box.contains(document.activeElement)) close(); }, 150); });
+    list.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      input.focus();
+      close();
+    });
+    box.addEventListener('focusout', function (e) {
+      if (box.contains(e.relatedTarget)) return;
+      setTimeout(function () { if (!box.contains(document.activeElement)) close(); }, 150);
+    });
   });
 
   // The / key focuses the search box; Escape closes the phone menu.
