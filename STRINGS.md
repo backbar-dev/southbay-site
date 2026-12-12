@@ -83,8 +83,8 @@ buoyancy aid; `radio` a marine radio; `sail` a training sail.
 - One small server runs this website and all of the club's apps. Monitor measures the server and publishes what it finds.
 - Without JavaScript: The server's figures have not been loaded. Your browser needs JavaScript to fetch them from Monitor.
 - Loading: Loading the server's figures.
-- Current: Monitor measured the server at 9:45 pm.
-- Out of date (with the edge strip): Monitor last measured the server at 9:15 pm, 30 minutes ago, so these figures may be out of date.
+- Current: Monitor recorded this snapshot at 9:45 pm.
+- Out of date (with the edge strip): These figures are out of date. Monitor recorded this snapshot on 12 December 2026 at 9:15 pm AEDT.
 - Unavailable (with the edge strip): Monitor's figures cannot be read at the moment, so none are shown.
 - Labels: Memory in use; Processor in use; Disk in use; Apps running; Requests each second
 - Values: 1,083 MiB of 1,967 MiB; 12%; Across 2 cores.; 11.4 GiB of 38.2 GiB; 6; Not measured
@@ -137,8 +137,8 @@ shown in lists, search results and the browser's tab. Pages under
 ## Wording for owner review
 
 - Monitor status reads “Monitor recorded this snapshot at 6:12 pm.” The
-  out-of-date example reads “Monitor recorded this snapshot at 6:12 pm,
-  30 minutes ago, so these figures may be out of date.”
+  out-of-date example reads “These figures are out of date. Monitor recorded
+  this snapshot on 12 December 2026 at 6:12 pm AEDT.”
 - The rate is labelled “Average requests per second”. Example values are
   “0.0197” or “Less than 0.0001”. The period reads “Average over 1 hour
   ending 12 December 2026 at 6:00 pm AEDT.” When part of the timing is

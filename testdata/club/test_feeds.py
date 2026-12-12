@@ -65,9 +65,12 @@ class Feeds(unittest.TestCase):
         cls.pw.stop()
         cls.tmp.cleanup()
 
-    def open(self, host, noticeboard=None, summary=None, status=200, at=None):
+    def open(self, host, noticeboard=None, summary=None, status=200, at=None, paused=False):
         page = self.browser.new_page(service_workers="block")
-        if at is not None:
+        if paused:
+            page.clock.install(time=at - dt.timedelta(seconds=10))
+            page.clock.pause_at(at)
+        elif at is not None:
             page.clock.set_fixed_time(at)
         root = self.tmp.name
 
@@ -298,6 +301,23 @@ class Feeds(unittest.TestCase):
         self.assertIn("out of date", self.text(page, ".sb-board .sb-state"))
         self.assertEqual(page.locator(".sb-strip").get_attribute("data-state"), "stale")
         self.assertNotIn("circle-check", page.locator(".sb-strip .sb-state").inner_html())
+
+    def test_monitor_expires_on_an_open_page(self):
+        stamp = dt.datetime(2026, 12, 6, 21, 45, 43, tzinfo=dt.timezone.utc)
+        sm = monitor(generated_at="2026-12-06T21:45:43Z")
+        sm["snapshot"]["freshness"]["generated_at"] = sm["data"]["generated_at"]
+        sm["served_at"] = "2026-12-06T21:47:12Z"
+        page = self.open("localhost", None, sm, at=stamp + dt.timedelta(seconds=89), paused=True)
+        strip = page.locator(".sb-strip")
+        figures = self.text(page, ".sb-figures")
+        self.assertIn("MiB", figures)
+        page.clock.run_for(1000)
+        self.assertEqual(strip.get_attribute("data-state"), "current")
+        page.clock.run_for(1)
+        self.assertEqual(strip.get_attribute("data-state"), "stale")
+        self.assertIn("out of date", self.text(page, ".sb-strip .sb-state"))
+        self.assertIn("7 December 2026", self.text(page, ".sb-strip .sb-state"))
+        self.assertEqual(self.text(page, ".sb-figures"), figures)
 
     def test_monitor_stale_flag_is_respected_even_when_recent(self):
         page = self.open("localhost", board(), monitor(state="stale"))

@@ -180,8 +180,8 @@ theme = "hextra"
   # (backbar-dev/build-journal, /apps/website/).
   journalURL = "https://journal.backbar.run/apps/website/"
   [params.club.feeds]
-    # Monitor's public summary (backbar.monitor.api/1). Monitor allows this
-    # site's origin to read it (its SITE_ORIGIN setting).
+    # Monitor summary for builds with an approved browser origin.
+    # The public demo links directly to Monitor and omits the feed.
     monitor = "https://monitor.backbar.run/api/monitor/v1/summary"
     # The Front desk's noticeboard feed (backbar.noticeboard/1, docs/FEEDS.md).
     # Empty until the Front desk runs; the noticeboard then says it is not

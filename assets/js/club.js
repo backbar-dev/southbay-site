@@ -311,7 +311,7 @@
     var gen = parseTime(d.generated_at || fr.generated_at);
     if (gen === null) return unavailable(section, "monitor");
     var limit = staleLimit(fr.stale_after_seconds, 90, MAX_STALE_MONITOR);
-    var stale = fr.state === "stale" || Date.now() - gen > limit * 1000;
+    var deadline = gen + limit * 1000;
 
     var list = section.querySelector(".sb-figures");
     list.textContent = "";
@@ -331,11 +331,26 @@
     requestRate(list, d.request_rate);
     list.hidden = false;
 
-    if (stale) {
-      setState(section, "stale", "Monitor recorded this snapshot at " + clock(gen) + ", " + minutesAgo(gen) + ", so these figures may be out of date.", "clock");
-    } else {
-      setState(section, "current", "Monitor recorded this snapshot at " + clock(gen) + ".", "circle-check");
+    // Read once. Recheck the deadline after a suspended or restored page.
+    var timer;
+    function checkAge() {
+      clearTimeout(timer);
+      var remaining = deadline - Date.now();
+      if (fr.state === "stale" || remaining < 0) {
+        document.removeEventListener("visibilitychange", checkAge);
+        window.removeEventListener("pageshow", checkAge);
+        setState(section, "stale", "These figures are out of date. Monitor recorded this snapshot on " + windowEnd(gen) + ".", "clock");
+        return;
+      }
+      if (section.getAttribute("data-state") !== "current") {
+        setState(section, "current", "Monitor recorded this snapshot at " + clock(gen) + ".", "circle-check");
+      }
+      // The exact cutoff is still current.
+      timer = setTimeout(checkAge, Math.floor(remaining) + 1);
     }
+    document.addEventListener("visibilitychange", checkAge);
+    window.addEventListener("pageshow", checkAge);
+    checkAge();
   }
 
   function unavailable(section, kind) {

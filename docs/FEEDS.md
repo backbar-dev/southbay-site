@@ -1,18 +1,18 @@
 # The home page's two feeds
 
-The home page shows two things that change while the site does not: the
-noticeboard ("Around the club") and the strip of the server's figures ("The
-club's server"). Both are fetched by `assets/js/club.js` from public, cached
-feeds. The page is built without them, so a reader without JavaScript sees a
-sentence saying the figures have not been loaded, and the link to
-Monitor.
+The public export built by `scripts/public_demo.py` omits both feed URLs.
+It links directly to Monitor and shows no server figures. The following
+behaviour applies to builds configured to read a feed. Without JavaScript,
+the page explains that the figures have not loaded and retains the link.
 
 ## The server's figures: Monitor's summary
 
-`params.club.feeds.monitor` is Monitor's public summary,
+`params.club.feeds.monitor` selects the public summary
 `https://monitor.backbar.run/api/monitor/v1/summary` (`backbar.monitor.api/1`).
-Monitor sends `Access-Control-Allow-Origin` only to the origin in its
-`SITE_ORIGIN` setting, which must be `https://southbay.backbar.run`.
+A browser reading it across origins needs permission from Monitor.
+The existing `SITE_ORIGIN` is for the Backbar homepage. Keep that origin
+in place. If the club site cannot read the summary, keep the direct link
+and show that the figures are unavailable.
 
 | Figure | From | When it has no value |
 |---|---|---|
@@ -26,7 +26,10 @@ A figure is shown only when its `status` is `measured` and it has a number.
 The strip is out of date when Monitor's `snapshot.freshness.state` is `stale`,
 or when the snapshot is older than `stale_after_seconds` by the reader's
 clock, and it is unavailable when the state is `unavailable`, `data` is null,
-or the request fails.
+or the request fails. An open page checks the deadline again when the
+limit passes and when the page returns to view. It keeps the measured
+figures with their dated warning. Reloading the page requests a new
+summary.
 
 The server strip's status time is the snapshot time. The request rate is an
 average over its own `window_seconds`, ending at its own `measured_at`.
