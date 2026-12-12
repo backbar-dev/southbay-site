@@ -172,6 +172,9 @@ theme = "hextra"
   # "Visit the club" is a plain link until the Front desk runs. It points to
   # a page that says so.
   visitURL = "/visit/"
+  # Only set this in a private build that has a working Requests installation.
+  # The signed-in Handbook links to its member form. See README.md.
+  requestsOrigin = ""
   # Monitor, "How our systems run".
   observatoryURL = "https://monitor.backbar.run/"
   # Monitor's monthly cost page.

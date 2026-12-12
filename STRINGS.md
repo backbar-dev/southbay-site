@@ -164,3 +164,8 @@ Quell, Rowan Teasdale, Lettie Prowse, Hamish Orrin; *Petrel*, *Kittiwake*,
 The Members link and section are omitted. The server section reads “Monitor
 publishes the server’s figures.” and “The figures are unavailable on this page.”
 The existing link leads to Monitor.
+
+## Members’ handbook with Requests configured
+
+“Send a request” matches the Requests form heading. The three existing
+“Requests app” references link to the same form.

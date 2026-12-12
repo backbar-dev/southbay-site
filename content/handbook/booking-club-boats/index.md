@@ -24,7 +24,7 @@ for Learn to Sail in the morning.
 
 Collect the boat's sails and a radio from the race box, check the boat over on
 the ramp, and sign on at the board. If anything is broken or missing, report
-it in the club's Requests app before you launch, and choose another boat.
+it in the club's {{< requests >}} before you launch, and choose another boat.
 
 ## After you sail
 

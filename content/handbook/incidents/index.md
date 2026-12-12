@@ -11,7 +11,7 @@ Officer on the same day, even when nobody was hurt.
 Write down what happened, where and when, who was involved, the wind and the
 weather, and what the rescue crew did. Give the report to the Safety Officer at
 the club, or send it to safety@club.example.invalid. Damage to a club boat is
-also reported to the Equipment Officer in the club's Requests app.
+also reported to the Equipment Officer in the club's {{< requests >}}.
 
 The Safety Officer reports each incident to the committee at its next meeting,
 without the names of the people involved, and the committee decides whether a

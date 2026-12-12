@@ -25,4 +25,4 @@ the rescue boat, and the boat is towed home afterwards.
 ## After the session
 
 Flush the engine with fresh water, refuel from the locked store, and report
-any fault to the Equipment Officer in the club's Requests app.
+any fault to the Equipment Officer in the club's {{< requests >}}.

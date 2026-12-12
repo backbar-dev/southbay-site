@@ -47,6 +47,19 @@ the server owner has applied the change. AGENTS.md explains when a section
 should be emergency, open to break-glass cards.
 
 
+## Requests in the members’ handbook
+
+Links are off by default. For a private build with a working Requests installation
+and a gateway protecting the Handbook, set `HUGO_PARAMS_CLUB_REQUESTSORIGIN` to
+the installation’s HTTPS origin on its `requests.` subdomain. Omit the trailing
+slash and path. Check that members can sign in there before enabling the links.
+
+The Handbook links directly to `/requests/new`. Requests controls access and
+handles submission. The link carries no member or incident details. The public
+demo export excludes the Handbook even when the variable is set.
+
+Run `python3 -m unittest testdata.club.test_requests` to check the rendered links.
+
 ## Read-only public demonstration
 
 Use the pinned extended Hugo and run `make check` first. Run

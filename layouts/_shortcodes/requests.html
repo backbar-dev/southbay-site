@@ -1,0 +1,13 @@
+{{- /* The Handbook is static. Requests handles sign-in and submission. */ -}}
+{{- $section := partial "hb/section.html" .Page -}}
+{{- $club := site.Params.club -}}
+{{- if and (eq $section.path "handbook") (eq $section.access "signed_in") $club.requestsOrigin (not $club.publicDemo) -}}
+  {{- if not (findRE "^https://requests[.][a-z0-9]([a-z0-9-]*[a-z0-9])?([.][a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:[1-9][0-9]{0,4})?$" $club.requestsOrigin) -}}
+    {{- errorf "Set requestsOrigin to the HTTPS origin of the Requests site, without a path." -}}
+  {{- else -}}{{- with (urls.Parse $club.requestsOrigin).Port -}}
+    {{- if gt (int .) 65535 }}{{ errorf "Invalid requestsOrigin port." }}{{ end -}}
+  {{- end -}}{{- end -}}
+  <a href="{{ $club.requestsOrigin }}/requests/new" rel="noreferrer">{{ if .Page.IsSection }}Send a request{{ else }}Requests app{{ end }}</a>
+{{- else if not .Page.IsSection -}}
+  Requests app
+{{- end -}}
