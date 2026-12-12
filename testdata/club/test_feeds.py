@@ -107,11 +107,14 @@ class Feeds(unittest.TestCase):
         self.assertIn("cannot be read", self.text(page, ".sb-strip .sb-state"))
         self.assertNotIn("MiB", self.text(page, ".sb-strip"))
 
-    def test_fixture_is_labelled_on_a_local_preview(self):
+    def test_fixture_is_refused_on_loopback(self):
         nb = board(fixture=True, events=[{"event": "visit.started", "at": now()}])
-        page = self.open("localhost", nb, dict(monitor(), fixture=True))
-        self.assertIn("fixture data", self.text(page, ".sb-board"))
-        self.assertIn("fixture figures", self.text(page, ".sb-strip"))
+        for host in ("localhost", "127.0.0.1", "[::1]"):
+            with self.subTest(host=host):
+                page = self.open(host, nb, dict(monitor(), fixture=True))
+                self.assertIn("cannot be read", self.text(page, ".sb-board .sb-state"))
+                self.assertIn("cannot be read", self.text(page, ".sb-strip .sb-state"))
+                self.assertEqual(page.locator(".sb-events li, .sb-counts > *, .sb-figures > *").count(), 0)
 
     def test_only_the_vocabulary_reaches_the_noticeboard(self):
         evil = "<img src=x onerror=alert(1)> Visitor wrote this"

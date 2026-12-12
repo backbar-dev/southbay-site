@@ -89,5 +89,6 @@ Front desk's builder:
 ## Fixtures
 
 Fixture feeds live in `testdata/club/fixtures/`. The browser tests inject
-matching responses into temporary builds through Playwright. The normal site
+matching responses into temporary builds through Playwright. The site refuses
+feeds marked as fixtures on every host. The normal site
 and public-only export are built without those test feed overrides.
