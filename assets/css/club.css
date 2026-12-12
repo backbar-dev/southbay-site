@@ -20,14 +20,21 @@
 .sb-home a:focus-visible, .sb-footer a:focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 2px; border-radius: 2px; }
 .sb-small { display: block; font-size: var(--text-sm); color: var(--brand-muted); line-height: 1.45; }
 
-/* The opening: the club's name at display size, a sentence, two links. */
+/* The Sailcloth feature pairs the community illustration with the club's actions. */
 .sb-hero { padding: var(--space-8) 0 var(--space-7); border-bottom: 1px solid var(--brand-rule); }
+.sb-hero-feature { display: grid; gap: clamp(1.25rem, 4vw, 3.6rem); align-items: center; }
+.sb-hero-art { display: block; width: 100%; height: auto; border-radius: var(--brand-radius-l); }
+@media (min-width: 52rem) {
+  .sb-hero-feature { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); }
+  .sb-hero-art { grid-column: 1; grid-row: 1; }
+  .sb-hero-copy { grid-column: 2; grid-row: 1; }
+}
 .sb-hero h1 { font-family: var(--brand-font-heading); font-size: var(--text-display, clamp(2.5rem, 6vw, 4.25rem));
-  line-height: 1.05; margin: 0 0 var(--space-4); max-width: 14ch; letter-spacing: var(--brand-heading-tracking); }
+  line-height: 1.08; margin: 0 0 var(--space-4); max-width: 20ch; text-wrap: balance; overflow-wrap: anywhere; }
 .sb-lede { font-size: var(--text-lg); line-height: 1.5; margin: 0 0 var(--space-5); }
 .sb-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
 .sb-home .sb-button { display: inline-flex; align-items: center; min-height: max(44px, var(--brand-control-h)); box-sizing: border-box;
-  padding: 0.7em 1.15em; line-height: 1.25; border: var(--brand-border, 1px) solid var(--brand-edge); border-radius: var(--brand-radius-s);
+  padding: 0.7em 1.15em; line-height: 1.25; border: var(--brand-border, 1px) solid var(--brand-edge); border-radius: var(--brand-radius-m);
   background: var(--brand-surface); color: var(--brand-ink); text-decoration: none; font-weight: 600; }
 .sb-home .sb-button--primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--brand-on-primary); }
 .sb-home .sb-button:hover { text-decoration: underline; }
@@ -58,6 +65,23 @@
 .sb-board { align-self: start; background: var(--brand-surface); border: var(--brand-border, 1px) solid var(--brand-rule);
   border-radius: var(--brand-radius-l); padding: var(--space-5); }
 .sb-board .sb-events li:last-child { border-bottom: 0; }
+
+/* Reader pages use the warm ground as a continuous surface, with ruled
+   headings and navigation. The existing section menu and contents stay. */
+.hb-main.sb-reader { background: transparent; border: 0; border-radius: 0; }
+.sb-reader .hb-page-head {
+  padding: var(--space-2) 0 var(--space-4);
+  border-top: 0;
+  border-bottom: 1px solid var(--brand-rule);
+}
+.sb-reader .hb-page-head h1 {
+  font-size: clamp(2rem, 1.55rem + 2.2vw, 3.1rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.sb-reader .content { --measure: 64ch; }
+.sb-reader .hb-pager a { background: none; border: 0; border-top: 1px solid var(--brand-edge); border-radius: 0; }
 
 /* Counts and figures: a value set large beside its label. */
 .sb-counts, .sb-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: var(--space-4) var(--space-5);

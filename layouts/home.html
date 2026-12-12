@@ -14,15 +14,20 @@
 {{- $c := site.Params.club -}}
 {{- $season := hugo.Data.club.season -}}
 {{- $fleet := hugo.Data.club.fleet -}}
+{{- $art := resources.Get "club/sailcloth/community.svg" | fingerprint -}}
 <main id="content" class="sb-home">
   <section class="sb-hero">
-    <div class="sb-wrap">
-      <h1>{{ site.Title }}</h1>
-      <p class="sb-lede">{{ .Description }}</p>
-      <p class="sb-actions">
-        <a class="sb-button sb-button--primary" href="{{ $c.visitURL | relURL }}">Visit the club</a>
-        <a class="sb-button" href="{{ "joining/" | relURL }}">Join the club</a>
-      </p>
+    <div class="sb-wrap sb-hero-feature">
+      <div class="sb-hero-copy">
+        <h1>{{ site.Title }}</h1>
+        <p class="sb-lede">{{ .Description }}</p>
+        <p class="sb-actions">
+          <a class="sb-button sb-button--primary" href="{{ $c.visitURL | relURL }}">Visit the club</a>
+          <a class="sb-button" href="{{ "joining/" | relURL }}">Join the club</a>
+        </p>
+      </div>
+      <img class="sb-hero-art" src="{{ $art.RelPermalink }}" width="600" height="400"
+        alt="Three club members gather beside a dinghy at the timber jetty. One passes a yellow buoyancy aid to the crew while another brings the kit bag.">
     </div>
   </section>
 
