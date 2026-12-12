@@ -52,9 +52,12 @@ Front desk's builder:
 ```
 
 - `counts[].name` is one of `visitors_this_week`, `bookings_today` and
-  `visits_all_time`; any other name is ignored. A count with a null value, or
-  without `sampled_at`, is shown as "Not counted", never as 0. `scope` is
-  `current` or `lifetime`.
+  `visits_all_time`. The noticeboard ignores other names. The scope must be
+  `current` for the first two counts and `lifetime` for `visits_all_time`.
+  The value must be a whole number from 0 to 9,007,199,254,740,991, and
+  `sampled_at` must give a valid sample time. When any of these checks
+  fail, the noticeboard shows "Not counted". A measured zero with the
+  correct scope and a valid sample time is shown as 0.
 - `events[].event` is one of the fixed vocabulary the owner approved on
   7 December 2026 (backbar-dev/examples, docs/living-demo-roadmap.md,
   section 5): `booking.made`, `booking.cancelled`, `request.submitted`,

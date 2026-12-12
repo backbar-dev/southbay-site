@@ -166,6 +166,41 @@ class Feeds(unittest.TestCase):
         self.assertIn("Bookings made today", counts)
         self.assertNotIn("made_up", counts)
 
+    def test_counts_require_the_approved_scope_for_each_label(self):
+        keys = ("visitors_this_week", "bookings_today", "visits_all_time")
+        labels = ["Visitors this week", "Bookings made today", "Visits since the club opened"]
+        for scopes in ({}, dict(zip(keys, ("lifetime", "lifetime", "current")))):
+            with self.subTest(scopes=scopes):
+                rows = [{"name": key, "value": 24, "sampled_at": now()} for key in keys]
+                for row in rows:
+                    if row["name"] in scopes:
+                        row["scope"] = scopes[row["name"]]
+                page = self.open("localhost", board(counts=rows))
+                self.assertEqual(page.locator(".sb-counts dt").all_inner_texts(), labels)
+                self.assertEqual(page.locator(".sb-counts .sb-value").all_inner_texts(), ["Not counted"] * 3)
+                self.assertEqual(page.locator(".sb-counts .sb-small").count(), 0)
+
+    def test_counts_refuse_values_outside_the_nonnegative_safe_integers(self):
+        for value in (0.4, -1, 2**53, "7", True):
+            with self.subTest(value=value):
+                nb = board(counts=[{"name": "visitors_this_week", "scope": "current",
+                                    "value": value, "sampled_at": now()}])
+                page = self.open("localhost", nb)
+                self.assertEqual(self.text(page, ".sb-counts .sb-value"), "Not counted")
+                self.assertEqual(page.locator(".sb-counts .sb-small").count(), 0)
+
+    def test_measured_counts_keep_zero_and_their_period_labels(self):
+        nb = board(counts=[{"name": "visitors_this_week", "scope": "current", "value": 0, "sampled_at": now()},
+                           {"name": "bookings_today", "scope": "current", "value": 7, "sampled_at": now()},
+                           {"name": "visits_all_time", "scope": "lifetime", "value": 2**53 - 1, "sampled_at": now()}])
+        page = self.open("localhost", nb)
+        self.assertEqual(page.locator(".sb-counts .sb-value").all_inner_texts(), ["0", "7", "9,007,199,254,740,991"])
+        notes = page.locator(".sb-counts .sb-small").all_inner_texts()
+        self.assertEqual(len(notes), 3)
+        self.assertTrue(notes[0].startswith("Counted at "))
+        self.assertTrue(notes[1].startswith("Counted at "))
+        self.assertTrue(notes[2].startswith("Counted since the club opened, at "))
+
     def test_a_missing_figure_is_never_zero(self):
         page = self.open("localhost", board(), monitor(cpu_busy_share={"value": None, "status": "unavailable"},
                                                         request_rate={"value": 0, "status": "not measured"}))

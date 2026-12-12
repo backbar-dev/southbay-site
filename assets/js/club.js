@@ -66,9 +66,9 @@
   var NAMES_RESOURCE = { "booking.made": 1, "booking.cancelled": 1, "request.submitted": 1, "request.resolved": 1, "loan.made": 1 };
   var TAGGED = { "booking.made": 1, "booking.cancelled": 1, "request.submitted": 1, "request.resolved": 1, "loan.made": 1, "access.refused": 1 };
   var COUNTS = {
-    "visitors_this_week": "Visitors this week",
-    "bookings_today": "Bookings made today",
-    "visits_all_time": "Visits since the club opened"
+    "visitors_this_week": { label: "Visitors this week", scope: "current" },
+    "bookings_today": { label: "Bookings made today", scope: "current" },
+    "visits_all_time": { label: "Visits since the club opened", scope: "lifetime" }
   };
   var MAX_EVENTS = 8;
   // A feed cannot stretch its own lifetime beyond these, and a time more
@@ -206,13 +206,14 @@
     counts.textContent = "";
     (Array.isArray(data.counts) ? data.counts : []).forEach(function (c) {
       if (!c || !Object.prototype.hasOwnProperty.call(COUNTS, c.name)) return;
+      var count = COUNTS[c.name];
       var div = el("div");
-      div.appendChild(el("dt", "", COUNTS[c.name]));
+      div.appendChild(el("dt", "", count.label));
       var at = parseTime(c.sampled_at);
       var dd = el("dd");
-      if (typeof c.value === "number" && isFinite(c.value) && c.value >= 0 && at !== null) {
+      if (c.scope === count.scope && Number.isSafeInteger(c.value) && c.value >= 0 && at !== null) {
         dd.appendChild(el("span", "sb-value", number(c.value)));
-        dd.appendChild(el("span", "sb-small", c.scope === "lifetime"
+        dd.appendChild(el("span", "sb-small", count.scope === "lifetime"
           ? "Counted since the club opened, at " + clock(at) + "."
           : "Counted at " + clock(at) + "."));
       } else {
