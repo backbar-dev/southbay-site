@@ -185,5 +185,5 @@ theme = "hextra"
     monitor = "https://monitor.backbar.run/api/monitor/v1/summary"
     # The Front desk's noticeboard feed (backbar.noticeboard/1, docs/FEEDS.md).
     # Empty until the Front desk runs; the noticeboard then says it is not
-    # open yet. Fixtures never go here: see fixtures/README.md.
+    # open yet. Test feeds are described in testdata/club/fixtures/README.md.
     noticeboard = ""
