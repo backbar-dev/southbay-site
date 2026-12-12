@@ -25,7 +25,9 @@
     </p>
     {{- block "main" . }}{{ end -}}
     {{- partial "hb/footer.html" . -}}
+    {{- if not .IsHome }}
     <button class="hb-top" type="button" aria-label="Back to the top of the page" hidden>Top</button>
+    {{- end }}
     <p class="hb-toast" role="status" aria-live="polite"></p>
     {{- partial "scripts.html" . -}}
   </body>

@@ -16,6 +16,19 @@
 {{- $fleet := hugo.Data.club.fleet -}}
 {{- $art := resources.Get "club/sailcloth/community-daylight.svg" | fingerprint -}}
 <main id="content" class="sb-home">
+  <nav id="sb-page-nav" class="sb-index" aria-labelledby="sb-index-label" tabindex="-1">
+    <div class="sb-wrap">
+      <p id="sb-index-label">On this page</p>
+      <ul>
+        <li><a href="#sb-season-title">Season</a></li>
+        <li><a href="#sb-board-title">Noticeboard</a></li>
+        <li><a href="#sb-fleet-title">Boats</a></li>
+        <li><a href="#sb-news-title">News</a></li>
+        <li><a href="#sb-members-title">Members</a></li>
+        <li><a href="#sb-strip-title">Server</a></li>
+      </ul>
+    </div>
+  </nav>
   <section class="sb-hero">
     <div class="sb-wrap sb-hero-feature">
       <div class="sb-hero-copy">
@@ -33,7 +46,7 @@
 
   <div class="sb-wrap sb-columns">
     <section class="sb-season" aria-labelledby="sb-season-title">
-      <h2 id="sb-season-title">The {{ $season.name }} season</h2>
+      <h2 tabindex="-1" id="sb-season-title">The {{ $season.name }} season</h2>
       <ol class="sb-dates">
         {{- range $season.events }}
         <li><span class="sb-date">{{ .when }}</span><span>{{ .title }}.</span></li>
@@ -50,7 +63,7 @@
 
     <section class="sb-board" aria-labelledby="sb-board-title" aria-describedby="sb-board-about"
       data-club-feed="noticeboard"{{ with $c.feeds.noticeboard }} data-src="{{ . }}"{{ end }}>
-      <h2 id="sb-board-title">Around the club</h2>
+      <h2 tabindex="-1" id="sb-board-title">Around the club</h2>
       <p id="sb-board-about" class="sb-small">The noticeboard lists what visitors to the club have done recently. It never shows a visitor's name or anything a visitor typed.</p>
       <div class="sb-state" role="status">
         {{- if $c.feeds.noticeboard }}
@@ -65,7 +78,7 @@
   </div>
 
   <section class="sb-wrap sb-fleet" aria-labelledby="sb-fleet-title">
-    <h2 id="sb-fleet-title">The club's boats</h2>
+    <h2 tabindex="-1" id="sb-fleet-title">The club's boats</h2>
     <ul class="sb-rows">
       {{- range $fleet.boats }}
       <li>
@@ -78,7 +91,7 @@
   </section>
 
   <section class="sb-wrap sb-news" aria-labelledby="sb-news-title">
-    <h2 id="sb-news-title">News</h2>
+    <h2 tabindex="-1" id="sb-news-title">News</h2>
     <ul class="sb-rows">
       {{- range first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
       <li>
@@ -91,14 +104,14 @@
   </section>
 
   <section class="sb-wrap sb-members" aria-labelledby="sb-members-title">
-    <h2 id="sb-members-title">For members</h2>
+    <h2 tabindex="-1" id="sb-members-title">For members</h2>
     <p>The members' handbook holds the rules members sail under, the duty arrangements, guides to the club's water and the committee's minutes. Members sign in to read it.</p>
     <p><a href="{{ "handbook/" | relURL }}">Open the members' handbook</a></p>
   </section>
 
   <section class="sb-wrap sb-strip" aria-labelledby="sb-strip-title"
     data-club-feed="monitor"{{ with $c.feeds.monitor }} data-src="{{ . }}"{{ end }}>
-    <h2 id="sb-strip-title">The club's server</h2>
+    <h2 tabindex="-1" id="sb-strip-title">The club's server</h2>
     <p class="sb-small">One small server runs this website and all of the club's apps. Monitor measures the server and publishes what it finds.</p>
     <div class="sb-state" role="status">
       <p class="sb-state-text" data-state="static">The server's figures have not been loaded. Your browser needs JavaScript to fetch them from Monitor.</p>
@@ -106,5 +119,6 @@
     <dl class="sb-figures" hidden></dl>
     <p><a href="{{ $c.observatoryURL }}">How our systems run</a></p>
   </section>
+  <p class="sb-wrap sb-return"><a href="#sb-page-nav">Back to top</a></p>
 </main>
 {{ end }}

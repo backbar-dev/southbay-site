@@ -138,6 +138,9 @@ shown in lists, search results and the browser's tab. Pages under
 
 ## Wording for owner review
 
+- Home page section links read “On this page”, “Season”, “Noticeboard”, “Boats”, “News”, “Members” and “Server”.
+- The last home page link reads “Back to top”.
+
 - The Brannock Point Regatta 2027 download link reads “Visitor handout (TXT)”.
 - The handout wording is in `content/racing/regatta-2027/visitor-handout.txt`.
 

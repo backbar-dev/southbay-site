@@ -34,6 +34,28 @@
 .sb-home a:focus-visible, .sb-footer a:focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 2px; border-radius: 2px; }
 .sb-small { display: block; font-size: var(--text-sm); color: var(--brand-muted); line-height: 1.45; }
 
+/* Native section links put focus on the destination heading, including
+   without scripts. Allow room for the sticky header when text is enlarged. */
+.sb-home h2[id], .sb-index {
+  scroll-margin-block-start: max(0px, calc(var(--sb-header-height, 7rem) - var(--hb-header-h)));
+}
+.sb-index { background: var(--brand-surface); border-bottom: 1px solid var(--brand-rule); }
+.sb-index .sb-wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); }
+.sb-index p { margin: 0; color: var(--brand-muted); font-size: var(--text-sm); }
+.sb-index ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); list-style: none; margin: 0; padding: 0; }
+.sb-index li { max-inline-size: 100%; }
+.sb-index a, .sb-return a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.sb-index:focus-visible { outline-offset: -4px; }
+.sb-return { margin-block: var(--space-5) 0; }
+@media (max-width: 900px) {
+  .hb:has(.sb-home) .hb-header-inner {
+    column-gap: min(var(--space-5), 4vw);
+    padding-inline: min(var(--space-4), 5vw);
+  }
+  .hb:has(.sb-home) .hb-menu-button { padding-inline: min(var(--space-4), 4vw); }
+}
+@media print { .sb-index, .sb-return { display: none; } }
+
 /* The Sailcloth feature pairs the community illustration with the club's actions. */
 .sb-hero { padding: var(--space-8) 0 var(--space-7); border-bottom: 1px solid var(--brand-rule); }
 .sb-hero-feature { display: grid; gap: clamp(1.25rem, 4vw, 3.6rem); align-items: center; }
@@ -78,6 +100,7 @@
 /* The noticeboard is the one layer on the page: a list that changes. */
 .sb-board { align-self: start; background: var(--brand-surface); border: var(--brand-border, 1px) solid var(--brand-rule);
   border-radius: var(--brand-radius-l); padding: var(--space-5); }
+.sb-board > .sb-counts, .sb-board > .sb-events { margin: var(--space-4) 0 0; }
 .sb-board .sb-events li:last-child { border-bottom: 0; }
 
 /* Reader pages use the page ground as a continuous surface, with ruled
@@ -108,8 +131,10 @@
 
 /* The state line: a symbol and a sentence. The edge strip marks a feed that
    is out of date or cannot be read, and nothing else. */
-.sb-state { margin: 0 0 var(--space-4); }
-.sb-state-text { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; padding: var(--space-2) 0; }
+.sb-board > .sb-small, .sb-strip > .sb-small { margin: 0; }
+.sb-state { margin: 1.2rem 0 0; }
+.sb-strip > .sb-figures { margin: var(--space-4) 0 0; }
+.sb-state-text { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; }
 .sb-state-text[data-state="loading"] { color: var(--brand-muted); }
 .sb-state-text[data-state="stale"], .sb-state-text[data-state="unavailable"] {
   position: relative; padding: var(--space-3) var(--space-3) var(--space-3) calc(5px + var(--space-3));

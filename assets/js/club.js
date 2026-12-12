@@ -336,6 +336,15 @@
   }
 
   function start() {
+    var home = document.querySelector(".sb-home");
+    var header = document.querySelector(".hb-header");
+    if (home && header && "ResizeObserver" in window) {
+      var setHeaderHeight = function () {
+        home.style.setProperty("--sb-header-height", header.offsetHeight + "px");
+      };
+      setHeaderHeight();
+      new ResizeObserver(setHeaderHeight).observe(header);
+    }
     Array.prototype.forEach.call(document.querySelectorAll("[data-club-feed]"), load);
   }
 
