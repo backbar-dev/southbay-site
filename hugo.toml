@@ -174,8 +174,8 @@ theme = "hextra"
   visitURL = "/visit/"
   # Observatory (Monitor), "How our systems run".
   observatoryURL = "https://monitor.backbar.run/"
-  # Observatory's cost page; Observatory's front page until that page exists.
-  costsURL = "https://monitor.backbar.run/"
+  # Observatory's monthly cost page.
+  costsURL = "https://monitor.backbar.run/costs/"
   # The build journal's page for this site, with the site's edit history
   # (backbar-dev/build-journal, /apps/website/).
   journalURL = "https://journal.backbar.run/apps/website/"
