@@ -372,6 +372,29 @@ class FixtureBuild(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    def test_regatta_feed_link_works_from_both_reader_bases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "build")
+            shutil.copytree(self.out, out)
+            feed = os.path.join(out, "racing", "index.xml")
+            original = read(feed)
+            path = "regatta-2027/visitor-handout.txt"
+            url = f"https://{PROD_HOST}/racing/{path}"
+            self.assertEqual(original.count(url), 1)
+            for href, valid in ((url, True), ("/racing/" + path, True),
+                                (path, False), ("visitor-handout.txt", False)):
+                with self.subTest(href=href):
+                    with open(feed, "w", encoding="utf-8") as f:
+                        f.write(original.replace(url, href))
+                    result = subprocess.run(
+                        [sys.executable, os.path.join(ROOT, "scripts", "club_check.py"), out],
+                        cwd=ROOT, capture_output=True, text=True)
+                    if valid:
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    else:
+                        self.assertEqual(result.returncode, 1)
+                        self.assertIn("regatta item", result.stderr + result.stdout)
+
     def test_fixtures_are_labelled_in_the_repository(self):
         for f in glob.glob(os.path.join(FIXTURES, "*.json")):
             d = json.loads(read(f))

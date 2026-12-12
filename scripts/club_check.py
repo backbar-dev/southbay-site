@@ -34,9 +34,9 @@ def fail(msg, problems):
     problems.append(msg)
 
 
-def links_to(html, base_url, destination):
+def links_to(html, destination, *bases):
     hrefs = re.findall(r'<a\b[^>]*\shref="([^"]+)"', html)
-    return any(urljoin(base_url, href) == destination for href in hrefs)
+    return any(all(urljoin(base, href) == destination for base in bases) for href in hrefs)
 
 
 def check_regatta_links(out, regatta, handout, problems):
@@ -54,12 +54,12 @@ def check_regatta_links(out, regatta, handout, problems):
     page_url = urljoin(feed_url, f"{regatta.name}/")
     handout_url = urljoin(page_url, handout)
     page = out / regatta / "index.html"
-    if not page.is_file() or not links_to(page.read_text(encoding="utf-8"), page_url, handout_url):
+    if not page.is_file() or not links_to(page.read_text(encoding="utf-8"), handout_url, page_url):
         fail(f"{regatta}/index.html does not link to {handout}", problems)
 
     item = next((item for item in channel.findall("item") if item.findtext("link") == page_url), None)
-    if item is None or not links_to(item.findtext("description", ""), feed_url, handout_url):
-        fail(f"{regatta.parent}/index.xml: the regatta item does not link to {handout} from the feed URL", problems)
+    if item is None or not links_to(item.findtext("description", ""), handout_url, feed_url, page_url):
+        fail(f"{regatta.parent}/index.xml: the regatta item does not link to {handout} from both the feed and item URLs", problems)
 
 
 def main(argv):
