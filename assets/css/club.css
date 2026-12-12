@@ -93,10 +93,6 @@
   background: color-mix(in oklab, var(--brand-ink) 6%, var(--brand-surface));
 }
 
-/* A preview with fixture data says so above everything else. */
-.sb-fixture { margin: 0 0 var(--space-3); padding: var(--space-3); border: 2px dashed var(--brand-edge); border-radius: var(--brand-radius-s);
-  font-weight: 600; }
-
 /* The strip of the server's figures sits on the page, ruled above. */
 .sb-strip { border-top: 1px solid var(--brand-rule); margin-top: var(--space-7); }
 

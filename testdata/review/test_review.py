@@ -521,7 +521,7 @@ class Feeds(unittest.TestCase):
                 return answer(route, monitor)
             if u.path == "/fixtures/noticeboard.json":
                 return answer(route, noticeboard)
-            if u.hostname != host:
+            if u.hostname != host.strip("[]"):
                 self.offsite.append(url)
                 return route.abort()
             f = os.path.join(root, u.path.lstrip("/"))
@@ -578,13 +578,15 @@ class Feeds(unittest.TestCase):
             self.assertEqual(self.state(page, ".sb-board"), "unavailable", host)
             self.assertEqual(self.state(page, ".sb-strip"), "unavailable", host)
 
-    def test_fixture_on_localhost_carries_a_notice(self):
+    def test_fixture_is_refused_on_loopback(self):
         nb = dict(self.fixture_board, generated_at=iso())
-        page = self.open("localhost", nb, dict(self.fixture_summary))
-        self.assertEqual(page.locator(".sb-board").get_attribute("data-fixture"), "true")
-        self.assertEqual(page.locator(".sb-strip").get_attribute("data-fixture"), "true")
-        self.assertIn("fixture", self.board_text(page).lower())
-        self.assertIn("fixture", self.strip_text(page).lower())
+        fx = dict(summary(), fixture=True)
+        for host in ("localhost", "127.0.0.1", "[::1]"):
+            with self.subTest(host=host):
+                page = self.open(host, nb, fx)
+                self.assertEqual(self.state(page, ".sb-board"), "unavailable")
+                self.assertEqual(self.state(page, ".sb-strip"), "unavailable")
+                self.assertEqual(page.locator(".sb-events li, .sb-counts > *, .sb-figures > *").count(), 0)
 
     def test_loosely_marked_fixture_is_refused_off_localhost(self):
         """Advisory: a feed marked "fixture": "true" or 1 is still a fixture."""

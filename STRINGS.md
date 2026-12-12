@@ -52,7 +52,6 @@ headings.
 - Out of date (with the edge strip): The noticeboard was last updated at 9:15 pm, 30 minutes ago, so it may be out of date.
 - Empty: Nobody has done anything at the club recently. New visits will be listed here.
 - Unavailable (with the edge strip): The noticeboard cannot be read at the moment, so nothing is shown.
-- Preview only: These entries are fixture data written for a preview. No visitor did these things.
 - Counts: Visitors this week; Bookings made today; Visits since the club opened
 - Under a count: Counted at 9:45 pm. / Counted since the club opened, at 9:45 pm.
 - A count with no value: Not counted
@@ -87,7 +86,6 @@ buoyancy aid; `radio` a marine radio; `sail` a training sail.
 - Current: Observatory measured the server at 9:45 pm.
 - Out of date (with the edge strip): Observatory last measured the server at 9:15 pm, 30 minutes ago, so these figures may be out of date.
 - Unavailable (with the edge strip): Observatory's figures cannot be read at the moment, so none are shown.
-- Preview only: These are fixture figures written for a preview. They are not measurements of the club's server.
 - Labels: Memory in use; Processor in use; Disk in use; Apps running; Requests each second
 - Values: 1,083 MiB of 1,967 MiB; 12%; Across 2 cores.; 11.4 GiB of 38.2 GiB; 6; Not measured
 - Link: How our systems run
