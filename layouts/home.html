@@ -12,6 +12,7 @@
   unavailable. Nothing here holds a figure. */ -}}
 {{ define "main" }}
 {{- $c := site.Params.club -}}
+{{- $members := site.GetPage "/handbook" -}}
 {{- $season := hugo.Data.club.season -}}
 {{- $fleet := hugo.Data.club.fleet -}}
 {{- $art := resources.Get "club/sailcloth/community-daylight.svg" | fingerprint -}}
@@ -24,7 +25,7 @@
         <li><a href="#sb-board-title">Noticeboard</a></li>
         <li><a href="#sb-fleet-title">Boats</a></li>
         <li><a href="#sb-news-title">News</a></li>
-        <li><a href="#sb-members-title">Members</a></li>
+        {{ with $members }}<li><a href="#sb-members-title">Members</a></li>{{ end }}
         <li><a href="#sb-strip-title">Server</a></li>
       </ul>
     </div>
@@ -103,20 +104,29 @@
     <p><a href="{{ "news/" | relURL }}">All the club's news</a></p>
   </section>
 
+  {{ with $members }}
   <section class="sb-wrap sb-members" aria-labelledby="sb-members-title">
     <h2 tabindex="-1" id="sb-members-title">For members</h2>
     <p>The members' handbook holds the rules members sail under, the duty arrangements, guides to the club's water and the committee's minutes. Members sign in to read it.</p>
     <p><a href="{{ "handbook/" | relURL }}">Open the members' handbook</a></p>
   </section>
 
+  {{ end }}
   <section class="sb-wrap sb-strip" aria-labelledby="sb-strip-title"
-    data-club-feed="monitor"{{ with $c.feeds.monitor }} data-src="{{ . }}"{{ end }}>
+    data-club-feed="monitor"{{ if not $c.publicDemo }}{{ with $c.feeds.monitor }} data-src="{{ . }}"{{ end }}{{ end }}>
     <h2 tabindex="-1" id="sb-strip-title">The club's server</h2>
+    {{ if not $c.publicDemo }}
     <p class="sb-small">One small server runs this website and all of the club's apps. Monitor measures the server and publishes what it finds.</p>
     <div class="sb-state" role="status">
       <p class="sb-state-text" data-state="static">The server's figures have not been loaded. Your browser needs JavaScript to fetch them from Monitor.</p>
     </div>
     <dl class="sb-figures" hidden></dl>
+    {{ else }}
+    <p class="sb-small">Monitor publishes the server’s figures.</p>
+    <div class="sb-state" role="status">
+      <p class="sb-state-text" data-state="static">The figures are unavailable on this page.</p>
+    </div>
+    {{ end }}
     <p><a href="{{ $c.observatoryURL }}">How our systems run</a></p>
   </section>
   <p class="sb-wrap sb-return"><a href="#sb-page-nav">Back to top</a></p>

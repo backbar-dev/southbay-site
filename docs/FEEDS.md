@@ -20,13 +20,21 @@ Monitor sends `Access-Control-Allow-Origin` only to the origin in its
 | Processor in use | `cpu_busy_share`, with `cpu_cores` | Not measured |
 | Disk in use | the first of `disks`, `used_gib` of `total_gib` | Not measured |
 | Apps running | `apps_running` | Not measured |
-| Requests each second | `request_rate` | Not measured |
+| Average requests per second | `request_rate` in requests per second | Not measured |
 
 A figure is shown only when its `status` is `measured` and it has a number.
 The strip is out of date when Monitor's `snapshot.freshness.state` is `stale`,
-or when the figures are older than `stale_after_seconds` by the reader's
+or when the snapshot is older than `stale_after_seconds` by the reader's
 clock, and it is unavailable when the state is `unavailable`, `data` is null,
 or the request fails.
+
+The server strip's status time is the snapshot time. The request rate is an
+average over its own `window_seconds`, ending at its own `measured_at`.
+The site shows the known length and end time in Melbourne time, and says
+when either is missing. It does not use the snapshot time as the window
+end. Measured zero is shown as 0. Positive rates smaller than 0.0001 are
+shown as “Less than 0.0001”. The site uses only `apps_running` for the app
+count.
 
 ## The noticeboard: `backbar.noticeboard/1`
 

@@ -138,6 +138,14 @@ shown in lists, search results and the browser's tab. Pages under
 
 ## Wording for owner review
 
+- Monitor status reads “Monitor recorded this snapshot at 6:12 pm.” The
+  out-of-date example reads “Monitor recorded this snapshot at 6:12 pm,
+  30 minutes ago, so these figures may be out of date.”
+- The rate is labelled “Average requests per second”. Example values are
+  “0.0197” or “Less than 0.0001”. The period reads “Average over 1 hour
+  ending 12 December 2026 at 6:00 pm AEDT.” When part of the timing is
+  missing, the note names what Monitor did not report.
+
 - Home page section links read “On this page”, “Season”, “Noticeboard”, “Boats”, “News”, “Members” and “Server”.
 - The last home page link reads “Back to top”.
 
@@ -152,3 +160,9 @@ skippers and boats in the results and news: Fen Ashdown, Corin Malvern, Ada
 Quell, Rowan Teasdale, Lettie Prowse, Hamish Orrin; *Petrel*, *Kittiwake*,
 *Second Wind*, *Halyard*, *Little Auk*, *Tern*, *Gannet*. Every address is at
 `club.example.invalid`.
+
+## Read-only public demonstration
+
+The Members link and section are omitted. The server section reads “Monitor
+publishes the server’s figures.” and “The figures are unavailable on this page.”
+The existing link leads to Monitor.

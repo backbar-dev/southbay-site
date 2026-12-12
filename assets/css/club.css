@@ -123,6 +123,7 @@
 /* Counts and figures: a value set large beside its label. */
 .sb-counts, .sb-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: var(--space-4) var(--space-5);
   margin: 0 0 var(--space-4); }
+.sb-figures { grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); overflow-wrap: anywhere; }
 .sb-counts[hidden], .sb-figures[hidden], .sb-events[hidden] { display: none; }
 .sb-counts dt, .sb-figures dt { font-size: var(--text-sm); color: var(--brand-muted); margin: 0; }
 .sb-counts dd, .sb-figures dd { margin: 0; }
@@ -179,3 +180,40 @@
 .hb-main .hb-cards { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
 .sb-reader .hb-facts dl { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
 .sb-reader .hb-fact { grid-template-columns: 44px minmax(0, 1fr); }
+
+/* Section links stay in place as the current section changes. */
+.hb-section-link[aria-current="page"] { margin-left: 0; box-shadow: none; }
+.hb-section-current .hb-section-title,
+html[data-section]:not([data-section=""]) .hb-section-link:is(:hover, :focus-visible) .hb-section-title {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+html[data-section]:not([data-section=""]) {
+  --sb-section-scroll-offset: max(calc(var(--hb-header-h) + 24px), calc(var(--sb-section-header-height, 0px) + 12px));
+  scroll-padding-top: var(--sb-section-scroll-offset);
+}
+html[data-section]:not([data-section=""]) .hb-side {
+  top: var(--sb-section-scroll-offset);
+  max-height: calc(100vh - var(--sb-section-scroll-offset) - 24px);
+}
+
+/* Keep the native outline in the article, and align fragments with its
+   headings even where the text wraps onto several lines. */
+.sb-reader .content :is(h2, h3) > span[id] { inset-block-start: 0; margin-top: 0; }
+.sb-reader .hb-toc-phone a { text-decoration: underline; text-underline-offset: .18em; }
+@media screen {
+  .sb-reader .hb-toc-phone { display: block; }
+}
+@media (max-width: 900px) {
+  html[data-section]:not([data-section=""]) .hb-header-inner {
+    column-gap: min(var(--space-5), 4vw);
+    padding-inline: min(var(--space-4), 5vw);
+  }
+  html[data-section]:not([data-section=""]) .hb-menu-button { padding-inline: min(var(--space-4), 4vw); }
+  html[data-section]:not([data-section=""]) .hb-menu-head { flex-wrap: wrap; gap: var(--space-2); }
+  html[data-section]:not([data-section=""]) .hb-menu > * { flex-shrink: 0; }
+}
+@media (scripting: none) {
+  html[data-section]:not([data-section=""]) .hb-header { position: static; }
+}

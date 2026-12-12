@@ -63,8 +63,10 @@ class Feeds(unittest.TestCase):
         cls.pw.stop()
         cls.tmp.cleanup()
 
-    def open(self, host, noticeboard=None, summary=None, status=200):
+    def open(self, host, noticeboard=None, summary=None, status=200, at=None):
         page = self.browser.new_page()
+        if at is not None:
+            page.clock.set_fixed_time(at)
         root = self.tmp.name
 
         def handle(route):
@@ -215,6 +217,62 @@ class Feeds(unittest.TestCase):
         self.assertIn("1,000 MiB of 2,000 MiB", figs)
         self.assertNotIn("0%", figs)
         self.assertGreaterEqual(figs.count("Not measured"), 3)
+
+    def test_request_rate_uses_its_own_window_and_endpoint(self):
+        rate = {"value": 0.0197, "unit": "requests per second", "status": "measured",
+                "measured_at": "2026-12-12T07:00:00Z", "window_seconds": 3600}
+        sm = monitor(generated_at="2026-12-12T07:12:50Z", request_rate=rate,
+                     apps_running={"value": 2, "status": "measured"},
+                     containers_running={"value": 7, "status": "measured"})
+        page = self.open("localhost", board(), sm,
+                         at=dt.datetime(2026, 12, 12, 7, 12, 55, tzinfo=dt.timezone.utc))
+        row = page.locator(".sb-figures > div").filter(has_text="requests")
+        self.assertEqual(self.text(row, ".sb-value"), "0.0197")
+        self.assertEqual(self.text(row, "dt"), "Average requests per second")
+        self.assertEqual(self.text(row, ".sb-small"),
+                         "Average over 1 hour ending 12 December 2026 at 6:00 pm AEDT.")
+        self.assertEqual(self.text(page, ".sb-strip .sb-state"),
+                         "Monitor recorded this snapshot at 6:12 pm.")
+        apps = page.locator(".sb-figures > div").filter(has_text="Apps running")
+        self.assertEqual(self.text(apps, ".sb-value"), "2")
+
+        page.set_viewport_size({"width": 320, "height": 844})
+        page.evaluate("document.documentElement.style.fontSize = '200%'")
+        self.assertTrue(page.locator(".sb-figures").evaluate("figures => figures.scrollWidth <= figures.clientWidth"))
+
+    def test_request_rate_distinguishes_zero_small_values_and_missing_units(self):
+        cases = ((0, "requests per second", "0"), (-0.0, "requests per second", "0"),
+                 (0.000001, "requests per second", "Less than 0.0001"),
+                 (0.1, "requests per minute", "Not measured"),
+                 (0.1, None, "Not measured"))
+        for value, unit, expected in cases:
+            with self.subTest(value=value, unit=unit):
+                rate = {"value": value, "status": "measured"}
+                if unit is not None:
+                    rate["unit"] = unit
+                page = self.open("localhost", board(), monitor(
+                    request_rate=rate, containers_running={"value": 7, "status": "measured"}))
+                row = page.locator(".sb-figures > div").filter(has_text="requests")
+                self.assertEqual(self.text(row, ".sb-value"), expected)
+                apps = page.locator(".sb-figures > div").filter(has_text="Apps running")
+                self.assertEqual(self.text(apps, ".sb-value"), "Not measured")
+
+    def test_request_rate_reports_only_timing_metadata_it_has(self):
+        rate = {"value": 0.0197, "unit": "requests per second", "status": "measured"}
+        cases = (({"window_seconds": 90, "measured_at": "invalid"},
+                  "Average over 90 seconds. Monitor did not report when the window ended."),
+                 ({"window_seconds": -1}, "Monitor did not report the measurement window."),
+                 ({"window_seconds": 0, "measured_at": "2026-12-12T07:00:00Z"},
+                  "The measurement window ended 12 December 2026 at 6:00 pm AEDT. "
+                  "Monitor did not report its length."))
+        for timing, expected in cases:
+            with self.subTest(timing=timing):
+                sm = monitor(generated_at="2026-12-12T07:12:50Z", request_rate={**rate, **timing})
+                page = self.open("localhost", board(), sm,
+                                 at=dt.datetime(2026, 12, 12, 7, 12, 55, tzinfo=dt.timezone.utc))
+                row = page.locator(".sb-figures > div").filter(has_text="requests")
+                self.assertEqual(self.text(row, ".sb-value"), "0.0197")
+                self.assertEqual(self.text(row, ".sb-small"), expected)
 
     def test_monitor_name_in_server_strip_and_footer(self):
         for state, payload in (("current", monitor()), ("stale", monitor(state="stale")),

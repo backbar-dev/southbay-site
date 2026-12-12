@@ -274,6 +274,53 @@
     list.appendChild(div);
   }
 
+  function windowLength(seconds) {
+    if (!Number.isSafeInteger(seconds) || seconds <= 0) return null;
+    var unit = "second";
+    if (seconds % 3600 === 0) {
+      seconds /= 3600;
+      unit = "hour";
+    } else if (seconds % 60 === 0) {
+      seconds /= 60;
+      unit = "minute";
+    }
+    return number(seconds) + " " + unit + (seconds === 1 ? "" : "s");
+  }
+
+  function windowEnd(t) {
+    var date = new Date(t);
+    var options = { year: "numeric", month: "long", day: "numeric", hour: "numeric",
+      minute: "2-digit", hour12: true, timeZone: ZONE, timeZoneName: "short" };
+    if (date.getUTCSeconds()) options.second = "2-digit";
+    return new Intl.DateTimeFormat("en-AU", options).format(date).replace(/\s+/g, " ");
+  }
+
+  function requestRate(list, metric) {
+    var label = "Average requests per second";
+    var rate = measured(metric);
+    if (rate === null || metric.unit !== "requests per second") {
+      figure(list, label, null);
+      return;
+    }
+
+    var length = windowLength(metric.window_seconds);
+    var end = parseTime(metric.measured_at);
+    var note;
+    if (length && end !== null) {
+      note = "Average over " + length + " ending " + windowEnd(end) + ".";
+    } else if (length) {
+      note = "Average over " + length + ". Monitor did not report when the window ended.";
+    } else if (end !== null) {
+      note = "The measurement window ended " + windowEnd(end) + ". Monitor did not report its length.";
+    } else {
+      note = "Monitor did not report the measurement window.";
+    }
+
+    // Preserve measured zero and keep a small positive rate distinct from it.
+    var value = rate > 0 && rate < 0.0001 ? "Less than 0.0001" : number(rate || 0, rate < 1 ? 4 : 1);
+    figure(list, label, value, note);
+  }
+
   function drawMonitor(section, ans) {
     if (!ans || ans.schema !== "backbar.monitor.api/1" || !ans.snapshot || !ans.snapshot.freshness) {
       return unavailable(section, "monitor");
@@ -301,14 +348,13 @@
       ? number(used, 1) + " GiB of " + number(size, 1) + " GiB" : null);
     var apps = measured(d.apps_running);
     figure(list, "Apps running", apps !== null ? number(apps) : null);
-    var rate = measured(d.request_rate);
-    figure(list, "Requests each second", rate !== null ? number(rate, 1) : null);
+    requestRate(list, d.request_rate);
     list.hidden = false;
 
     if (stale) {
-      setState(section, "stale", "Monitor last measured the server at " + clock(gen) + ", " + minutesAgo(gen) + ", so these figures may be out of date.", "clock");
+      setState(section, "stale", "Monitor recorded this snapshot at " + clock(gen) + ", " + minutesAgo(gen) + ", so these figures may be out of date.", "clock");
     } else {
-      setState(section, "current", "Monitor measured the server at " + clock(gen) + ".", "circle-check");
+      setState(section, "current", "Monitor recorded this snapshot at " + clock(gen) + ".", "circle-check");
     }
     if (isFixture(ans)) fixtureNotice(section);
   }

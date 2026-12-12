@@ -48,3 +48,16 @@ of `make snippet` to the server owner. `docs/DEPLOYING.md` explains why a
 section that has become protected should hold nothing confidential until
 the server owner has applied the change. AGENTS.md explains when a section
 should be emergency, open to break-glass cards.
+
+
+## Read-only public demonstration
+
+Use the pinned extended Hugo and run `make check` first. Run
+`python3 scripts/public_demo.py /path/to/new-output` to render only the public
+sections, the home page and the visit information. Use `--clock` with an
+ISO 8601 timestamp to reproduce the service worker. Only use output from a
+successful run. The ordinary site build includes the signed-in handbook and
+requires the server's access rules.
+
+The demonstration leaves the Front desk closed and links directly to Monitor.
+It does not load either feed. The normal build retains the configured feeds.

@@ -1,14 +1,6 @@
-{{- /* The column beside the page: the section menu, always in view, and on
-  a page with headings, "On this page" with the current heading marked as
-  the reader scrolls. */ -}}
+{{- /* Keep only the primary section links beside the article. */ -}}
 <aside class="hb-side">
   <nav class="hb-side-sections" aria-label="Sections">
-    {{ partial "hb/sections.html" (dict "page" . "id" "side") }}
+    {{ partial "hb/sections.html" (dict "page" .) }}
   </nav>
-  {{- if and .IsPage (gt (len .Fragments.Headings) 0) (ne .Params.toc false) }}
-  <nav class="hb-toc" aria-labelledby="hb-toc-title">
-    <p id="hb-toc-title" class="hb-toc-title">On this page</p>
-    {{ .TableOfContents }}
-  </nav>
-  {{- end }}
 </aside>
