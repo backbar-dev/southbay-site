@@ -136,6 +136,11 @@ shown in lists, search results and the browser's tab. Pages under
 | `content/racing/results-2025-26/index.md` | Results of the 2025–26 season | The club championship, the twilight series, the regatta and the long-distance race. |
 | `content/visit.md` | Visit the club | Visits to the club open once the club's front desk is running. |
 
+## Wording for owner review
+
+- The Brannock Point Regatta 2027 download link reads “Visitor handout (TXT)”.
+- The handout wording is in `content/racing/regatta-2027/visitor-handout.txt`.
+
 ## Names used in the seed content
 
 Every name is invented. The committee's names come from

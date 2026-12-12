@@ -11,6 +11,8 @@
    index or any public page's links, and no handbook page's own sentences
    appear in any public file. Block's leak check covers this too; this
    check names the club's own promise directly.
+4. The public regatta page links to its visitor handout, published byte for
+   byte from the page bundle.
 """
 from __future__ import annotations
 
@@ -20,6 +22,7 @@ import os
 import re
 import sys
 import tomllib
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESTRICTED = "handbook"
@@ -98,10 +101,25 @@ def main(argv):
                 fail(f"{rel} repeats a sentence from the members' handbook: {s[:60]}...", problems)
                 break
 
+    # 4. The public regatta page publishes the linked handout.
+    regatta = Path("racing/regatta-2027")
+    handout = "visitor-handout.txt"
+    page = Path(out) / regatta / "index.html"
+    if not page.is_file() or not re.search(
+        rf'<a\s[^>]*\bhref="{re.escape(handout)}"', page.read_text(encoding="utf-8")
+    ):
+        fail(f"{regatta}/index.html does not link to {handout}", problems)
+    source = Path(ROOT) / "content" / regatta / handout
+    published = Path(out) / regatta / handout
+    if not published.is_file() or not source.is_file():
+        fail(f"{regatta}/{handout} is missing from the bundle or build", problems)
+    elif published.read_bytes() != source.read_bytes():
+        fail(f"{regatta}/{handout} differs from the page bundle", problems)
+
     for p in problems:
         print(f"club check: {p}", file=sys.stderr)
     if not problems:
-        print("Club check: no fixture is published, the feeds are real, and the members' handbook stays out of every public file.")
+        print("Club check: no fixture is published, the feeds are real, the members' handbook stays out of every public file, and the regatta handout matches its page bundle.")
     return 1 if problems else 0
 
 

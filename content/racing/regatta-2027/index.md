@@ -13,6 +13,8 @@ Regatta on Saturday 23 and Sunday 24 January 2027.
 {{< fact icon="sailboat" label="Divisions" >}}Dinghies, and keelboats under 8 metres{{< /fact >}}
 {{< /facts >}}
 
+[Visitor handout (TXT)](visitor-handout.txt)
+
 ## Racing
 
 The regatta has six races, three on each day, sailed on handicap in two
