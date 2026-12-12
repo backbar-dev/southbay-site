@@ -12,9 +12,9 @@ headings.
 
 - Header: South Bay Sailing Club (text only; the club's burgee has not been drawn)
 - Footer: South Bay Sailing Club, Brannock Point.
-- Footer link: How our systems run (to Observatory)
+- Footer link: How our systems run (to Monitor)
 - Footer link: How this was built (to the build journal; its address is not decided)
-- Footer: The club's server and what it costs each month are set out on [Observatory's cost page].
+- Footer: The club's server and what it costs each month are set out on [Monitor's cost page].
 - Footer: South Bay Sailing Club is a fictional club. Its members, boats and records are invented, and the software and the server that run it are real.
 
 ## The access labels beside each section (Block's member wording, approved by the owner on 2026-12-07)
@@ -81,12 +81,12 @@ buoyancy aid; `radio` a marine radio; `sail` a training sail.
 ## The strip of the server's figures
 
 - Heading: The club's server
-- One small server runs this website and all of the club's apps. Observatory measures the server and publishes what it finds.
-- Without JavaScript: The server's figures have not been loaded. Your browser needs JavaScript to fetch them from Observatory.
+- One small server runs this website and all of the club's apps. Monitor measures the server and publishes what it finds.
+- Without JavaScript: The server's figures have not been loaded. Your browser needs JavaScript to fetch them from Monitor.
 - Loading: Loading the server's figures.
-- Current: Observatory measured the server at 9:45 pm.
-- Out of date (with the edge strip): Observatory last measured the server at 9:15 pm, 30 minutes ago, so these figures may be out of date.
-- Unavailable (with the edge strip): Observatory's figures cannot be read at the moment, so none are shown.
+- Current: Monitor measured the server at 9:45 pm.
+- Out of date (with the edge strip): Monitor last measured the server at 9:15 pm, 30 minutes ago, so these figures may be out of date.
+- Unavailable (with the edge strip): Monitor's figures cannot be read at the moment, so none are shown.
 - Preview only: These are fixture figures written for a preview. They are not measurements of the club's server.
 - Labels: Memory in use; Processor in use; Disk in use; Apps running; Requests each second
 - Values: 1,083 MiB of 1,967 MiB; 12%; Across 2 cores.; 11.4 GiB of 38.2 GiB; 6; Not measured

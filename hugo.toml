@@ -172,9 +172,9 @@ theme = "hextra"
   # "Visit the club" is a plain link until the Front desk runs. It points to
   # a page that says so.
   visitURL = "/visit/"
-  # Observatory (Monitor), "How our systems run".
+  # Monitor, "How our systems run".
   observatoryURL = "https://monitor.backbar.run/"
-  # Observatory's monthly cost page.
+  # Monitor's monthly cost page.
   costsURL = "https://monitor.backbar.run/costs/"
   # The build journal's page for this site, with the site's edit history
   # (backbar-dev/build-journal, /apps/website/).

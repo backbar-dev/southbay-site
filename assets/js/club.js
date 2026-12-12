@@ -306,9 +306,9 @@
     list.hidden = false;
 
     if (stale) {
-      setState(section, "stale", "Observatory last measured the server at " + clock(gen) + ", " + minutesAgo(gen) + ", so these figures may be out of date.", "clock");
+      setState(section, "stale", "Monitor last measured the server at " + clock(gen) + ", " + minutesAgo(gen) + ", so these figures may be out of date.", "clock");
     } else {
-      setState(section, "current", "Observatory measured the server at " + clock(gen) + ".", "circle-check");
+      setState(section, "current", "Monitor measured the server at " + clock(gen) + ".", "circle-check");
     }
     if (isFixture(ans)) fixtureNotice(section);
   }
@@ -320,7 +320,7 @@
     var counts = section.querySelector(".sb-counts");
     if (counts) { counts.hidden = true; counts.textContent = ""; }
     setState(section, "unavailable", kind === "monitor"
-      ? "Observatory's figures cannot be read at the moment, so none are shown."
+      ? "Monitor's figures cannot be read at the moment, so none are shown."
       : "The noticeboard cannot be read at the moment, so nothing is shown.", "circle-alert");
   }
 

@@ -2,7 +2,7 @@
 
 Everything in this folder is **fixture data**, written by hand so that the
 home page's noticeboard and the strip of the server's figures can be
-previewed before the club's Front desk and Observatory serve the real feeds.
+previewed before the club's Front desk and Monitor serve the real feeds.
 No figure here was measured, and no visitor did any of these things.
 
 - `noticeboard.json` follows the Front desk's planned feed,

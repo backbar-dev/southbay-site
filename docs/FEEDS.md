@@ -5,7 +5,7 @@ noticeboard ("Around the club") and the strip of the server's figures ("The
 club's server"). Both are fetched by `assets/js/club.js` from public, cached
 feeds. The page is built without them, so a reader without JavaScript sees a
 sentence saying the figures have not been loaded, and the link to
-Observatory.
+Monitor.
 
 ## The server's figures: Monitor's summary
 

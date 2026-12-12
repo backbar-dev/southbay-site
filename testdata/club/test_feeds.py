@@ -216,6 +216,15 @@ class Feeds(unittest.TestCase):
         self.assertNotIn("0%", figs)
         self.assertGreaterEqual(figs.count("Not measured"), 3)
 
+    def test_monitor_name_in_server_strip_and_footer(self):
+        for state, payload in (("current", monitor()), ("stale", monitor(state="stale")),
+                               ("unavailable", None)):
+            with self.subTest(state=state):
+                page = self.open("localhost", board(), payload)
+                self.assertEqual(page.locator(".sb-strip").get_attribute("data-state"), state)
+                self.assertIn("Monitor", self.text(page, ".sb-strip .sb-state"))
+                self.assertIn("Monitor's cost page", self.text(page, ".sb-footer"))
+
     def test_stale_feeds_say_so(self):
         page = self.open("localhost", board(generated_at=now(30), events=[{"event": "visit.started", "at": now(30)}]),
                          monitor(minutes=30))

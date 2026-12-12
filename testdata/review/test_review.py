@@ -736,7 +736,7 @@ class Feeds(unittest.TestCase):
     def test_fix_boundaries(self):
         """Confirmation of F1, F2 and F4 at their edges: a time just inside the
         clock slack is believed, a future event is dropped from a current
-        board, Observatory cannot stretch its own limit, "fixture": false is
+        board, Monitor cannot stretch its own limit, "fixture": false is
         live data, and a disk fuller than its size is not measured."""
         soon = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
         later = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
