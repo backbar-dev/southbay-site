@@ -14,7 +14,7 @@ headings.
 - Footer: South Bay Sailing Club, Brannock Point.
 - Footer link: How our systems run (to Monitor)
 - Footer link: How this was built (to the build journal; its address is not decided)
-- Footer: The club's server and what it costs each month are set out on [Monitor's cost page].
+- Footer: [Monitor's cost page] lists any recorded monthly costs for the club's server.
 - Footer: South Bay Sailing Club is a fictional club. Its members, boats and records are invented, and the software and the server that run it are real.
 
 ## The access labels beside each section (Block's member wording, approved by the owner on 2026-12-07)

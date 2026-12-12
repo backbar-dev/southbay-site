@@ -286,7 +286,10 @@ class Feeds(unittest.TestCase):
                 page = self.open("localhost", board(), payload)
                 self.assertEqual(page.locator(".sb-strip").get_attribute("data-state"), state)
                 self.assertIn("Monitor", self.text(page, ".sb-strip .sb-state"))
-                self.assertIn("Monitor's cost page", self.text(page, ".sb-footer"))
+                link = page.locator('.sb-footer a[href="https://monitor.backbar.run/costs/"]')
+                self.assertEqual(link.count(), 1)
+                self.assertEqual(link.locator("..").inner_text(),
+                                 "Monitor's cost page lists any recorded monthly costs for the club's server.")
 
     def test_stale_feeds_say_so(self):
         page = self.open("localhost", board(generated_at=now(30), events=[{"event": "visit.started", "at": now(30)}]),
