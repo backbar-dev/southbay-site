@@ -175,7 +175,25 @@
     var seq = 0;
     if (kbd) kbd.addEventListener('click', function () { input.focus(); });
 
-    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
+    var message = document.createElement('p');
+    message.setAttribute('role', 'status');
+    message.className = 'hb-visually-hidden';
+    box.appendChild(message);
+
+    function close() {
+      seq++;
+      list.hidden = true;
+      list.replaceChildren();
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      active = -1;
+      message.textContent = '';
+      message.className = 'hb-visually-hidden';
+    }
+    function report(text) {
+      message.className = 'hb-results';
+      message.textContent = text;
+    }
     function select(i) {
       var items = $$('li[role="option"]', list);
       items.forEach(function (li, n) { li.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
@@ -183,11 +201,9 @@
       if (items[i]) { input.setAttribute('aria-activedescendant', items[i].id); items[i].scrollIntoView({ block: 'nearest' }); }
     }
     function render(q, groups) {
-      list.innerHTML = '';
       if (!groups.length) {
-        var none = document.createElement('li');
-        none.innerHTML = '<p>' + escapeHTML('No page matches “' + q + '”. Try a shorter word.') + '</p>';
-        list.appendChild(none);
+        report('No page matches “' + q + '”. Try a shorter word.');
+        return;
       }
       groups.slice(0, 8).forEach(function (g, i) {
         var route = g.route || (g.matches[0] && g.matches[0].route) || '';
@@ -206,13 +222,20 @@
       input.setAttribute('aria-expanded', 'true');
       active = -1;
     }
-    input.addEventListener('focus', function () { if (window.hextraSearch) window.hextraSearch.preload(); });
+    // The search bundle or index can be unavailable even when the menu works.
+    // A failed index load can be retried on the next query.
     input.addEventListener('input', function () {
+      close();
       var q = input.value.trim();
-      var mine = ++seq;
-      if (!q) { close(); return; }
-      if (!window.hextraSearch) return;
-      window.hextraSearch.search(q).then(function (groups) { if (mine === seq) render(q, groups); }, function () {});
+      if (!q) return;
+      var mine = seq;
+      function unavailable() {
+        if (mine === seq) report('Search is unavailable. Use the section links or reload the page.');
+      }
+      if (!window.hextraSearch) { unavailable(); return; }
+      window.hextraSearch.search(q).then(function (groups) {
+        if (mine === seq) render(q, groups);
+      }, unavailable);
     });
     input.addEventListener('keydown', function (e) {
       var n = $$('li[role="option"]', list).length;

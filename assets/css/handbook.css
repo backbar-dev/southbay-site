@@ -101,6 +101,7 @@ body.hb {
   color: var(--brand-muted); font: 700 var(--text-xs)/1.4 var(--brand-font-body); cursor: pointer;
 }
 .hb-results {
+  overflow-wrap: anywhere;
   position: absolute; left: 0; right: 0; top: calc(100% + var(--space-2)); z-index: 50; margin: 0; padding: var(--space-2); list-style: none;
   max-height: 60vh; overflow: auto; border: 1px solid var(--brand-rule); border-radius: var(--radius-m);
   background: var(--brand-surface); color: var(--brand-ink); box-shadow: 0 12px 32px rgba(10, 30, 50, 0.18);
