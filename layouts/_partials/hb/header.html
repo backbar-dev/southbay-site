@@ -18,15 +18,18 @@
   <div class="hb-line" aria-hidden="true"></div>
 </header>
 <div class="hb-backdrop" hidden></div>
-<nav id="hb-menu" class="hb-menu" aria-label="Site" hidden>
-  <div class="hb-menu-head">
-    <p class="hb-menu-title">{{ site.Title }}</p>
-    <button class="hb-menu-close" type="button">Close</button>
-  </div>
-  {{ partial "hb/search.html" (dict "id" "hb-q-phone") }}
-  <div class="hb-recent" hidden>
-    <h2>Recently viewed</h2>
-    <ul></ul>
-  </div>
-  {{ partial "hb/sections.html" (dict "page" .) }}
-</nav>
+<details class="hb-basic-menu">
+  <summary>Menu</summary>
+  <nav id="hb-menu" aria-label="Site">
+    <div class="hb-menu-head">
+      <p class="hb-menu-title">{{ site.Title }}</p>
+      <button class="hb-menu-close" type="button">Close</button>
+    </div>
+    {{ partial "hb/search.html" (dict "id" "hb-q-phone") }}
+    <div class="hb-recent" hidden>
+      <h2>Recently viewed</h2>
+      <ul></ul>
+    </div>
+    {{ partial "hb/sections.html" (dict "page" .) }}
+  </nav>
+</details>

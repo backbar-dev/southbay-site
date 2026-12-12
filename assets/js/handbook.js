@@ -119,12 +119,12 @@
   var menu = $('#hb-menu');
   var menuButton = $('.hb-menu-button');
   var backdrop = $('.hb-backdrop');
-  function openMenu(focusSearch) {
+  function openMenu(focusSearch, activeLink) {
     if (!menu) return;
     menu.hidden = false;
     backdrop.hidden = false;
     menuButton.setAttribute('aria-expanded', 'true');
-    var target = focusSearch ? $('.hb-search-input', menu) : $('.hb-menu-close', menu);
+    var target = activeLink || (focusSearch ? $('.hb-search-input', menu) : $('.hb-menu-close', menu));
     if (target) target.focus();
     markSaved();
   }
@@ -139,6 +139,20 @@
   if (backdrop) backdrop.addEventListener('click', closeMenu);
   var closeButton = $('.hb-menu-close');
   if (closeButton) closeButton.addEventListener('click', closeMenu);
+
+  // Reuse the native menu's links once the drawer controls are wired.
+  var basicMenu = $('.hb-basic-menu');
+  if (basicMenu && menu && menuButton) {
+    var wasOpen = basicMenu.open;
+    var hadFocus = basicMenu.contains(document.activeElement);
+    var activeLink = menu.contains(document.activeElement) ? document.activeElement : null;
+    menu.hidden = true;
+    menu.classList.add('hb-menu');
+    basicMenu.replaceWith(menu);
+    root.classList.add('hb-interactive');
+    if (phone.matches && wasOpen && hadFocus) openMenu(false, activeLink);
+    else if (phone.matches && hadFocus) menuButton.focus();
+  }
 
   // Search as you type ------------------------------------------------------------
   var sections = {};

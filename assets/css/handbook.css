@@ -228,6 +228,22 @@ h2:hover > .hb-anchor, h3:hover > .hb-anchor, .hb-anchor:focus-visible { opacity
 .hb-top { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: 30; padding: var(--space-3) var(--space-4); border: 1px solid var(--brand-muted); border-radius: var(--radius-m); background: var(--brand-surface); color: var(--brand-ink); font: 700 var(--text-sm)/1 var(--brand-font-body); box-shadow: var(--hb-shadow); cursor: pointer; animation: hb-rise var(--hb-motion) ease; }
 
 /* Phone menu ------------------------------------------------------------------ */
+/* The native disclosure works while the script loads or if it never arrives. */
+.hb-basic-menu, .hb-basic-menu .hb-menu-head,
+html:not(.hb-interactive) :is(.hb-menu-button, .hb-header-search, .hb-search, .hb-print, .hb-copy-page) {
+  display: none;
+}
+html:not(.hb-interactive) .hb-header { position: static; }
+@media screen and (max-width: 900px) {
+  .hb-basic-menu {
+    display: block; overflow-wrap: anywhere; padding: 0 var(--space-4);
+    background: var(--brand-surface); border-bottom: 1px solid var(--brand-rule);
+  }
+  .hb-basic-menu summary { padding: var(--space-3) 0; cursor: pointer; font-weight: 700; }
+  .hb-basic-menu .hb-chip, .hb-menu .hb-chip { white-space: normal; overflow-wrap: anywhere; }
+  .hb-basic-menu .hb-sections { padding-bottom: var(--space-4); }
+}
+
 .hb-backdrop { position: fixed; inset: 0; z-index: 48; background: rgba(10, 20, 30, 0.45); animation: hb-fade var(--hb-motion) ease; }
 .hb-menu { position: fixed; top: 0; right: 0; bottom: 0; z-index: 49; width: min(360px, 88vw); overflow: auto; box-sizing: border-box; padding: var(--space-4) var(--space-5) var(--space-7); background: var(--brand-surface); color: var(--brand-ink); box-shadow: -12px 0 32px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: var(--space-5); transform: translateX(0); transition: transform var(--hb-motion) ease; }
 .hb-menu.hb-closing { transform: translateX(100%); }
