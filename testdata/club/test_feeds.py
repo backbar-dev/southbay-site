@@ -201,6 +201,13 @@ class Feeds(unittest.TestCase):
         self.assertTrue(notes[1].startswith("Counted at "))
         self.assertTrue(notes[2].startswith("Counted since the club opened, at "))
 
+    def test_a_measured_negative_zero_displays_as_zero(self):
+        nb = board(counts=[{"name": "bookings_today", "scope": "current",
+                            "value": -0.0, "sampled_at": now()}])
+        page = self.open("localhost", nb)
+        self.assertEqual(self.text(page, ".sb-counts .sb-value"), "0")
+        self.assertTrue(self.text(page, ".sb-counts .sb-small").startswith("Counted at "))
+
     def test_a_missing_figure_is_never_zero(self):
         page = self.open("localhost", board(), monitor(cpu_busy_share={"value": None, "status": "unavailable"},
                                                         request_rate={"value": 0, "status": "not measured"}))

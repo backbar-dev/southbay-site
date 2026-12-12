@@ -212,7 +212,7 @@
       var at = parseTime(c.sampled_at);
       var dd = el("dd");
       if (c.scope === count.scope && Number.isSafeInteger(c.value) && c.value >= 0 && at !== null) {
-        dd.appendChild(el("span", "sb-value", number(c.value)));
+        dd.appendChild(el("span", "sb-value", c.value === 0 ? "0" : number(c.value)));
         dd.appendChild(el("span", "sb-small", count.scope === "lifetime"
           ? "Counted since the club opened, at " + clock(at) + "."
           : "Counted at " + clock(at) + "."));
