@@ -1,7 +1,7 @@
 # South Bay Sailing Club
 
 This site is built from
-[vps-static-site-template](https://github.com/uppertoe/vps-static-site-template)
+vps-static-site-template
 and served by the department's server. `site.yaml` records its address and
 who may read each part of it.
 
@@ -23,6 +23,8 @@ demonstration shows the site's real edit history instead.
   browser (it needs Playwright).
 - `STRINGS.md` lists every visible string, for the owner's approval. The
   site is not deployed until the owner approves it.
+
+Read the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for the shared workflow. With [Induction](https://github.com/backbar-dev/cli) installed, run `backbar guide site` and `backbar guide engineering`.
 
 ## Editing
 
