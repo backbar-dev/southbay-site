@@ -71,7 +71,7 @@ BRANCH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
 RESERVED = {"admin", "tags", "categories", "search", "images", "css", "js", "fonts", "files", "lib", "brands", "sw.js", "offline"}
 # The kit's module of brand packs, fonts and status colours. Every site
 # imports it; a pack from another module is imported beside it.
-KIT_MODULE = "github.com/uppertoe/vps-site-brands"
+KIT_MODULE = "github.com/backbar-dev/label"
 DEFAULT_BRAND = {"name": "neutral", "module": KIT_MODULE}
 VENDOR = ROOT / "_vendor"
 GO_MOD = ROOT / "go.mod"

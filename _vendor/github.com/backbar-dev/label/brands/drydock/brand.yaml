@@ -1,0 +1,38 @@
+# Drydock: robust olive and ochre, generous controls and clear working notes.
+# Experimental design candidate for volunteers checking equipment away from a desk.
+contract: 2
+name: drydock
+organisation: South Bay Sailing Club
+short_name: South Bay
+colour:
+  primary: "#435b37"
+  highlight: "#aa6325"
+  accents: ["#856542", "#3b7276", "#716079"]
+  neutral: "#4c503f"
+  neutral_chroma: 0.012
+  light_ground: 0.967
+  light_surface_2: 0.94
+  muted_contrast: 7
+type:
+  heading: Figtree
+  body: Atkinson Hyperlegible Next
+  figures: ""
+  body_size: 18
+  heading_weight: 700
+  heading_tracking: -0.015
+shape:
+  layer: 10
+  control: 8
+  small: 3
+  border: 2
+density: comfortable
+motion: productive
+material: paper
+navigation: top
+texture: edge
+states: symbols
+units: plain
+dark: true
+motif: plain
+section_colours: ["#435b37", "#856542", "#3b7276", "#716079"]
+line_colours: ["#435b37"]

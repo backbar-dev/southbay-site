@@ -1,5 +1,5 @@
 /* South Bay Sailing Club, a version 2 pack. Generated from brand.yaml by
-   go run github.com/uppertoe/vps-site-brands/cmd/packgen; do not edit.
+   go run github.com/backbar-dev/label/cmd/packgen; do not edit.
    The contract check fails when the two disagree.
 
    Pairs, WCAG ratio and APCA Lc (light / dark):
@@ -38,10 +38,6 @@
    danger       on surface           6.54        /  7.25
    success      on surface           5.32        /  8.00
    warning      on surface           4.44        /  7.49
-   The edge strip (light / dark):
-   the edge strip on its region                3.15 /  3.53
-   ink            on the edge strip's region  15.09 / 12.09
-   muted          on the edge strip's region   5.28 /  6.69
 */
 @import url("../fonts/fonts.css");
 
@@ -105,14 +101,14 @@
   --brand-text-body: 1rem;
   --brand-text-lg: 1.125rem;
   --brand-text-xl: 1.375rem;
-  --brand-heading-weight: 600;
-  --brand-heading-tracking: -0.02em;
-  --brand-radius-s: 3px;
-  --brand-radius-m: 8px;
-  --brand-radius-l: 10px;
+  --brand-heading-weight: 500;
+  --brand-heading-tracking: -0.01em;
+  --brand-radius-s: 6px;
+  --brand-radius-m: 12px;
+  --brand-radius-l: 18px;
   --brand-border: 1px;
-  --brand-control-h: 40px;
-  --brand-row-pad: 12px;
+  --brand-control-h: 48px;
+  --brand-row-pad: 16px;
   --brand-dur-fast: 110ms;
   --brand-dur-med: 150ms;
   --brand-dur-slow: 240ms;

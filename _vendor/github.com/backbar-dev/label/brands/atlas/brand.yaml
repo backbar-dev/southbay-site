@@ -1,0 +1,38 @@
+# Atlas: an editorial reading surface, warm ink, generous type and restrained rules.
+# Experimental design candidate for reports, notices and considered reading.
+contract: 2
+name: atlas
+organisation: South Bay Sailing Club
+short_name: South Bay
+colour:
+  primary: "#793f35"
+  highlight: "#876720"
+  accents: ["#36666c", "#66613c", "#78516d"]
+  neutral: "#5a443c"
+  neutral_chroma: 0.012
+  light_ground: 0.976
+  light_surface_2: 0.952
+  footer: surface-2
+type:
+  heading: Source Serif 4
+  body: Source Sans 3
+  figures: ""
+  body_size: 19
+  heading_weight: 500
+  heading_tracking: 0
+shape:
+  layer: 2
+  control: 2
+  small: 2
+  border: 1
+density: comfortable
+motion: productive
+material: sheet
+navigation: top
+texture: none
+states: symbols
+units: plain
+dark: true
+motif: plain
+section_colours: ["#793f35", "#36666c", "#66613c", "#78516d"]
+line_colours: ["#793f35"]
