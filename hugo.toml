@@ -47,9 +47,9 @@ theme = "hextra"
   [[module.imports]]
     path = "hextra"
   [[module.imports]]
-    path = "github.com/uppertoe/vps-site-brands"
+    path = "github.com/backbar-dev/label"
   # >>> the brand pack's module, written from site.yaml by `make access`
-  # The pack comes from github.com/uppertoe/vps-site-brands, imported above.
+  # The pack comes from github.com/backbar-dev/label, imported above.
   # <<< end of the brand pack's module
 
 [frontmatter]

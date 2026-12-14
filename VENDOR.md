@@ -50,7 +50,7 @@ template's weekly self-test fails when the two differ.
 
 ## Brand packs
 
-`_vendor/github.com/uppertoe/vps-site-brands/` is the vps-site-brands
+`_vendor/github.com/backbar-dev/label/` is the vps-site-brands
 repository at the version in `go.mod`, copied by `make brands`. It holds
 the kit's brand packs, the status colours and the self-hosted fonts, which
 that repository's own VENDOR.md lists. When `site.yaml` names an

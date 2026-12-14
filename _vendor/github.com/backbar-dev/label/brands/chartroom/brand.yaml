@@ -1,7 +1,7 @@
-# Chartroom: the chart table. Material: chart paper. Chart magenta, which marks
-# lights and cautions on real charts, is the one accent. IBM Plex Sans
-# throughout, with Plex Mono for codes only. The edge strip marks a thing out
-# of service. For staff apps.
+# Chartroom: a Material 3 staff workspace. Tonal surfaces and a rounded
+# navigation indicator keep the queue and selected work distinct. Chart
+# magenta carries action; Plex Sans gives the brand its own voice.
+# Plex Mono is reserved for record identifiers.
 #
 # A version 2 pack: it declares choices, and the generator derives every
 # colour in light and in dark. A fictional club's pack, for the Backbar
@@ -25,18 +25,18 @@ type:
   body: IBM Plex Sans
   figures: "IBM Plex Mono"
   body_size: 16
-  heading_weight: 600
-  heading_tracking: -0.02
+  heading_weight: 500
+  heading_tracking: -0.01
 shape:
-  layer: 10
-  control: 8
-  small: 3
+  layer: 18
+  control: 12
+  small: 6
   border: 1
-density: compact
+density: default
 motion: productive
-material: paper
+material: layers
 navigation: sidebar
-texture: edge
+texture: none
 states: symbols
 units: plain
 dark: true

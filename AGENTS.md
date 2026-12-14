@@ -179,7 +179,7 @@ the answer into `site.yaml`; then run `make access`.
    what is the pack's name and which repository holds it?" Set `brand` to
    the pack's `name` and the Go `module` that holds it, such as
    `name: acme` and `module: github.com/your-org/site-brand`. Without one,
-   keep `name: neutral` and `module: github.com/uppertoe/vps-site-brands`.
+   keep `name: neutral` and `module: github.com/backbar-dev/label`.
    Label also holds four version 2 packs for the Backbar
    demonstration (`sailcloth`, `chartroom`, `datasheet` and
    `harbour-glass`); name one only when the author chooses it. A version 2

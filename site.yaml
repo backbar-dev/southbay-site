@@ -22,7 +22,7 @@ title: "South Bay Sailing Club"
 # brands after a change.
 brand:
   name: sailcloth
-  module: github.com/uppertoe/vps-site-brands
+  module: github.com/backbar-dev/label
 
 # The GitHub repository that holds this site, as owner/name.
 repo: backbar-dev/southbay-site
