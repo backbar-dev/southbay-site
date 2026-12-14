@@ -1,4 +1,4 @@
-<!-- Sailcloth community illustration from Label's showcase.
+<!-- South Bay daylight recolour of the Sailcloth community illustration from Label's showcase.
 MIT License
 
 Copyright (c) 2026 Eamonn Upperton
@@ -24,12 +24,12 @@ SOFTWARE.
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" class="sailcloth-community-art"
      role="img" aria-label="Three club members gather beside a dinghy at the timber jetty. One passes a yellow buoyancy aid to the crew while another brings the kit bag.">
   <!-- Opaque paper colours keep the faces, canvas and water legible in either page theme. -->
-  <path fill="#e9ecdf" d="M0 0h600v400H0z"/>
-  <path fill="#c4d9cf" d="m0 131 41-8 41 3 36-12 34 2 37 12 42-1 47 9 53-7 40 4 75-17 39-1 54 8 61-13v58H0z"/>
-  <path fill="#598a87" d="m0 146 73-10 61 2 39 11 63 1 54-7 53 6 64-4 53 6 65-10 75-2v32H0z"/>
-  <path fill="#72a7a0" d="m0 155 96-5 101 6 110-5 78 3 112-3 103 3v246H0z"/>
-  <path fill="#397c7e" d="m0 187 107-7 49 2-52 6-60 2zm155-17 65-5 46 2-41 4zm353 19 92-7v4l-54 5zm2 136 90-10v54l-87 13-94-3 28-4 74-7-120-3-80 4 21-10 105-7-62-4zm-165 61 53-4 56 2-74 6z"/>
-  <path fill="#b8d5c6" d="m4 174 97-8 40 2-72 7zm153 33 53-5 25 2-55 5zm332-36 66-5 32 1-58 5zm39 105 72-9v4l-53 8zm-176 99 36-3 35 2-45 4z"/>
+  <path fill="#dceef7" d="M0 0h600v400H0z"/>
+  <path fill="#accbd8" d="m0 131 41-8 41 3 36-12 34 2 37 12 42-1 47 9 53-7 40 4 75-17 39-1 54 8 61-13v58H0z"/>
+  <path fill="#528398" d="m0 146 73-10 61 2 39 11 63 1 54-7 53 6 64-4 53 6 65-10 75-2v32H0z"/>
+  <path fill="#589db2" d="m0 155 96-5 101 6 110-5 78 3 112-3 103 3v246H0z"/>
+  <path fill="#236e89" d="m0 187 107-7 49 2-52 6-60 2zm155-17 65-5 46 2-41 4zm353 19 92-7v4l-54 5zm2 136 90-10v54l-87 13-94-3 28-4 74-7-120-3-80 4 21-10 105-7-62-4zm-165 61 53-4 56 2-74 6z"/>
+  <path fill="#bde0e8" d="m4 174 97-8 40 2-72 7zm153 33 53-5 25 2-55 5zm332-36 66-5 32 1-58 5zm39 105 72-9v4l-53 8zm-176 99 36-3 35 2-45 4z"/>
 
   <!-- Low clubhouse and distant posts establish the shore behind the crew. -->
   <path fill="#365f60" d="m0 137 23-17 45-1 20 14-3 3-72 6z"/>
@@ -38,12 +38,12 @@ SOFTWARE.
   <path fill="#345e60" d="m0 150 102-8v3L0 155zm92-13 3-1v15l-3 1zm-50 13 3-1v9l-3 1z"/>
 
   <!-- The sail carries a single broad reef band. The curved edge is built from broad paper cuts. -->
-  <path fill="#d6c9a9" d="m438 12 84 210-96 8z"/>
-  <path fill="#fff7de" d="M438 12c-18 62-49 128-107 197l99 17z"/>
-  <path fill="#e4d7b7" d="M438 12c-7 46-18 88-37 125l17 23 12 66z"/>
-  <path fill="#faf1d5" d="m443 48 81 164-82-2z"/>
+  <path fill="#c6d3da" d="m438 12 84 210-96 8z"/>
+  <path fill="#ffffff" d="M438 12c-18 62-49 128-107 197l99 17z"/>
+  <path fill="#d1dfe7" d="M438 12c-7 46-18 88-37 125l17 23 12 66z"/>
+  <path fill="#f6f9fa" d="m443 48 81 164-82-2z"/>
   <path fill="var(--brand-highlight, #f2c230)" d="m463 95 14 27 22 43-54 4v-17l45-1-15-29z"/>
-  <g fill="none" stroke="#b5ab91" stroke-width="1.7">
+  <g fill="none" stroke="#8999a5" stroke-width="1.7">
     <path d="m365 160 67 12m-85 11 84 17m17-14 64-2"/>
   </g>
   <path fill="#25424b" d="m436 9 4-1 1 247-5 2z"/>
@@ -65,11 +65,11 @@ SOFTWARE.
   <path fill="#e8ad86" d="M354 170q9-9 18-4c9 4 10 17 5 23l-8 9-12 2-4-5-4-2 3-7z"/>
   <path fill="#483c38" d="M351 176q1-13 13-15c7-1 12 4 16 10l-2 13-4 1-3-12-11 4-7 1z"/>
   <path fill="#d87546" d="M350 174c2-11 9-15 17-14l9 5 4 9-18-2-14 6-8-1z"/>
-  <path fill="#f6e9c7" d="m365 207 11-5 11 9 8 21-12 6-7-13 2 23-27 7-10-13 9-25z"/>
+  <path fill="#f5f8fb" d="m365 207 11-5 11 9 8 21-12 6-7-13 2 23-27 7-10-13 9-25z"/>
   <path fill="#21575d" d="m357 207 6-3 9 17 7-15 5 4-1 27 6 13-38 6-5-14z"/>
   <path fill="#173d46" d="m350 238 33-7 2 5-34 8z"/>
   <path fill="#e8ad86" d="m350 214-13 11-20-3-5 2-5-2-1-4 8-4 20 2 12-12zm35 16-19 10-16-4-8 2-4-4 6-4 20 2 16-11z"/>
-  <path fill="#f1e5c4" d="M206 267c126 20 257-5 372-38l6 3c-113 39-250 67-372 43z"/>
+  <path fill="#e7edf0" d="M206 267c126 20 257-5 372-38l6 3c-113 39-250 67-372 43z"/>
   <path fill="var(--brand-highlight, #f2c230)" d="M228 295c115 12 235-16 344-49l-4 5c-98 38-226 66-335 54z"/>
 
   <!-- The near jetty overlaps the gunwale. Individual boards follow its perspective. -->
@@ -86,7 +86,7 @@ SOFTWARE.
   <path fill="#b87856" d="m98 149 11-5 3 13 7 4-6 13-18-8z"/>
   <path fill="#c88a64" d="M94 128q4-12 16-10l10 7-1 9 4 5-4 2-1 8-8 4-13-7z"/>
   <path fill="#332f30" d="m88 140 4-15-1-8 8-8 16 1 7 8-1 7-9 1-5 6-5-2-4 7 3 7-7 10-10-4z"/>
-  <path fill="#f5edcf" d="m95 155 10 2 11-3 13 12-3 19-8 3-1 34-33 3 1-37-11 3-4-12 9-18z"/>
+  <path fill="#f2f6f8" d="m95 155 10 2 11-3 13 12-3 19-8 3-1 34-33 3 1-37-11 3-4-12 9-18z"/>
   <path fill="#d8aa34" d="m92 157 7-3 5 22 9-20 6 2 2 55-37 6 3-33z"/>
   <path fill="var(--brand-highlight, #f2c230)" d="m88 169 11-9 3 27-3 24-13 4zm18 17 9-22 3 41-12 5z"/>
   <path fill="#3e4540" d="m86 199 34-4v5l-34 5z"/>
@@ -103,7 +103,7 @@ SOFTWARE.
   <path fill="#9b6247" d="M230 122q8-11 20-5l8 8-1 8 5 5-3 3-2 8-9 3-14-8-5-12z"/>
   <path fill="#2b3031" d="m224 135-3-8 5-7-1-6 9-5 9 1 5-2 10 6 5 8-7 5-8-1-6 8-4-3-4 3 1 7-7 3z"/>
   <path fill="#2b7373" d="m227 150 14 2 17 8 12 18-14 12-10-8-3 17-6 27-39 1-4-9 10-30 8-24z"/>
-  <path fill="#f7edd4" d="m226 150 8 1-7 12-9 26-9 31-10-1 10-43zm13 5 8 1-3 16-12 25-4 20-12 1 8-31z"/>
+  <path fill="#f8fafc" d="m226 150 8 1-7 12-9 26-9 31-10-1 10-43zm13 5 8 1-3 16-12 25-4 20-12 1 8-31z"/>
   <path fill="#1a444a" d="m202 201 35 7-2 6-35-7z"/>
   <path fill="#9b6247" d="m259 179 9-6 12 14 20 7-2 9-27-6-14-14zm-19 13 11-3 11 13 20 3 2 8-29-2-15-11z"/>
   <path fill="#b58032" d="m292 184 12 2 17 13 1 25-9 11-25-10 1-18-9 7-8-6z"/>
