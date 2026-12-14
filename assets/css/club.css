@@ -264,3 +264,38 @@ html[data-section]:not([data-section=""]) .hb-side {
   padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--brand-rule);
 }
+
+/* On the joining page, pair each membership with its fee and let the
+   eligibility text use the full line. Keep the season above the prices. */
+@media screen and (max-width: 40rem) {
+  html[data-section="joining"]:not([data-kind]) .content table {
+    display: block;
+    width: 100%;
+  }
+  html[data-section="joining"]:not([data-kind]) .content :is(thead, tbody) { display: block; }
+  html[data-section="joining"]:not([data-kind]) .content tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-3);
+  }
+  html[data-section="joining"]:not([data-kind]) .content :is(th, td) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  html[data-section="joining"]:not([data-kind]) .content th:not(:last-child) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  html[data-section="joining"]:not([data-kind]) .content :is(th:last-child, td:nth-child(2)) {
+    grid-column: 1 / -1;
+  }
+  html[data-section="joining"]:not([data-kind]) .content td:not(:nth-child(2)) {
+    grid-row: 1;
+    font-weight: 700;
+  }
+}
