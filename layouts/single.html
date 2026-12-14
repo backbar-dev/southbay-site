@@ -5,7 +5,7 @@
   {{ partial "hb/side.html" . }}
   <main id="content" class="hb-main sb-reader">
     {{ partial "hb/page-head.html" . }}
-    <div class="content{{ if eq .RelPermalink "/joining/learn-to-sail/" }} sb-courses{{ else if eq .RelPermalink "/about/fleet/" }} sb-boats{{ end }}">{{ .Content }}</div>
+    <div class="content{{ if eq .RelPermalink "/joining/learn-to-sail/" }} sb-courses{{ else if eq .RelPermalink "/about/fleet/" }} sb-boats{{ else if eq .RelPermalink "/about/clubhouse/" }} sb-rooms{{ end }}">{{ .Content }}</div>
     {{ partial "hb/page-end.html" . }}
   </main>
 </div>

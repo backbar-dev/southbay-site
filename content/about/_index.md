@@ -20,5 +20,5 @@ dates from the review that followed.
 
 The club has about 240 members, and volunteers run it. The club owns a training
 fleet and a small number of boats that members may book, and it hires its
-clubroom to the community on weekdays. Subscriptions, course fees and room hire
+[clubroom](/about/clubhouse/) to the community on weekdays. Subscriptions, course fees and room hire
 pay for the club, and insurance is its largest cost each year.
