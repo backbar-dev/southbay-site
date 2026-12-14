@@ -13,7 +13,7 @@ Treasurer sends an invoice for the subscription. Once the subscription is
 paid, the new member receives their sign-in to the club's website and apps,
 including the members' handbook.
 
-A new member who would like to sail the club's boats books an assessment with
+A new member who would like to sail [the club's boats](/about/fleet/) books an assessment with
 the Principal Instructor. Until an instructor has assessed them, the member
 may sail the club's boats only on a course or with an assessed member as
 skipper.
