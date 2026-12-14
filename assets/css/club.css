@@ -8,20 +8,6 @@
    texture, the edge strip, which marks only what is outside normal: a feed
    that is out of date or cannot be read. */
 
-/* South Bay's daylight palette uses cool neutrals around Sailcloth's navy
-   and signal colours. The pack still supplies the type, marks and scale. */
-:root[data-brand="sailcloth"]:not([data-brand-dark]) {
-  --brand-ground: #fafbfb;
-  --brand-surface-2: #f1f5f7;
-  --brand-ink: #17283b;
-  --brand-muted: #506175;
-  --brand-rule: #d8e0e5;
-  --brand-edge: #748394;
-  --brand-focus: var(--brand-ink);
-  --brand-shadow: var(--brand-ink);
-  --brand-accent-tint-ink: var(--brand-ink);
-}
-
 .i { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2;
   stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
 
@@ -59,15 +45,19 @@
 /* The Sailcloth feature pairs the community illustration with the club's actions. */
 .sb-hero { padding: var(--space-8) 0 var(--space-7); border-bottom: 1px solid var(--brand-rule); }
 .sb-hero-feature { display: grid; gap: clamp(1.25rem, 4vw, 3.6rem); align-items: center; }
-.sb-hero-art { display: block; width: 100%; height: auto; border-radius: var(--brand-radius-l); }
+.sb-hero-art { grid-row: 1; display: block; width: 100%; height: auto; border-radius: var(--brand-radius-l); }
 @media (min-width: 52rem) {
   .sb-hero-feature { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); }
   .sb-hero-art { grid-column: 1; grid-row: 1; }
   .sb-hero-copy { grid-column: 2; grid-row: 1; }
 }
-.sb-hero h1 { font-family: var(--brand-font-heading); font-size: var(--text-display, clamp(2.5rem, 6vw, 4.25rem));
+.sb-hero h1 { font-family: var(--brand-font-heading); font-size: clamp(2.3rem, 4.5vw, 3.75rem);
   line-height: 1.08; margin: 0 0 var(--space-4); max-width: 20ch; text-wrap: balance; overflow-wrap: anywhere; }
 .sb-lede { font-size: var(--text-lg); line-height: 1.5; margin: 0 0 var(--space-5); }
+.sb-when { margin: 0 0 var(--space-3); font-weight: 700; color: var(--brand-primary); }
+.sb-facts { margin: 0 0 var(--space-5); }
+.sb-facts div { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); justify-content: space-between; border-top: 1px solid var(--brand-rule); padding-block: var(--space-2); }
+.sb-facts dd { margin: 0; font-weight: 600; }
 .sb-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
 .sb-home .sb-button { display: inline-flex; align-items: center; min-height: max(44px, var(--brand-control-h)); box-sizing: border-box;
   padding: 0.7em 1.15em; line-height: 1.25; border: var(--brand-border, 1px) solid var(--brand-edge); border-radius: var(--brand-radius-m);
