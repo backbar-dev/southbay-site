@@ -34,7 +34,7 @@
 .sb-index:focus-visible { outline-offset: -4px; }
 .sb-return { margin-block: var(--space-5) 0; }
 @media (max-width: 900px) {
-  .hb:has(.sb-home) .hb-header-inner {
+  .hb .hb-header-inner {
     column-gap: min(var(--space-5), 4vw);
     padding-inline: min(var(--space-4), 5vw);
   }
@@ -42,30 +42,67 @@
 }
 @media print { .sb-index, .sb-return { display: none; } }
 
-/* The Sailcloth feature pairs the community illustration with the club's actions. */
-.sb-hero { padding: var(--space-8) 0 var(--space-7); border-bottom: 1px solid var(--brand-rule); }
-.sb-hero-feature { display: grid; gap: clamp(1.25rem, 4vw, 3.6rem); align-items: center; }
-.sb-hero-art { grid-row: 1; display: block; width: 100%; height: auto; border-radius: var(--brand-radius-l); }
-@media (min-width: 52rem) {
-  .sb-hero-feature { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); }
-  .sb-hero-art { grid-column: 1; grid-row: 1; }
-  .sb-hero-copy { grid-column: 2; grid-row: 1; }
+/* Sailcloth daylight, using the faces bundled with Label. */
+:root[data-brand="sailcloth"] {
+  --brand-ground: #fafbfb;
+  --brand-surface-2: #f1f5f7;
+  --brand-ink: #17283b;
+  --brand-muted: #506175;
+  --brand-rule: #d8e0e5;
+  --brand-link: #1b3a6b;
+  --sb-serif: "Source Serif 4", Georgia, serif;
+  --sb-sans: Figtree, sans-serif;
+  --sb-signal: #a2391d;
 }
-.sb-hero h1 { font-family: var(--brand-font-heading); font-size: clamp(2.3rem, 4.5vw, 3.75rem);
-  line-height: 1.08; margin: 0 0 var(--space-4); max-width: 20ch; text-wrap: balance; overflow-wrap: anywhere; }
-.sb-lede { font-size: var(--text-lg); line-height: 1.5; margin: 0 0 var(--space-5); }
-.sb-when { margin: 0 0 var(--space-3); font-weight: 700; color: var(--brand-primary); }
-.sb-facts { margin: 0 0 var(--space-5); }
-.sb-facts div { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); justify-content: space-between; border-top: 1px solid var(--brand-rule); padding-block: var(--space-2); }
-.sb-facts dd { margin: 0; font-weight: 600; }
-.sb-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
-.sb-home .sb-button { display: inline-flex; align-items: center; min-height: max(44px, var(--brand-control-h)); box-sizing: border-box;
-  padding: 0.7em 1.15em; line-height: 1.25; border: var(--brand-border, 1px) solid var(--brand-edge); border-radius: var(--brand-radius-m);
-  background: var(--brand-surface); color: var(--brand-ink); text-decoration: none; font-weight: 600; }
-.sb-home .sb-button--primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--brand-on-primary); }
-.sb-home .sb-button:hover { text-decoration: underline; }
+.hb .hb-header { background: var(--brand-ground); color: var(--brand-ink); box-shadow: none; }
+.hb .hb-header::after, .hb:has(.sb-home) .hb-line, .hb:has(.sb-home) .hb-header-search { display: none; }
+.hb .hb-header-inner, .sb-regatta {
+  box-sizing: border-box; width: 90%; max-width: 72rem; margin: auto;
+}
+.hb .hb-header-inner { padding: 19px 0; border-bottom: 1px solid var(--brand-rule); }
+.hb .hb-home {
+  color: var(--brand-ink) !important; font: 700 21px/1.15 var(--sb-serif); letter-spacing: -.03em;
+}
+.sb-race-links { display: flex; gap: 12px; font: 600 15px var(--sb-sans); }
+.sb-race-links a { color: inherit; text-decoration: none; }
+.sb-race-links a:hover { text-decoration: underline; }
+.hb:has(.sb-home) .hb-menu-button { display: block; color: var(--brand-ink); border: 1px solid var(--brand-edge); background: transparent; }
+.sb-regatta { font: 16px/1.42 var(--sb-sans); padding-bottom: 18px; }
+.sb-invitation { display: grid; grid-template-columns: 47% 53%; align-items: center; padding: 3% 0 2%; }
+.sb-date-flag { color: var(--sb-signal); letter-spacing: 1.7px; text-transform: uppercase; }
+[data-brand] .sb-invitation h1 { font: 590 clamp(42px,5.55vw,73px)/1 var(--sb-serif); letter-spacing: -.059em; margin: 20px 0; }
+.sb-invitation em { color: var(--sb-signal); }
+.sb-invitation p { max-width: 36ch; font-size: 19px; margin: 0 12px 26px 0; }
+.sb-home .sb-handout { display: inline-flex; align-items: center; gap: 25px; padding: 12px 20px; border-radius: 4px; background: var(--brand-link); color: white; text-decoration: none; font-weight: 650; }
+.sb-handout span { font-size: 20px; }
+.sb-home .sb-handout:hover { text-decoration: underline; }
+.sb-invitation figure { margin: 0; }
+.sb-invitation img { width: 100%; height: auto; display: block; border-radius: 50% 50% 1px 1px / 41% 41% 1px 1px; }
+.sb-invitation figcaption { text-align: right; font: 13px var(--sb-serif); margin-top: 6px; }
+.sb-schedule { display: grid; grid-template-columns: 1fr 1fr 1.2fr; border-block: 1px solid var(--brand-rule); padding: 22px 0; }
+.sb-schedule section + section { padding-left: 10%; border-left: 1px solid var(--brand-rule); }
+[data-brand] .sb-schedule h2 { font: 640 34px var(--sb-serif); letter-spacing: -1px; margin: 4px 0; }
+.sb-schedule small { font: 500 16px var(--sb-sans); letter-spacing: 0; }
+.sb-regatta summary { cursor: pointer; font-weight: 700; padding: 15px 0; }
+@media (max-width: 900px) {
+  .sb-schedule section + section { padding-left: 6%; }
+  [data-brand] .sb-schedule h2 { font-size: 28px; }
+}
+@media (max-width: 680px) {
+  .sb-race-links { display: none; }
+  .hb .hb-header-inner { padding: 12px 0; }
+  .hb .hb-home { font-size: 19px; gap: 8px; }
+  .sb-invitation, .sb-schedule { display: block; }
+  .sb-invitation { padding: 24px 0 8px; }
+  [data-brand] .sb-invitation h1 { font-size: clamp(39px,11vw,58px); margin: 10px 0; }
+  .sb-invitation p { font-size: 17px; margin-bottom: 16px; }
+  .sb-date-flag { font-size: 13px; }
+  .sb-invitation figure { margin-top: 22px; }
+  .sb-schedule { padding: 0; }
+  .sb-schedule section, .sb-schedule section + section { padding: 14px 0; border: none; }
+  .sb-schedule section + section { border-top: 1px solid var(--brand-rule); }
+}
 
-/* The season beside the noticeboard on a wide screen. */
 .sb-columns { display: grid; gap: var(--space-7); padding-top: var(--space-7); }
 @media (min-width: 60rem) { .sb-columns { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .sb-fleet, .sb-news, .sb-members, .sb-strip { padding-top: var(--space-7); }

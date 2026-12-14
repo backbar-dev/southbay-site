@@ -59,6 +59,7 @@ version in `go.mod`. Never edit either here: change the pack's repository,
 tag a release, and let Renovate update `go.mod`, then run `make brands`.
 
 The vendored Label module supplies Sailcloth, including its fonts and marks.
-The community illustration in `assets/club/sailcloth/community.svg` comes
+The daylight illustration in `assets/club/sailcloth/community-daylight.svg` is the club’s recolour of the community illustration
+that comes
 from Label’s showcase at `8a559e80c6bc75086d9e254504d2efb6cfb2b786`.
 Its MIT licence accompanies the artwork.

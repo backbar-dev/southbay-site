@@ -221,7 +221,7 @@
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     e.preventDefault();
-    if (phone.matches) { openMenu(true); return; }
+    if (phone.matches || !$('.hb-header-search')?.offsetWidth) { openMenu(true); return; }
     var input = $('.hb-header-search .hb-search-input') || $('.hb-search-input');
     if (input) input.focus();
   });
