@@ -15,14 +15,14 @@
 {{- $members := site.GetPage "/handbook" -}}
 {{- $season := hugo.Data.club.season -}}
 {{- $fleet := hugo.Data.club.fleet -}}
-{{- $art := resources.Get "club/sailcloth/community-daylight.svg" | fingerprint -}}
+{{- $art := resources.Get "club/sailcloth/community.svg" | fingerprint -}}
 <main id="content" class="sb-home">
   <nav id="sb-page-nav" class="sb-index" aria-labelledby="sb-index-label" tabindex="-1">
     <div class="sb-wrap">
       <p id="sb-index-label">On this page</p>
       <ul>
         <li><a href="#sb-season-title">Season</a></li>
-        <li><a href="#sb-board-title">Noticeboard</a></li>
+        {{ if not $c.publicDemo }}<li><a href="#sb-board-title">Noticeboard</a></li>{{ end }}
         <li><a href="#sb-fleet-title">Boats</a></li>
         <li><a href="#sb-news-title">News</a></li>
         {{ with $members }}<li><a href="#sb-members-title">Members</a></li>{{ end }}
@@ -33,10 +33,16 @@
   <section class="sb-hero">
     <div class="sb-wrap sb-hero-feature">
       <div class="sb-hero-copy">
-        <h1>{{ site.Title }}</h1>
-        <p class="sb-lede">{{ .Description }}</p>
+        <p class="sb-when">Brannock Point · October to April</p>
+        <h1>Saturday sailing</h1>
+        <p class="sb-lede">Watch the fleet race from the point or join the club and learn to sail on Sunday mornings.</p>
+        <dl class="sb-facts">
+          <div><dt>First start</dt><dd>1.30 pm</dd></div>
+          <div><dt>On the water</dt><dd>Two races</dd></div>
+          <div><dt>Club closed</dt><dd>26 December</dd></div>
+        </dl>
         <p class="sb-actions">
-          <a class="sb-button sb-button--primary" href="{{ $c.visitURL | relURL }}">Visit the club</a>
+          <a class="sb-button sb-button--primary" href="{{ "racing/" | relURL }}">Race programme</a>
           <a class="sb-button" href="{{ "joining/" | relURL }}">Join the club</a>
         </p>
       </div>
@@ -62,6 +68,14 @@
       <p><a href="{{ "racing/" | relURL }}">The full programme and last season's results</a></p>
     </section>
 
+    {{ if $c.publicDemo }}
+    <section class="sb-board">
+      <h2>First time here?</h2>
+      <p>South Bay Sailing Club has sailed from Brannock Point since 1953. Families can start with the junior squad on Saturdays or a Learn to Sail course on Sundays during school term.</p>
+      <p><a href="{{ "about/" | relURL }}">Meet the club</a></p>
+      <p><a href="{{ "joining/" | relURL }}">Compare memberships and fees</a></p>
+    </section>
+    {{ else }}
     <section class="sb-board" aria-labelledby="sb-board-title" aria-describedby="sb-board-about"
       data-club-feed="noticeboard"{{ with $c.feeds.noticeboard }} data-src="{{ . }}"{{ end }}>
       <h2 tabindex="-1" id="sb-board-title">Around the club</h2>
@@ -76,6 +90,7 @@
       <dl class="sb-counts" hidden></dl>
       <ol class="sb-events" hidden></ol>
     </section>
+    {{ end }}
   </div>
 
   <section class="sb-wrap sb-fleet" aria-labelledby="sb-fleet-title">
@@ -113,7 +128,7 @@
 
   {{ end }}
   <section class="sb-wrap sb-strip" aria-labelledby="sb-strip-title"
-    data-club-feed="monitor"{{ if not $c.publicDemo }}{{ with $c.feeds.monitor }} data-src="{{ . }}"{{ end }}{{ end }}>
+    {{ if not $c.publicDemo }}data-club-feed="monitor"{{ with $c.feeds.monitor }} data-src="{{ . }}"{{ end }}{{ end }}>
     <h2 tabindex="-1" id="sb-strip-title">The club's server</h2>
     {{ if not $c.publicDemo }}
     <p class="sb-small">One small server runs this website and all of the club's apps. Monitor measures the server and publishes what it finds.</p>
@@ -122,10 +137,7 @@
     </div>
     <dl class="sb-figures" hidden></dl>
     {{ else }}
-    <p class="sb-small">Monitor publishes the server’s figures.</p>
-    <div class="sb-state" role="status">
-      <p class="sb-state-text" data-state="static">The figures are unavailable on this page.</p>
-    </div>
+    <p class="sb-small">Follow traffic and resource use on the server that runs South Bay.</p>
     {{ end }}
     <p><a href="{{ $c.observatoryURL }}">How our systems run</a></p>
   </section>
