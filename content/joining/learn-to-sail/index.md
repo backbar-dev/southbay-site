@@ -8,6 +8,8 @@ The club's instructors teach on Sunday mornings in school term, in the club's
 two-person dinghies on the sheltered reach inside the point. The club lends a
 buoyancy aid to every participant, and a rescue boat stays with each class.
 
+[Learn to Sail places for the first term of 2027](/news/learn-to-sail-2027/)
+
 | Course | Length | Places | Before you enrol |
 |---|---|---|---|
 | Learn to Sail, level 1 | Four Sunday mornings | 8 | No experience is needed |
