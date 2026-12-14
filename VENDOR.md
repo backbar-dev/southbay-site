@@ -57,3 +57,15 @@ that repository's own VENDOR.md lists. When `site.yaml` names an
 organisation's own pack, `_vendor/` also holds that pack's module, at the
 version in `go.mod`. Never edit either here: change the pack's repository,
 tag a release, and let Renovate update `go.mod`, then run `make brands`.
+
+South Bay uses the approved Sailcloth revision in `assets/club/sailcloth/`.
+The shared brand partial selects it when the site selects Sailcloth.
+The manifest, generated stylesheet and marks come from Label revision
+`8a559e80c6bc75086d9e254504d2efb6cfb2b786`.
+The original community illustration, `community.svg`, comes from the same
+revision's showcase. The home page uses `community-daylight.svg`, South Bay's
+recolour of the sky, water, sail and neutral cloth. It preserves the original
+composition, skin tones, timber and yellow signal details.
+The MIT licence accompanies those assets. The pinned module already
+contains the matching Source Sans 3 and Atkinson Hyperlegible Next fonts
+and their licences.

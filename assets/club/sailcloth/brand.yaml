@@ -1,0 +1,43 @@
+# Sailcloth: warm sail-white surfaces and an illustrated community event. Navy
+# carries action and signal yellow marks the current place. Titles are set in
+# Source Sans 3 and text in Atkinson Hyperlegible Next. For member apps.
+#
+# A version 2 pack: it declares choices, and the generator derives every
+# colour in light and in dark. A fictional club's pack, for the Backbar
+# demonstration; it is not any real organisation's identity. Run
+# go run ./cmd/packgen . after changing it.
+contract: 2
+name: sailcloth
+organisation: South Bay Sailing Club
+short_name: South Bay
+colour:
+  primary: "#1b3a6b"
+  highlight: "#f2c230"
+  accents: ["#2b7a9b", "#2f855a", "#b5302a"]
+  neutral: "#765d39"
+  neutral_chroma: 0.018
+  light_ground: 0.975
+type:
+  heading: Source Sans 3
+  body: Atkinson Hyperlegible Next
+  figures: ""
+  body_size: 17
+  heading_weight: 600
+  heading_tracking: -0.01
+shape:
+  layer: 18
+  control: 12
+  small: 4
+  border: 1
+density: default
+motion: expressive
+material: layers
+navigation: top
+texture: none
+states: symbols
+units: plain
+dark: true
+# For a static site's header band: plain, pinstripes or dots.
+motif: plain
+section_colours: ["#1b3a6b", "#2b7a9b", "#2f855a", "#b5302a"]
+line_colours: ["#1b3a6b"]

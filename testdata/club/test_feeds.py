@@ -63,8 +63,10 @@ class Feeds(unittest.TestCase):
         cls.pw.stop()
         cls.tmp.cleanup()
 
-    def open(self, host, noticeboard=None, summary=None, status=200):
+    def open(self, host, noticeboard=None, summary=None, status=200, at=None):
         page = self.browser.new_page()
+        if at is not None:
+            page.clock.set_fixed_time(at)
         root = self.tmp.name
 
         def handle(route):
@@ -166,6 +168,48 @@ class Feeds(unittest.TestCase):
         self.assertIn("Bookings made today", counts)
         self.assertNotIn("made_up", counts)
 
+    def test_counts_require_the_approved_scope_for_each_label(self):
+        keys = ("visitors_this_week", "bookings_today", "visits_all_time")
+        labels = ["Visitors this week", "Bookings made today", "Visits since the club opened"]
+        for scopes in ({}, dict(zip(keys, ("lifetime", "lifetime", "current")))):
+            with self.subTest(scopes=scopes):
+                rows = [{"name": key, "value": 24, "sampled_at": now()} for key in keys]
+                for row in rows:
+                    if row["name"] in scopes:
+                        row["scope"] = scopes[row["name"]]
+                page = self.open("localhost", board(counts=rows))
+                self.assertEqual(page.locator(".sb-counts dt").all_inner_texts(), labels)
+                self.assertEqual(page.locator(".sb-counts .sb-value").all_inner_texts(), ["Not counted"] * 3)
+                self.assertEqual(page.locator(".sb-counts .sb-small").count(), 0)
+
+    def test_counts_refuse_values_outside_the_nonnegative_safe_integers(self):
+        for value in (0.4, -1, 2**53, "7", True):
+            with self.subTest(value=value):
+                nb = board(counts=[{"name": "visitors_this_week", "scope": "current",
+                                    "value": value, "sampled_at": now()}])
+                page = self.open("localhost", nb)
+                self.assertEqual(self.text(page, ".sb-counts .sb-value"), "Not counted")
+                self.assertEqual(page.locator(".sb-counts .sb-small").count(), 0)
+
+    def test_measured_counts_keep_zero_and_their_period_labels(self):
+        nb = board(counts=[{"name": "visitors_this_week", "scope": "current", "value": 0, "sampled_at": now()},
+                           {"name": "bookings_today", "scope": "current", "value": 7, "sampled_at": now()},
+                           {"name": "visits_all_time", "scope": "lifetime", "value": 2**53 - 1, "sampled_at": now()}])
+        page = self.open("localhost", nb)
+        self.assertEqual(page.locator(".sb-counts .sb-value").all_inner_texts(), ["0", "7", "9,007,199,254,740,991"])
+        notes = page.locator(".sb-counts .sb-small").all_inner_texts()
+        self.assertEqual(len(notes), 3)
+        self.assertTrue(notes[0].startswith("Counted at "))
+        self.assertTrue(notes[1].startswith("Counted at "))
+        self.assertTrue(notes[2].startswith("Counted since the club opened, at "))
+
+    def test_a_measured_negative_zero_displays_as_zero(self):
+        nb = board(counts=[{"name": "bookings_today", "scope": "current",
+                            "value": -0.0, "sampled_at": now()}])
+        page = self.open("localhost", nb)
+        self.assertEqual(self.text(page, ".sb-counts .sb-value"), "0")
+        self.assertTrue(self.text(page, ".sb-counts .sb-small").startswith("Counted at "))
+
     def test_a_missing_figure_is_never_zero(self):
         page = self.open("localhost", board(), monitor(cpu_busy_share={"value": None, "status": "unavailable"},
                                                         request_rate={"value": 0, "status": "not measured"}))
@@ -173,6 +217,71 @@ class Feeds(unittest.TestCase):
         self.assertIn("1,000 MiB of 2,000 MiB", figs)
         self.assertNotIn("0%", figs)
         self.assertGreaterEqual(figs.count("Not measured"), 3)
+
+    def test_request_rate_uses_its_own_window_and_endpoint(self):
+        rate = {"value": 0.0197, "unit": "requests per second", "status": "measured",
+                "measured_at": "2026-12-12T07:00:00Z", "window_seconds": 3600}
+        sm = monitor(generated_at="2026-12-12T07:12:50Z", request_rate=rate,
+                     apps_running={"value": 2, "status": "measured"},
+                     containers_running={"value": 7, "status": "measured"})
+        page = self.open("localhost", board(), sm,
+                         at=dt.datetime(2026, 12, 12, 7, 12, 55, tzinfo=dt.timezone.utc))
+        row = page.locator(".sb-figures > div").filter(has_text="requests")
+        self.assertEqual(self.text(row, ".sb-value"), "0.0197")
+        self.assertEqual(self.text(row, "dt"), "Average requests per second")
+        self.assertEqual(self.text(row, ".sb-small"),
+                         "Average over 1 hour ending 12 December 2026 at 6:00 pm AEDT.")
+        self.assertEqual(self.text(page, ".sb-strip .sb-state"),
+                         "Monitor recorded this snapshot at 6:12 pm.")
+        apps = page.locator(".sb-figures > div").filter(has_text="Apps running")
+        self.assertEqual(self.text(apps, ".sb-value"), "2")
+
+        page.set_viewport_size({"width": 320, "height": 844})
+        page.evaluate("document.documentElement.style.fontSize = '200%'")
+        self.assertTrue(page.locator(".sb-figures").evaluate("figures => figures.scrollWidth <= figures.clientWidth"))
+
+    def test_request_rate_distinguishes_zero_small_values_and_missing_units(self):
+        cases = ((0, "requests per second", "0"), (-0.0, "requests per second", "0"),
+                 (0.000001, "requests per second", "Less than 0.0001"),
+                 (0.1, "requests per minute", "Not measured"),
+                 (0.1, None, "Not measured"))
+        for value, unit, expected in cases:
+            with self.subTest(value=value, unit=unit):
+                rate = {"value": value, "status": "measured"}
+                if unit is not None:
+                    rate["unit"] = unit
+                page = self.open("localhost", board(), monitor(
+                    request_rate=rate, containers_running={"value": 7, "status": "measured"}))
+                row = page.locator(".sb-figures > div").filter(has_text="requests")
+                self.assertEqual(self.text(row, ".sb-value"), expected)
+                apps = page.locator(".sb-figures > div").filter(has_text="Apps running")
+                self.assertEqual(self.text(apps, ".sb-value"), "Not measured")
+
+    def test_request_rate_reports_only_timing_metadata_it_has(self):
+        rate = {"value": 0.0197, "unit": "requests per second", "status": "measured"}
+        cases = (({"window_seconds": 90, "measured_at": "invalid"},
+                  "Average over 90 seconds. Monitor did not report when the window ended."),
+                 ({"window_seconds": -1}, "Monitor did not report the measurement window."),
+                 ({"window_seconds": 0, "measured_at": "2026-12-12T07:00:00Z"},
+                  "The measurement window ended 12 December 2026 at 6:00 pm AEDT. "
+                  "Monitor did not report its length."))
+        for timing, expected in cases:
+            with self.subTest(timing=timing):
+                sm = monitor(generated_at="2026-12-12T07:12:50Z", request_rate={**rate, **timing})
+                page = self.open("localhost", board(), sm,
+                                 at=dt.datetime(2026, 12, 12, 7, 12, 55, tzinfo=dt.timezone.utc))
+                row = page.locator(".sb-figures > div").filter(has_text="requests")
+                self.assertEqual(self.text(row, ".sb-value"), "0.0197")
+                self.assertEqual(self.text(row, ".sb-small"), expected)
+
+    def test_monitor_name_in_server_strip_and_footer(self):
+        for state, payload in (("current", monitor()), ("stale", monitor(state="stale")),
+                               ("unavailable", None)):
+            with self.subTest(state=state):
+                page = self.open("localhost", board(), payload)
+                self.assertEqual(page.locator(".sb-strip").get_attribute("data-state"), state)
+                self.assertIn("Monitor", self.text(page, ".sb-strip .sb-state"))
+                self.assertIn("Monitor's cost page", self.text(page, ".sb-footer"))
 
     def test_stale_feeds_say_so(self):
         page = self.open("localhost", board(generated_at=now(30), events=[{"event": "visit.started", "at": now(30)}]),
