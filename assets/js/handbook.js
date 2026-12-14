@@ -161,7 +161,15 @@
     var seq = 0;
     if (kbd) kbd.addEventListener('click', function () { input.focus(); });
 
-    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
+    function close() {
+      // A dismissed query may still be loading the index.
+      seq++;
+      list.hidden = true;
+      list.replaceChildren();
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      active = -1;
+    }
     function select(i) {
       var items = $$('li[role="option"]', list);
       items.forEach(function (li, n) { li.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
@@ -169,7 +177,6 @@
       if (items[i]) { input.setAttribute('aria-activedescendant', items[i].id); items[i].scrollIntoView({ block: 'nearest' }); }
     }
     function render(q, groups) {
-      list.innerHTML = '';
       if (!groups.length) {
         var none = document.createElement('li');
         none.innerHTML = '<p>' + escapeHTML('No page matches “' + q + '”. Try a shorter word.') + '</p>';
@@ -195,16 +202,16 @@
     input.addEventListener('focus', function () { if (window.hextraSearch) window.hextraSearch.preload(); });
     input.addEventListener('input', function () {
       var q = input.value.trim();
-      var mine = ++seq;
-      if (!q) { close(); return; }
-      if (!window.hextraSearch) return;
+      close();
+      if (!q || !window.hextraSearch) return;
+      var mine = seq;
       window.hextraSearch.search(q).then(function (groups) { if (mine === seq) render(q, groups); }, function () {});
     });
     input.addEventListener('keydown', function (e) {
       var n = $$('li[role="option"]', list).length;
       if (e.key === 'Escape') { close(); input.blur(); }
       else if (e.key === 'ArrowDown' && n) { e.preventDefault(); select((active + 1) % n); }
-      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); select((active - 1 + n) % n); }
+      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); select(active < 0 ? n - 1 : (active - 1 + n) % n); }
       else if (e.key === 'Enter' && active >= 0) {
         e.preventDefault();
         var a = $('#' + input.id + '-opt-' + active + ' a', list);
