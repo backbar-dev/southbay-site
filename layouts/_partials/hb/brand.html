@@ -1,10 +1,14 @@
-{{- /* The site's brand pack, from its vendored module: returns a dict
+{{- /* The site's brand pack, from its vendored module or the approved
+  site-local Sailcloth revision: returns a dict
   with name, info (brand.yaml), css (the pack's brand.css as a resource),
   logo (logo-on-band.svg, fingerprinted), section colours, v2 (whether
   the pack declares contract version 2) and its material. site.yaml's
   `brand` picks the pack, through data/site.json. */ -}}
 {{- $name := hugo.Data.site.brand | default "neutral" -}}
 {{- $base := printf "brands/%s/" $name -}}
+{{- if eq $name "sailcloth" -}}
+  {{- $base = "club/sailcloth/" -}}
+{{- end -}}
 {{- $yaml := resources.Get (print $base "brand.yaml") -}}
 {{- if not $yaml -}}{{- errorf "brand pack %q is not in the vendored modules (run: make access, then make brands)" $name -}}{{- end -}}
 {{- $info := $yaml | transform.Unmarshal -}}

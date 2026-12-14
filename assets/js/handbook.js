@@ -35,6 +35,14 @@
   }
 
   // Header, progress and back to top ------------------------------------------
+  var header = $('.hb-header');
+  if (root.dataset.section && header && typeof ResizeObserver !== 'undefined') {
+    var measureHeader = function () {
+      root.style.setProperty('--sb-section-header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+    };
+    measureHeader();
+    new ResizeObserver(measureHeader).observe(header);
+  }
   var progress = $('.hb-progress');
   var bar = progress && $('span', progress);
   var top = $('.hb-top');
@@ -56,7 +64,6 @@
         progress.hidden = !long;
         if (long && bar) bar.style.transform = 'scaleX(' + Math.min(1, y / (height - screen)) + ')';
       }
-      spy();
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -68,26 +75,12 @@
     });
   }
 
-  // On this page: scroll spy --------------------------------------------------
-  // The theme puts a heading's id on an anchor inside it, a little above the
-  // text; idOf and headingOf move between the two.
+  // The theme puts a heading's id on an anchor inside it.
+  // idOf and headingOf move between the heading and the anchor.
   function idOf(h) { var a = h.id ? h : h.querySelector('[id]'); return a ? a.id : ''; }
   function headingOf(id) {
     var el = id && document.getElementById(id);
     return el ? (el.closest('h1, h2, h3, h4') || el) : null;
-  }
-  var tocLinks = $$('.hb-toc a');
-  var headings = tocLinks.map(function (a) { return headingOf(decodeURIComponent(a.hash.slice(1))); });
-  function spy() {
-    if (!tocLinks.length) return;
-    var current = -1;
-    for (var i = 0; i < headings.length; i++) {
-      if (headings[i] && headings[i].getBoundingClientRect().top < 160) current = i;
-    }
-    tocLinks.forEach(function (a, i) {
-      a.classList.toggle('hb-active', i === current);
-      if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-    });
   }
 
   // Landing highlight on the heading a link points to --------------------------
