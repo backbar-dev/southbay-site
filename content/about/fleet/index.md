@@ -6,7 +6,7 @@ weight: 3
 
 The club owns its boats so that members can sail before they buy a boat of
 their own, and so that Learn to Sail has a fleet of matching dinghies. Members
-book the club's boats by the half-day once an instructor has assessed them.
+book the club's boats by the half-day once [an instructor has assessed them](/joining/how-to-join/).
 
 | Boats | How many | Where they are kept | Who sails them |
 |---|---|---|---|
