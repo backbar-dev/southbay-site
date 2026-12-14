@@ -39,7 +39,7 @@ theme = "hextra"
 
 # The brand pack comes from a Hugo module, vendored under _vendor/ so that
 # the build server needs neither Go, the network nor access to the pack's
-# repository. vps-site-brands holds the fonts, the status colours and the
+# repository. Label holds the fonts, the status colours and the
 # kit's packs; an organisation's own pack comes from its own module, which
 # `make access` imports below when site.yaml's `brand` names it. Renovate
 # updates go.mod; then run `make brands` to refresh _vendor/.

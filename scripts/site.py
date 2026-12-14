@@ -75,7 +75,7 @@ KIT_MODULE = "github.com/uppertoe/vps-site-brands"
 DEFAULT_BRAND = {"name": "neutral", "module": KIT_MODULE}
 VENDOR = ROOT / "_vendor"
 GO_MOD = ROOT / "go.mod"
-# The files every pack holds (the brand pack contract in vps-site-brands).
+# The files every pack holds (the brand pack contract in Label).
 PACK_FILES = ("brand.yaml", "brand.css", "logo.svg", "logo-on-band.svg", "icon.svg")
 PACK_NAME_RE = re.compile(r"^[a-z][a-z0-9-]{0,31}$")
 # A Go module path: a host with a dot, then one or more path elements.

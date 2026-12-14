@@ -180,7 +180,7 @@ the answer into `site.yaml`; then run `make access`.
    the pack's `name` and the Go `module` that holds it, such as
    `name: acme` and `module: github.com/your-org/site-brand`. Without one,
    keep `name: neutral` and `module: github.com/uppertoe/vps-site-brands`.
-   vps-site-brands also holds four version 2 packs for the Backbar
+   Label also holds four version 2 packs for the Backbar
    demonstration (`sailcloth`, `chartroom`, `datasheet` and
    `harbour-glass`); name one only when the author chooses it. A version 2
    pack brings its faces, its scale and corners, and its material
@@ -191,7 +191,7 @@ the answer into `site.yaml`; then run `make access`.
    repository, ask the author to run `gh auth setup-git` and try again.
    Never copy an organisation's logo or colours into this repository; a new
    pack belongs in a repository of its own, as `CONTRACT.md` in
-   vps-site-brands describes.
+   Label describes.
 2. **Saving pages for offline use.** "Should a phone or computer that has
    opened a page keep a copy, so that the page still opens without a
    connection?" The default is yes (`offline: true`). A page that needs

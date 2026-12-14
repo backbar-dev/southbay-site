@@ -1,7 +1,7 @@
 # South Bay Sailing Club
 
 This site is built from
-[vps-static-site-template](https://github.com/uppertoe/vps-static-site-template)
+[Block](https://github.com/backbar-dev/block)
 and served by the department's server. `site.yaml` records its address and
 who may read each part of it.
 

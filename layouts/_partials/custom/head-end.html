@@ -36,7 +36,7 @@
 {{- end }}
 {{- if $brand.v2 }}
   {{- /* The pack's heading and body faces, fetched early so the first view is
-    drawn in them, when vps-site-brands serves them; each file is the face's
+    drawn in them, when Label serves them; each file is the face's
     name without spaces, then -Variable.woff2. */ -}}
   {{- $kitFaces := slice "Atkinson Hyperlegible Next" "Figtree" "Public Sans" "Unbounded" "Source Serif 4" "IBM Plex Sans" "Source Sans 3" -}}
   {{- range uniq (slice $brand.info.type.heading $brand.info.type.body) }}{{ if in $kitFaces . }}
