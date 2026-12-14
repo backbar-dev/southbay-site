@@ -19,7 +19,7 @@ headings.
 
 ## The access labels beside each section (Block's member wording, approved by the owner on 2026-12-07)
 
-- Open to everyone (unchanged from Block's approved wording)
+- Public sections carry no access label.
 - Members sign in each time (the members' handbook)
 
 ## The home page
