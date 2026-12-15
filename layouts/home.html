@@ -1,34 +1,50 @@
-{{- /* South Bay Sailing Club's home page, replacing the Handbook home.
-
-  The club comes first: its name and a sentence, the season, the noticeboard,
-  the fleet, the latest news and the members' handbook, then the strip of the
-  server's figures. Only public pages are listed. The handbook is named by its
-  landing page alone, which AGENTS.md allows on a public page.
-
-  The noticeboard and the strip are drawn here in the state a reader without
-  JavaScript sees: a sentence saying the figures have not been loaded, and a
-  link to where they are published. assets/js/club.js then fetches each feed
-  and shows it, or says honestly that it is loading, out of date or
-  unavailable. Nothing here holds a figure. */ -}}
 {{ define "main" }}
 {{- $c := site.Params.club -}}
+{{- $members := site.GetPage "/handbook" -}}
 {{- $season := hugo.Data.club.season -}}
 {{- $fleet := hugo.Data.club.fleet -}}
+{{- $art := resources.Get "club/sailcloth/community-daylight.svg" | fingerprint -}}
 <main id="content" class="sb-home">
-  <section class="sb-hero">
-    <div class="sb-wrap">
-      <h1>{{ site.Title }}</h1>
-      <p class="sb-lede">{{ .Description }}</p>
-      <p class="sb-actions">
-        <a class="sb-button sb-button--primary" href="{{ $c.visitURL | relURL }}">Visit the club</a>
-        <a class="sb-button" href="{{ "joining/" | relURL }}">Join the club</a>
-      </p>
+  <article class="sb-regatta" aria-labelledby="regatta">
+    <div class="sb-invitation">
+      <div>
+        <b class="sb-date-flag">23–24 January 2027</b>
+        <h1 id="regatta">Brannock Point<br><em>Regatta</em></h1>
+        <p>Join us for two days of racing and a Saturday evening barbecue at South Bay.</p>
+        <a class="sb-handout" href="{{ "racing/regatta-2027/visitor-handout.txt" | relURL }}" download>Visitor handout <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <img src="{{ $art.RelPermalink }}" width="600" height="400" alt="Three club members prepare a dinghy at the jetty.">
+        <figcaption>South Bay &nbsp;·&nbsp; Visiting crews welcome</figcaption>
+      </figure>
     </div>
-  </section>
-
+    <div class="sb-schedule">
+      <section><b>Saturday, 23 January</b><h2>11 am</h2>First start · Three races</section>
+      <section><b>Sunday, 24 January</b><h2>10.30 am</h2>First start · Three races</section>
+      <section><b>Entries close 15 January</b><h2>$45 <small>dinghy</small> &nbsp; $70 <small>keelboat</small></h2>Keelboats under 8 metres</section>
+    </div>
+    <details>
+      <summary>Entry and arrival details</summary>
+      <p>Send the boat’s name, sail number and division to the racing office. Skippers need club membership and insurance. The compound opens to visitors on Friday 22 January. The Race Officer assigns keelboat moorings.</p>
+      <p><a href="{{ "racing/regatta-2027/" | relURL }}">Read the notice of race</a></p>
+    </details>
+  </article>
+  <nav id="sb-page-nav" class="sb-index" aria-labelledby="sb-index-label" tabindex="-1">
+    <div class="sb-wrap">
+      <p id="sb-index-label">On this page</p>
+      <ul>
+        <li><a href="#sb-season-title">Season</a></li>
+        {{ if not $c.publicDemo }}<li><a href="#sb-board-title">Noticeboard</a></li>{{ end }}
+        <li><a href="#sb-fleet-title">Boats</a></li>
+        <li><a href="#sb-news-title">News</a></li>
+        {{ with $members }}<li><a href="#sb-members-title">Members</a></li>{{ end }}
+        <li><a href="#sb-strip-title">Server</a></li>
+      </ul>
+    </div>
+  </nav>
   <div class="sb-wrap sb-columns">
     <section class="sb-season" aria-labelledby="sb-season-title">
-      <h2 id="sb-season-title">The {{ $season.name }} season</h2>
+      <h2 tabindex="-1" id="sb-season-title">The {{ $season.name }} season</h2>
       <ol class="sb-dates">
         {{- range $season.events }}
         <li><span class="sb-date">{{ .when }}</span><span>{{ .title }}.</span></li>
@@ -43,9 +59,17 @@
       <p><a href="{{ "racing/" | relURL }}">The full programme and last season's results</a></p>
     </section>
 
+    {{ if $c.publicDemo }}
+    <section class="sb-board">
+      <h2>First time here?</h2>
+      <p>South Bay Sailing Club has sailed from Brannock Point since 1953. Families can start with the junior squad on Saturdays or a <a href="{{ "joining/learn-to-sail/" | relURL }}">Learn to Sail course</a> on Sundays during school term.</p>
+      <p><a href="{{ "about/" | relURL }}">Meet the club</a></p>
+      <p><a href="{{ "joining/" | relURL }}">Compare memberships and fees</a></p>
+    </section>
+    {{ else }}
     <section class="sb-board" aria-labelledby="sb-board-title" aria-describedby="sb-board-about"
       data-club-feed="noticeboard"{{ with $c.feeds.noticeboard }} data-src="{{ . }}"{{ end }}>
-      <h2 id="sb-board-title">Around the club</h2>
+      <h2 tabindex="-1" id="sb-board-title">Around the club</h2>
       <p id="sb-board-about" class="sb-small">The noticeboard lists what visitors to the club have done recently. It never shows a visitor's name or anything a visitor typed.</p>
       <div class="sb-state" role="status">
         {{- if $c.feeds.noticeboard }}
@@ -57,10 +81,11 @@
       <dl class="sb-counts" hidden></dl>
       <ol class="sb-events" hidden></ol>
     </section>
+    {{ end }}
   </div>
 
   <section class="sb-wrap sb-fleet" aria-labelledby="sb-fleet-title">
-    <h2 id="sb-fleet-title">The club's boats</h2>
+    <h2 tabindex="-1" id="sb-fleet-title">The club's boats</h2>
     <ul class="sb-rows">
       {{- range $fleet.boats }}
       <li>
@@ -73,7 +98,7 @@
   </section>
 
   <section class="sb-wrap sb-news" aria-labelledby="sb-news-title">
-    <h2 id="sb-news-title">News</h2>
+    <h2 tabindex="-1" id="sb-news-title">News</h2>
     <ul class="sb-rows">
       {{- range first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
       <li>
@@ -85,21 +110,28 @@
     <p><a href="{{ "news/" | relURL }}">All the club's news</a></p>
   </section>
 
+  {{ with $members }}
   <section class="sb-wrap sb-members" aria-labelledby="sb-members-title">
-    <h2 id="sb-members-title">For members</h2>
+    <h2 tabindex="-1" id="sb-members-title">For members</h2>
     <p>The members' handbook holds the rules members sail under, the duty arrangements, guides to the club's water and the committee's minutes. Members sign in to read it.</p>
     <p><a href="{{ "handbook/" | relURL }}">Open the members' handbook</a></p>
   </section>
 
+  {{ end }}
   <section class="sb-wrap sb-strip" aria-labelledby="sb-strip-title"
-    data-club-feed="monitor"{{ with $c.feeds.monitor }} data-src="{{ . }}"{{ end }}>
-    <h2 id="sb-strip-title">The club's server</h2>
-    <p class="sb-small">One small server runs this website and all of the club's apps. Observatory measures the server and publishes what it finds.</p>
+    {{ if not $c.publicDemo }}data-club-feed="monitor"{{ with $c.feeds.monitor }} data-src="{{ . }}"{{ end }}{{ end }}>
+    <h2 tabindex="-1" id="sb-strip-title">The club's server</h2>
+    {{ if not $c.publicDemo }}
+    <p class="sb-small">One small server runs this website and all of the club's apps. Monitor measures the server and publishes what it finds.</p>
     <div class="sb-state" role="status">
-      <p class="sb-state-text" data-state="static">The server's figures have not been loaded. Your browser needs JavaScript to fetch them from Observatory.</p>
+      <p class="sb-state-text" data-state="static">The server's figures have not been loaded. Your browser needs JavaScript to fetch them from Monitor.</p>
     </div>
     <dl class="sb-figures" hidden></dl>
+    {{ else }}
+    <p class="sb-small">Follow traffic and resource use on the server that runs South Bay.</p>
+    {{ end }}
     <p><a href="{{ $c.observatoryURL }}">How our systems run</a></p>
   </section>
+  <p class="sb-wrap sb-return"><a href="#sb-page-nav">Back to top</a></p>
 </main>
 {{ end }}

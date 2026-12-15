@@ -6,7 +6,7 @@ description: "Enrolments for level 1 and level 2 open on Monday 7 December."
 
 Enrolments for the first term of 2027 open on Monday 7 December 2026. Level 1
 runs on four Sunday mornings from 7 February, and level 2 from 14 March. Each
-course takes eight sailors, and both courses filled within a fortnight last
+course takes eight sailors, and [both courses](/joining/learn-to-sail/) filled within a fortnight last
 year.
 
 The Principal Instructor, Dev Arkwright, takes enrolments at

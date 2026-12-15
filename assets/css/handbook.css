@@ -116,7 +116,6 @@ body.hb {
 
 /* Access labels ------------------------------------------------------------ */
 .hb-chip { display: inline-block; padding: 0 var(--space-2); border-radius: var(--radius-s); font-size: var(--text-sm); font-weight: 700; line-height: 1.6; white-space: nowrap; }
-.hb-chip-public { background: var(--status-ok-tint); color: var(--status-ok-ink); }
 .hb-chip-staff, .hb-chip-person { background: var(--brand-accent-tint); color: var(--brand-accent-tint-ink); }
 .hb-chip-person { box-shadow: inset 0 0 0 1px var(--brand-accent-tint-ink); }
 .hb-chip-emergency { background: var(--status-danger-tint); color: var(--status-danger-ink); }

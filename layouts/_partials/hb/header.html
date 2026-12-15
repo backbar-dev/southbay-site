@@ -1,17 +1,13 @@
-{{- /* The brand header band: the pack's logo and the site's name, the search
-  box, and on a phone the Menu button and the menu panel. The pack's one
-  motif sits on the band, masked to the right, with the pack's line below.
-  South Bay: site.Params.club.textWordmark leaves the pack's logo out, because
-  the club's own burgee has not been drawn yet (owner, 7 December 2026). */ -}}
 {{- $brand := partialCached "hb/brand.html" "brand" -}}
 <header class="hb-header hb-motif-{{ $brand.info.motif | default "plain" }}">
   <div class="hb-header-inner">
     <a class="hb-home" href="{{ site.Home.RelPermalink }}">
-      {{- if not site.Params.club.textWordmark }}
-      <img src="{{ $brand.logo.RelPermalink }}" alt="" width="30" height="30" />
-      {{- end }}
+      <svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true"><path fill="#ad3c20" d="M3 29 30 2 23 29Z"/><path fill="#efb61e" d="M27 29 32 12 43 29Z"/><path fill="currentColor" d="M1 32H45L36 38H7Z"/></svg>
       <span>{{ site.Title }}</span>
     </a>
+    {{ if .IsHome }}<nav class="sb-race-links" aria-label="Race information">
+      <a href="{{ "racing/" | relURL }}">Racing</a> / <a href="{{ "racing/regatta-2027/" | relURL }}">Notice of race</a>
+    </nav>{{ end }}
     <div class="hb-header-search">{{ partial "hb/search.html" (dict "id" "hb-q") }}</div>
     <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu">Menu</button>
   </div>
@@ -28,5 +24,5 @@
     <h2>Recently viewed</h2>
     <ul></ul>
   </div>
-  {{ partial "hb/sections.html" (dict "page" . "id" "menu") }}
+  {{ partial "hb/sections.html" (dict "page" .) }}
 </nav>

@@ -50,10 +50,16 @@ template's weekly self-test fails when the two differ.
 
 ## Brand packs
 
-`_vendor/github.com/uppertoe/vps-site-brands/` is the vps-site-brands
+`_vendor/github.com/backbar-dev/label/` is the vps-site-brands
 repository at the version in `go.mod`, copied by `make brands`. It holds
 the kit's brand packs, the status colours and the self-hosted fonts, which
 that repository's own VENDOR.md lists. When `site.yaml` names an
 organisation's own pack, `_vendor/` also holds that pack's module, at the
 version in `go.mod`. Never edit either here: change the pack's repository,
 tag a release, and let Renovate update `go.mod`, then run `make brands`.
+
+The vendored Label module supplies Sailcloth, including its fonts and marks.
+The daylight illustration in `assets/club/sailcloth/community-daylight.svg` is the club’s recolour of the community illustration
+that comes
+from Label’s showcase at `8a559e80c6bc75086d9e254504d2efb6cfb2b786`.
+Its MIT licence accompanies the artwork.

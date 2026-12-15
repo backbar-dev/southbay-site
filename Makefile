@@ -6,7 +6,11 @@ PYTHON ?= python3
 # A build for the checks, kept out of the repository. Hugo empties it first.
 CHECK_DIR ?= $(or $(TMPDIR),/tmp)/site-check-$(notdir $(CURDIR))
 
-.PHONY: serve build access check snippet brands hugo-version
+.PHONY: doctor serve build access check snippet brands hugo-version
+
+## doctor: check local tools against the site pins.
+doctor:
+	@HUGO="$(HUGO)" PYTHON="$(PYTHON)" bash scripts/doctor.sh
 
 ## serve: preview the site at http://localhost:1313, rebuilt as you edit.
 serve: hugo-version
@@ -32,7 +36,7 @@ check: hugo-version
 snippet:
 	@$(PYTHON) scripts/site.py snippet
 
-## brands: copy the brand pack's module, and vps-site-brands, into _vendor/,
+## brands: copy the brand pack's module, and Label, into _vendor/,
 ## after a change to site.yaml's brand or to go.mod. Needs Go and the
 ## network, and a private pack's repository needs Git's GitHub sign-in.
 brands: access
@@ -43,7 +47,7 @@ brands: access
 hugo-version:
 	@want="$$(tr -d '[:space:]' < .hugo-version)"; \
 	have="$$($(HUGO) version 2>/dev/null | sed -n 's/^hugo v\([0-9.]*\).*/\1/p')"; \
-	hint="Install the extended edition of Hugo $$want from https://github.com/gohugoio/hugo/releases/tag/v$$want (on a Mac, the hugo_extended_$${want}_darwin-universal download; Homebrew installs whichever version is newest), or run make with HUGO=/path/to/hugo."; \
+	hint="Run mise run setup and use mise exec -- make check. Alternatively, install the extended edition of Hugo $$want from https://github.com/gohugoio/hugo/releases/tag/v$$want (on a Mac, the hugo_extended_$${want}_darwin-universal download; Homebrew installs whichever version is newest), or run make with HUGO=/path/to/hugo."; \
 	if [ -z "$$have" ]; then echo "Hugo is not installed. $$hint" >&2; exit 1; fi; \
 	if ! $(HUGO) version | grep -q extended; then echo "Hugo $$have is installed without the extended edition, which the theme needs. $$hint" >&2; exit 1; fi; \
 	older="$$(printf '%s\n%s\n' "$$have" "$$want" | awk -F. '{ printf "%05d%05d%05d %s\n", $$1, $$2, $$3, $$0 }' | sort | head -n1 | cut -d' ' -f2)"; \

@@ -1,0 +1,67 @@
+# Backbar: the platform's own identity, drawn from the theatre monitor, where
+# each colour already means a channel. Screen black ground with CO2 yellow as
+# the brand colour; cyan, green and coral are the saturation, ECG and
+# pressure channels. Figtree for headings and tabular figures, Atkinson Hyperlegible Next for body text.
+# For Monitor and the other dashboards Backbar shows. Light and dark are both
+# first-class. mark.svg is the mark alone (navy on light, yellow when the
+# device is dark); logo-dark.svg is the logo for a dark ground.
+#
+# A version 2 pack: it declares choices, and the generator derives every
+# colour in light and in dark. This is Backbar's own identity, not a fictional
+# demonstration. Run go run ./cmd/packgen . after changing it.
+contract: 2
+name: backbar
+organisation: Backbar
+short_name: Backbar
+colour:
+  primary: "#0b1220"
+  highlight: "#f2d14b"
+  accents: ["#4fd1e8", "#5be08a", "#ff7a6b"]
+  neutral: "#2c3c5a"
+  neutral_chroma: 0.008
+  footer: surface-2
+  light_ground: 0.972
+  dark_ground: 0.183
+  dark_neutral_chroma: 0.027
+  signals: true
+  targets:
+    light_ground: "#f4f6f9"
+    light_surface: "#ffffff"
+    light_ink: "#0b1220"
+    dark_ground: "#0b1220"
+    dark_surface: "#111a2c"
+    dark_rule: "#22304a"
+    dark_ink: "#e8eef5"
+    dark_muted: "#93a1b5"
+    highlight_dark: "#f2d14b"
+    accent_1_dark: "#4fd1e8"
+    accent_2_dark: "#5be08a"
+    accent_3_dark: "#ff7a6b"
+    signal_highlight_dark: "#f2d14b"
+    signal_accent_1_dark: "#4fd1e8"
+    signal_accent_2_dark: "#5be08a"
+    signal_accent_3_dark: "#ff7a6b"
+type:
+  heading: Figtree
+  body: Atkinson Hyperlegible Next
+  figures: ""
+  body_size: 16
+  heading_weight: 700
+  heading_tracking: -0.03
+shape:
+  layer: 10
+  control: 6
+  small: 2
+  border: 1
+density: compact
+motion: productive
+material: paper
+navigation: sidebar
+texture: edge
+states: shapes
+units: si
+dark: true
+# For a static site's header band: plain, pinstripes or dots.
+motif: plain
+section_colours: ["#0b1220", "#4fd1e8", "#5be08a", "#ff7a6b"]
+line_colours: ["#0b1220"]
