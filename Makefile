@@ -46,6 +46,8 @@ brands: access
 
 hugo-version:
 	@want="$$(tr -d '[:space:]' < .hugo-version)"; \
+	pin="$$(sed -nE 's/^hugo-extended *= *"([0-9.]+)" *$$/\1/p' mise.toml)"; \
+	if [ "$$pin" != "$$want" ]; then echo "Set hugo-extended in mise.toml to the version in .hugo-version." >&2; exit 1; fi; \
 	have="$$($(HUGO) version 2>/dev/null | sed -n 's/^hugo v\([0-9.]*\).*/\1/p')"; \
 	hint="Run mise run setup and use mise exec -- make check. Alternatively, install the extended edition of Hugo $$want from https://github.com/gohugoio/hugo/releases/tag/v$$want (on a Mac, the hugo_extended_$${want}_darwin-universal download; Homebrew installs whichever version is newest), or run make with HUGO=/path/to/hugo."; \
 	if [ -z "$$have" ]; then echo "Hugo is not installed. $$hint" >&2; exit 1; fi; \
