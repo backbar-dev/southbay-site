@@ -1,11 +1,8 @@
 # Rules for working on this site
 
-Use the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for shared practices. If available, run `backbar guide site`. Follow this repository’s checks and release rules.
+Use the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for shared practices. Run `backbar guide site` when available. Follow this site's checks and release rules.
 
-This site is built by the department's server and served beside other
-sites and apps, some of which hold staff and patient information. A few
-rules are not negotiable. CI enforces each of them; this file explains them
-so that your changes pass the first time.
+This site shares a server with other sites and apps. CI enforces the rules below.
 
 Read `docs/COPY.md` before writing anything a person will read, and
 `docs/CONTENT.md` before adding pages or images.
@@ -181,8 +178,8 @@ the answer into `site.yaml`; then run `make access`.
    what is the pack's name and which repository holds it?" Set `brand` to
    the pack's `name` and the Go `module` that holds it, such as
    `name: acme` and `module: github.com/your-org/site-brand`. Without one,
-   keep `name: neutral` and the Label module pinned by this site.
-   vps-site-brands also holds four version 2 packs for the Backbar
+   keep `name: neutral` and `module: github.com/backbar-dev/label`.
+   Label also holds four version 2 packs for the Backbar
    demonstration (`sailcloth`, `chartroom`, `datasheet` and
    `harbour-glass`); name one only when the author chooses it. A version 2
    pack brings its faces, its scale and corners, and its material
@@ -193,7 +190,7 @@ the answer into `site.yaml`; then run `make access`.
    repository, ask the author to run `gh auth setup-git` and try again.
    Never copy an organisation's logo or colours into this repository; a new
    pack belongs in a repository of its own, as `CONTRACT.md` in
-   vps-site-brands describes.
+   Label describes.
 2. **Saving pages for offline use.** "Should a phone or computer that has
    opened a page keep a copy, so that the page still opens without a
    connection?" The default is yes (`offline: true`). A page that needs

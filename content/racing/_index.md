@@ -16,7 +16,7 @@ handicap, so a training dinghy can beat a newer boat on a good day.
 | Saturday 3 October 2026 | Opening day and the sail-past |
 | Wednesday 4 November 2026 | The first race of the twilight series |
 | Saturday 26 December 2026 | No racing, and the clubhouse is closed |
-| Saturday 23 and Sunday 24 January 2027 | The Brannock Point Regatta |
+| Saturday 23 and Sunday 24 January 2027 | [The Brannock Point Regatta](/racing/regatta-2027/) |
 | Saturday 13 March 2027 | The long-distance race |
 | Wednesday 31 March 2027 | The last race of the twilight series |
 | Saturday 24 April 2027 | Closing day and prize-giving |

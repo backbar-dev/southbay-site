@@ -39,7 +39,7 @@ theme = "hextra"
 
 # The brand pack comes from a Hugo module, vendored under _vendor/ so that
 # the build server needs neither Go, the network nor access to the pack's
-# repository. vps-site-brands holds the fonts, the status colours and the
+# repository. Label holds the fonts, the status colours and the
 # kit's packs; an organisation's own pack comes from its own module, which
 # `make access` imports below when site.yaml's `brand` names it. Renovate
 # updates go.mod; then run `make brands` to refresh _vendor/.
@@ -47,9 +47,9 @@ theme = "hextra"
   [[module.imports]]
     path = "hextra"
   [[module.imports]]
-    path = "github.com/uppertoe/vps-site-brands"
+    path = "github.com/backbar-dev/label"
   # >>> the brand pack's module, written from site.yaml by `make access`
-  # The pack comes from github.com/uppertoe/vps-site-brands, imported above.
+  # The pack comes from github.com/backbar-dev/label, imported above.
   # <<< end of the brand pack's module
 
 [frontmatter]
@@ -165,17 +165,8 @@ theme = "hextra"
 #  the footer and assets/js/club.js.
 # -----------------------------------------------------------------------------
 [params.club]
-  # The club's own burgee and wordmark have not been made yet (owner,
-  # 7 December 2026), so the header shows the club's name in text and leaves
-  # the pack's logo out.
-  textWordmark = true
-  # "Visit the club" is a plain link until the Front desk runs. It points to
-  # a page that says so.
-  visitURL = "/visit/"
-  # Observatory (Monitor), "How our systems run".
+  # Monitor, "How our systems run".
   observatoryURL = "https://monitor.backbar.run/"
-  # Observatory's cost page; Observatory's front page until that page exists.
-  costsURL = "https://monitor.backbar.run/"
   # The build journal's page for this site, with the site's edit history
   # (backbar-dev/build-journal, /apps/website/).
   journalURL = "https://journal.backbar.run/apps/website/"

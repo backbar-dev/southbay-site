@@ -66,9 +66,9 @@
   var NAMES_RESOURCE = { "booking.made": 1, "booking.cancelled": 1, "request.submitted": 1, "request.resolved": 1, "loan.made": 1 };
   var TAGGED = { "booking.made": 1, "booking.cancelled": 1, "request.submitted": 1, "request.resolved": 1, "loan.made": 1, "access.refused": 1 };
   var COUNTS = {
-    "visitors_this_week": "Visitors this week",
-    "bookings_today": "Bookings made today",
-    "visits_all_time": "Visits since the club opened"
+    "visitors_this_week": { label: "Visitors this week", scope: "current" },
+    "bookings_today": { label: "Bookings made today", scope: "current" },
+    "visits_all_time": { label: "Visits since the club opened", scope: "lifetime" }
   };
   var MAX_EVENTS = 8;
   // A feed cannot stretch its own lifetime beyond these, and a time more
@@ -206,13 +206,14 @@
     counts.textContent = "";
     (Array.isArray(data.counts) ? data.counts : []).forEach(function (c) {
       if (!c || !Object.prototype.hasOwnProperty.call(COUNTS, c.name)) return;
+      var count = COUNTS[c.name];
       var div = el("div");
-      div.appendChild(el("dt", "", COUNTS[c.name]));
+      div.appendChild(el("dt", "", count.label));
       var at = parseTime(c.sampled_at);
       var dd = el("dd");
-      if (typeof c.value === "number" && isFinite(c.value) && c.value >= 0 && at !== null) {
-        dd.appendChild(el("span", "sb-value", number(c.value)));
-        dd.appendChild(el("span", "sb-small", c.scope === "lifetime"
+      if (c.scope === count.scope && Number.isSafeInteger(c.value) && c.value >= 0 && at !== null) {
+        dd.appendChild(el("span", "sb-value", c.value === 0 ? "0" : number(c.value)));
+        dd.appendChild(el("span", "sb-small", count.scope === "lifetime"
           ? "Counted since the club opened, at " + clock(at) + "."
           : "Counted at " + clock(at) + "."));
       } else {
@@ -273,6 +274,53 @@
     list.appendChild(div);
   }
 
+  function windowLength(seconds) {
+    if (!Number.isSafeInteger(seconds) || seconds <= 0) return null;
+    var unit = "second";
+    if (seconds % 3600 === 0) {
+      seconds /= 3600;
+      unit = "hour";
+    } else if (seconds % 60 === 0) {
+      seconds /= 60;
+      unit = "minute";
+    }
+    return number(seconds) + " " + unit + (seconds === 1 ? "" : "s");
+  }
+
+  function windowEnd(t) {
+    var date = new Date(t);
+    var options = { year: "numeric", month: "long", day: "numeric", hour: "numeric",
+      minute: "2-digit", hour12: true, timeZone: ZONE, timeZoneName: "short" };
+    if (date.getUTCSeconds()) options.second = "2-digit";
+    return new Intl.DateTimeFormat("en-AU", options).format(date).replace(/\s+/g, " ");
+  }
+
+  function requestRate(list, metric) {
+    var label = "Average requests per second";
+    var rate = measured(metric);
+    if (rate === null || metric.unit !== "requests per second") {
+      figure(list, label, null);
+      return;
+    }
+
+    var length = windowLength(metric.window_seconds);
+    var end = parseTime(metric.measured_at);
+    var note;
+    if (length && end !== null) {
+      note = "Average over " + length + " ending " + windowEnd(end) + ".";
+    } else if (length) {
+      note = "Average over " + length + ". Monitor did not report when the window ended.";
+    } else if (end !== null) {
+      note = "The measurement window ended " + windowEnd(end) + ". Monitor did not report its length.";
+    } else {
+      note = "Monitor did not report the measurement window.";
+    }
+
+    // Preserve measured zero and keep a small positive rate distinct from it.
+    var value = rate > 0 && rate < 0.0001 ? "Less than 0.0001" : number(rate || 0, rate < 1 ? 4 : 1);
+    figure(list, label, value, note);
+  }
+
   function drawMonitor(section, ans) {
     if (!ans || ans.schema !== "backbar.monitor.api/1" || !ans.snapshot || !ans.snapshot.freshness) {
       return unavailable(section, "monitor");
@@ -300,14 +348,13 @@
       ? number(used, 1) + " GiB of " + number(size, 1) + " GiB" : null);
     var apps = measured(d.apps_running);
     figure(list, "Apps running", apps !== null ? number(apps) : null);
-    var rate = measured(d.request_rate);
-    figure(list, "Requests each second", rate !== null ? number(rate, 1) : null);
+    requestRate(list, d.request_rate);
     list.hidden = false;
 
     if (stale) {
-      setState(section, "stale", "Observatory last measured the server at " + clock(gen) + ", " + minutesAgo(gen) + ", so these figures may be out of date.", "clock");
+      setState(section, "stale", "Monitor recorded this snapshot at " + clock(gen) + ", " + minutesAgo(gen) + ", so these figures may be out of date.", "clock");
     } else {
-      setState(section, "current", "Observatory measured the server at " + clock(gen) + ".", "circle-check");
+      setState(section, "current", "Monitor recorded this snapshot at " + clock(gen) + ".", "circle-check");
     }
     if (isFixture(ans)) fixtureNotice(section);
   }
@@ -319,7 +366,7 @@
     var counts = section.querySelector(".sb-counts");
     if (counts) { counts.hidden = true; counts.textContent = ""; }
     setState(section, "unavailable", kind === "monitor"
-      ? "Observatory's figures cannot be read at the moment, so none are shown."
+      ? "Monitor's figures cannot be read at the moment, so none are shown."
       : "The noticeboard cannot be read at the moment, so nothing is shown.", "circle-alert");
   }
 
@@ -335,6 +382,15 @@
   }
 
   function start() {
+    var home = document.querySelector(".sb-home");
+    var header = document.querySelector(".hb-header");
+    if (home && header && "ResizeObserver" in window) {
+      var setHeaderHeight = function () {
+        home.style.setProperty("--sb-header-height", header.offsetHeight + "px");
+      };
+      setHeaderHeight();
+      new ResizeObserver(setHeaderHeight).observe(header);
+    }
     Array.prototype.forEach.call(document.querySelectorAll("[data-club-feed]"), load);
   }
 

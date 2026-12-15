@@ -1,0 +1,170 @@
+/* South Bay Sailing Club, a version 2 pack. Generated from brand.yaml by
+   go run github.com/backbar-dev/label/cmd/packgen; do not edit.
+   The contract check fails when the two disagree.
+
+   Pairs, WCAG ratio and APCA Lc (light / dark):
+   ink          on ground           15.51 Lc  99 / 14.75 Lc  92
+   ink          on surface          16.60 Lc 103 / 13.44 Lc  91
+   ink          on surface-2        14.33 Lc  93 / 11.88 Lc  89
+   muted        on ground            5.41 Lc  74 /  8.13 Lc  57
+   muted        on surface           5.79 Lc  79 /  7.40 Lc  56
+   muted        on surface-2         5.00 Lc  69 /  6.54 Lc  55
+   ink          on primary-tint     14.44 Lc  94 / 10.96 Lc  88
+   muted        on primary-tint      5.04 Lc  69 /  6.04 Lc  53
+   link         on surface           8.15 Lc  88 /  8.01 Lc  60
+   link         on ground            7.62 Lc  83 /  8.79 Lc  61
+   link         on primary-tint      7.09 Lc  78 /  6.53 Lc  57
+   on-primary   on primary           8.15 Lc  93 /  8.89 Lc  63
+   on-highlight on highlight         5.26 Lc  81 /  9.00 Lc  64
+   on-band      on band              8.15 Lc  93 / 12.08 Lc  89
+   on-footer    on footer           14.33 Lc  93 / 13.44 Lc  91
+   success-ink  on success-tint      9.27 Lc  86 /  9.83 Lc  79
+   warning-ink  on warning-tint      9.62 Lc  86 /  9.87 Lc  78
+   danger-ink   on danger-tint       9.86 Lc  86 /  9.80 Lc  77
+   danger-ink   on surface          11.33 Lc  96 / 11.25 Lc  79
+   on-danger    on danger            6.54 Lc  86 /  8.09 Lc  58
+   on-accent-1  on accent-1          6.41 Lc  87 /  9.20 Lc  65
+   on-accent-2  on accent-2          6.29 Lc  86 /  9.09 Lc  64
+   on-accent-3  on accent-3          6.57 Lc  87 /  8.94 Lc  63
+   ink          on highlight-tint   14.59 Lc  95 / 10.77 Lc  88
+   ink          on accent-1-tint    14.68 Lc  95 / 10.50 Lc  87
+   ink          on accent-2-tint    14.58 Lc  95 / 10.68 Lc  87
+   ink          on accent-3-tint    14.44 Lc  94 / 10.97 Lc  88
+   edge         on surface           3.52        /  3.40
+   edge         on ground            3.29        /  3.73
+   focus        on ground           15.51        / 14.75
+   focus        on surface          16.60        / 13.44
+   primary      on ground            7.62        /  8.79
+   danger       on surface           6.54        /  7.29
+   success      on surface           5.32        /  8.04
+   warning      on surface           4.44        /  7.54
+*/
+@import url("../fonts/fonts.css");
+
+:root {
+  --brand-font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --brand-font-heading: "Source Serif 4", var(--brand-font-body);
+  --brand-ground: #fcf6f3;
+  --brand-surface: #ffffff;
+  --brand-surface-2: #fbebe6;
+  --brand-ink: #2c1a14;
+  --brand-primary-tint: #feebe8;
+  --brand-highlight-tint: #fcefd6;
+  --brand-accent-1-tint: #d6f7fc;
+  --brand-accent-2-tint: #f5f1d7;
+  --brand-accent-3-tint: #ffe9f8;
+  --brand-muted: #766159;
+  --brand-rule: #e6d7d2;
+  --brand-edge: #9a847b;
+  --brand-primary: #793f35;
+  --brand-on-primary: #ffffff;
+  --brand-highlight: #876720;
+  --brand-on-highlight: #ffffff;
+  --brand-accent-1: #36666c;
+  --brand-on-accent-1: #ffffff;
+  --brand-accent-2: #66613c;
+  --brand-on-accent-2: #ffffff;
+  --brand-accent-3: #78516d;
+  --brand-on-accent-3: #ffffff;
+  --brand-primary-deep: #551f16;
+  --brand-link: #793f35;
+  --brand-success: #1f7a4d;
+  --brand-success-ink: #024a2a;
+  --brand-success-tint: #def8e7;
+  --brand-warning: #a86a00;
+  --brand-warning-ink: #563505;
+  --brand-warning-tint: #feedda;
+  --brand-danger: #b3261e;
+  --brand-danger-ink: #642720;
+  --brand-danger-tint: #feebe8;
+  --brand-on-danger: #ffffff;
+  --brand-band: #793f35;
+  --brand-on-band: #ffffff;
+  --brand-footer: #fbebe6;
+  --brand-on-footer: #2c1a14;
+  --brand-focus: #2c1a14;
+  --brand-focus-halo: #876720;
+  --brand-shadow: #2c1a14;
+  --brand-accent: #793f35;
+  --brand-accent-ink: #ffffff;
+  --brand-band-ink: #ffffff;
+  --brand-band-deep: #551f16;
+  --brand-footer-ink: #2c1a14;
+  --brand-accent-tint: #feebe8;
+  --brand-accent-tint-ink: #2c1a14;
+  --brand-line: linear-gradient(90deg, #793f35, #793f35);
+  --brand-motif: none;
+  --brand-hero-wash: none;
+  --brand-text-xs: 0.8125rem;
+  --brand-text-sm: 1rem;
+  --brand-text-body: 1.188rem;
+  --brand-text-lg: 1.375rem;
+  --brand-text-xl: 1.75rem;
+  --brand-heading-weight: 500;
+  --brand-heading-tracking: 0em;
+  --brand-radius-s: 2px;
+  --brand-radius-m: 2px;
+  --brand-radius-l: 2px;
+  --brand-border: 1px;
+  --brand-control-h: 52px;
+  --brand-row-pad: 16px;
+  --brand-dur-fast: 110ms;
+  --brand-dur-med: 150ms;
+  --brand-dur-slow: 240ms;
+  --brand-ease-std: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --brand-ease-enter: cubic-bezier(0, 0, 0.38, 0.9);
+  --brand-ease-exit: cubic-bezier(0.2, 0, 1, 0.9);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-brand-dark] {
+    --brand-ground: #191514;
+    --brand-surface: #221e1d;
+    --brand-surface-2: #2c2826;
+    --brand-ink: #ebe7e5;
+    --brand-primary-tint: #442722;
+    --brand-highlight-tint: #3b2e14;
+    --brand-accent-1-tint: #0e373b;
+    --brand-accent-2-tint: #353114;
+    --brand-accent-3-tint: #3f2738;
+    --brand-muted: #b4aca9;
+    --brand-rule: #3c3735;
+    --brand-edge: #77706d;
+    --brand-primary: #e8a497;
+    --brand-on-primary: #250e0a;
+    --brand-highlight: #d5b26e;
+    --brand-on-highlight: #1f1400;
+    --brand-accent-1: #90c2c8;
+    --brand-on-accent-1: #011a1d;
+    --brand-accent-2: #beb991;
+    --brand-on-accent-2: #1a1601;
+    --brand-accent-3: #d4a8c7;
+    --brand-on-accent-3: #210e1c;
+    --brand-primary-deep: #a6685c;
+    --brand-link: #e8a497;
+    --brand-success: #72c695;
+    --brand-success-ink: #b8e4c8;
+    --brand-success-tint: #133321;
+    --brand-warning: #e4a250;
+    --brand-warning-ink: #f2d1ad;
+    --brand-warning-tint: #3b260c;
+    --brand-danger: #f98f81;
+    --brand-danger-ink: #fdc9c1;
+    --brand-danger-tint: #41211d;
+    --brand-on-danger: #250e0b;
+    --brand-band: #3a211d;
+    --brand-on-band: #ebe7e5;
+    --brand-footer: #221e1d;
+    --brand-on-footer: #ebe7e5;
+    --brand-focus: #ebe7e5;
+    --brand-focus-halo: #d5b26e;
+    --brand-shadow: #040303;
+    --brand-accent: #e8a497;
+    --brand-accent-ink: #250e0a;
+    --brand-band-ink: #ebe7e5;
+    --brand-band-deep: #3a211d;
+    --brand-footer-ink: #ebe7e5;
+    --brand-accent-tint: #442722;
+    --brand-accent-tint-ink: #ebe7e5;
+  }
+}

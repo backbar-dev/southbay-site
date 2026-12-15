@@ -20,19 +20,89 @@
 .sb-home a:focus-visible, .sb-footer a:focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 2px; border-radius: 2px; }
 .sb-small { display: block; font-size: var(--text-sm); color: var(--brand-muted); line-height: 1.45; }
 
-/* The opening: the club's name at display size, a sentence, two links. */
-.sb-hero { padding: var(--space-8) 0 var(--space-7); border-bottom: 1px solid var(--brand-rule); }
-.sb-hero h1 { font-family: var(--brand-font-heading); font-size: var(--text-display, clamp(2.5rem, 6vw, 4.25rem));
-  line-height: 1.05; margin: 0 0 var(--space-4); max-width: 14ch; letter-spacing: var(--brand-heading-tracking); }
-.sb-lede { font-size: var(--text-lg); line-height: 1.5; margin: 0 0 var(--space-5); }
-.sb-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
-.sb-home .sb-button { display: inline-flex; align-items: center; min-height: max(44px, var(--brand-control-h)); box-sizing: border-box;
-  padding: 0.7em 1.15em; line-height: 1.25; border: var(--brand-border, 1px) solid var(--brand-edge); border-radius: var(--brand-radius-s);
-  background: var(--brand-surface); color: var(--brand-ink); text-decoration: none; font-weight: 600; }
-.sb-home .sb-button--primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--brand-on-primary); }
-.sb-home .sb-button:hover { text-decoration: underline; }
+/* Native section links put focus on the destination heading, including
+   without scripts. Allow room for the sticky header when text is enlarged. */
+.sb-home h2[id], .sb-index {
+  scroll-margin-block-start: max(0px, calc(var(--sb-header-height, 7rem) - var(--hb-header-h)));
+}
+.sb-index { background: var(--brand-surface); border-bottom: 1px solid var(--brand-rule); }
+.sb-index .sb-wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); }
+.sb-index p { margin: 0; color: var(--brand-muted); font-size: var(--text-sm); }
+.sb-index ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); list-style: none; margin: 0; padding: 0; }
+.sb-index li { max-inline-size: 100%; }
+.sb-index a, .sb-return a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.sb-index:focus-visible { outline-offset: -4px; }
+.sb-return { margin-block: var(--space-5) 0; }
+@media (max-width: 900px) {
+  .hb .hb-header-inner {
+    column-gap: min(var(--space-5), 4vw);
+    padding-inline: min(var(--space-4), 5vw);
+  }
+  .hb:has(.sb-home) .hb-menu-button { padding-inline: min(var(--space-4), 4vw); }
+}
+@media print { .sb-index, .sb-return { display: none; } }
 
-/* The season beside the noticeboard on a wide screen. */
+/* Sailcloth daylight, using the faces bundled with Label. */
+:root[data-brand="sailcloth"] {
+  --brand-ground: #fafbfb;
+  --brand-surface-2: #f1f5f7;
+  --brand-ink: #17283b;
+  --brand-muted: #506175;
+  --brand-rule: #d8e0e5;
+  --brand-link: #1b3a6b;
+  --sb-serif: "Source Serif 4", Georgia, serif;
+  --sb-sans: Figtree, sans-serif;
+  --sb-signal: #a2391d;
+}
+.hb .hb-header { background: var(--brand-ground); color: var(--brand-ink); box-shadow: none; }
+.hb .hb-header::after, .hb:has(.sb-home) .hb-line, .hb:has(.sb-home) .hb-header-search { display: none; }
+.hb .hb-header-inner, .sb-regatta {
+  box-sizing: border-box; width: 90%; max-width: 72rem; margin: auto;
+}
+.hb .hb-header-inner { padding: 19px 0; border-bottom: 1px solid var(--brand-rule); }
+.hb .hb-home {
+  color: var(--brand-ink) !important; font: 700 21px/1.15 var(--sb-serif); letter-spacing: -.03em;
+}
+.sb-race-links { display: flex; gap: 12px; font: 600 15px var(--sb-sans); }
+.sb-race-links a { color: inherit; text-decoration: none; }
+.sb-race-links a:hover { text-decoration: underline; }
+.hb:has(.sb-home) .hb-menu-button { display: block; color: var(--brand-ink); border: 1px solid var(--brand-edge); background: transparent; }
+.sb-regatta { font: 16px/1.42 var(--sb-sans); padding-bottom: 18px; }
+.sb-invitation { display: grid; grid-template-columns: 47% 53%; align-items: center; padding: 3% 0 2%; }
+.sb-date-flag { color: var(--sb-signal); letter-spacing: 1.7px; text-transform: uppercase; }
+[data-brand] .sb-invitation h1 { font: 590 clamp(42px,5.55vw,73px)/1 var(--sb-serif); letter-spacing: -.059em; margin: 20px 0; }
+.sb-invitation em { color: var(--sb-signal); }
+.sb-invitation p { max-width: 36ch; font-size: 19px; margin: 0 12px 26px 0; }
+.sb-home .sb-handout { display: inline-flex; align-items: center; gap: 25px; padding: 12px 20px; border-radius: 4px; background: var(--brand-link); color: white; text-decoration: none; font-weight: 650; }
+.sb-handout span { font-size: 20px; }
+.sb-home .sb-handout:hover { text-decoration: underline; }
+.sb-invitation figure { margin: 0; }
+.sb-invitation img { width: 100%; height: auto; display: block; border-radius: 50% 50% 1px 1px / 41% 41% 1px 1px; }
+.sb-invitation figcaption { text-align: right; font: 13px var(--sb-serif); margin-top: 6px; }
+.sb-schedule { display: grid; grid-template-columns: 1fr 1fr 1.2fr; border-block: 1px solid var(--brand-rule); padding: 22px 0; }
+.sb-schedule section + section { padding-left: 10%; border-left: 1px solid var(--brand-rule); }
+[data-brand] .sb-schedule h2 { font: 640 34px var(--sb-serif); letter-spacing: -1px; margin: 4px 0; }
+.sb-schedule small { font: 500 16px var(--sb-sans); letter-spacing: 0; }
+.sb-regatta summary { cursor: pointer; font-weight: 700; padding: 15px 0; }
+@media (max-width: 900px) {
+  .sb-schedule section + section { padding-left: 6%; }
+  [data-brand] .sb-schedule h2 { font-size: 28px; }
+}
+@media (max-width: 680px) {
+  .sb-race-links { display: none; }
+  .hb .hb-header-inner { padding: 12px 0; }
+  .hb .hb-home { font-size: 19px; gap: 8px; }
+  .sb-invitation, .sb-schedule { display: block; }
+  .sb-invitation { padding: 24px 0 8px; }
+  [data-brand] .sb-invitation h1 { font-size: clamp(39px,11vw,58px); margin: 10px 0; }
+  .sb-invitation p { font-size: 17px; margin-bottom: 16px; }
+  .sb-date-flag { font-size: 13px; }
+  .sb-invitation figure { margin-top: 22px; }
+  .sb-schedule { padding: 0; }
+  .sb-schedule section, .sb-schedule section + section { padding: 14px 0; border: none; }
+  .sb-schedule section + section { border-top: 1px solid var(--brand-rule); }
+}
+
 .sb-columns { display: grid; gap: var(--space-7); padding-top: var(--space-7); }
 @media (min-width: 60rem) { .sb-columns { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .sb-fleet, .sb-news, .sb-members, .sb-strip { padding-top: var(--space-7); }
@@ -57,11 +127,30 @@
 /* The noticeboard is the one layer on the page: a list that changes. */
 .sb-board { align-self: start; background: var(--brand-surface); border: var(--brand-border, 1px) solid var(--brand-rule);
   border-radius: var(--brand-radius-l); padding: var(--space-5); }
+.sb-board > .sb-counts, .sb-board > .sb-events { margin: var(--space-4) 0 0; }
 .sb-board .sb-events li:last-child { border-bottom: 0; }
+
+/* Reader pages use the page ground as a continuous surface, with ruled
+   headings and navigation. The existing section menu and contents stay. */
+.hb-main.sb-reader { background: transparent; border: 0; border-radius: 0; }
+.sb-reader .hb-page-head {
+  padding: var(--space-2) 0 var(--space-4);
+  border-top: 0;
+  border-bottom: 1px solid var(--brand-rule);
+}
+.sb-reader .hb-page-head h1 {
+  font-size: clamp(2rem, 1.55rem + 2.2vw, 3.1rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.sb-reader .content { --measure: 64ch; }
+.sb-reader .hb-pager a { background: none; border: 0; border-top: 1px solid var(--brand-edge); border-radius: 0; }
 
 /* Counts and figures: a value set large beside its label. */
 .sb-counts, .sb-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: var(--space-4) var(--space-5);
   margin: 0 0 var(--space-4); }
+.sb-figures { grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); overflow-wrap: anywhere; }
 .sb-counts[hidden], .sb-figures[hidden], .sb-events[hidden] { display: none; }
 .sb-counts dt, .sb-figures dt { font-size: var(--text-sm); color: var(--brand-muted); margin: 0; }
 .sb-counts dd, .sb-figures dd { margin: 0; }
@@ -70,8 +159,10 @@
 
 /* The state line: a symbol and a sentence. The edge strip marks a feed that
    is out of date or cannot be read, and nothing else. */
-.sb-state { margin: 0 0 var(--space-4); }
-.sb-state-text { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; padding: var(--space-2) 0; }
+.sb-board > .sb-small, .sb-strip > .sb-small { margin: 0; }
+.sb-state { margin: 1.2rem 0 0; }
+.sb-strip > .sb-figures { margin: var(--space-4) 0 0; }
+.sb-state-text { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; }
 .sb-state-text[data-state="loading"] { color: var(--brand-muted); }
 .sb-state-text[data-state="stale"], .sb-state-text[data-state="unavailable"] {
   position: relative; padding: var(--space-3) var(--space-3) var(--space-3) calc(5px + var(--space-3));
@@ -107,3 +198,137 @@
 .sb-footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
 .sb-footer-links a { display: inline-block; padding-block: var(--space-2); }
 .sb-fiction { font-size: var(--text-sm); }
+
+/* Let the wordmark and reader content reflow when larger text leaves less room. */
+.hb-header .hb-home { min-inline-size: 0; overflow-wrap: anywhere; }
+.hb-header .hb-menu-button { flex-shrink: 0; }
+.hb-main .hb-page-head .hb-chip { white-space: normal; }
+.hb-main .content, .hb-page-head h1, .hb-card, .sb-row-main { overflow-wrap: anywhere; }
+.hb-main .hb-cards { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
+.sb-reader .hb-facts dl { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+.sb-reader .hb-fact { grid-template-columns: 44px minmax(0, 1fr); }
+
+/* Section links stay in place as the current section changes. */
+.hb-section-link[aria-current="page"] { margin-left: 0; box-shadow: none; }
+.hb-section-current .hb-section-title,
+html[data-section]:not([data-section=""]) .hb-section-link:is(:hover, :focus-visible) .hb-section-title {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+html[data-section]:not([data-section=""]) {
+  --sb-section-scroll-offset: max(calc(var(--hb-header-h) + 24px), calc(var(--sb-section-header-height, 0px) + 12px));
+  scroll-padding-top: var(--sb-section-scroll-offset);
+}
+html[data-section]:not([data-section=""]) .hb-side {
+  top: var(--sb-section-scroll-offset);
+  max-height: calc(100vh - var(--sb-section-scroll-offset) - 24px);
+}
+
+/* Keep the native outline in the article, and align fragments with its
+   headings even where the text wraps onto several lines. */
+.sb-reader .content :is(h2, h3) > span[id] { inset-block-start: 0; margin-top: 0; }
+.sb-reader .hb-toc-phone a { text-decoration: underline; text-underline-offset: .18em; }
+@media screen {
+  .sb-reader .hb-toc-phone { display: block; }
+}
+@media (max-width: 900px) {
+  html[data-section]:not([data-section=""]) .hb-header-inner {
+    column-gap: min(var(--space-5), 4vw);
+    padding-inline: min(var(--space-4), 5vw);
+  }
+  html[data-section]:not([data-section=""]) .hb-menu-button { padding-inline: min(var(--space-4), 4vw); }
+  html[data-section]:not([data-section=""]) .hb-menu-head { flex-wrap: wrap; gap: var(--space-2); }
+  html[data-section]:not([data-section=""]) .hb-menu > * { flex-shrink: 0; }
+}
+@media (scripting: none) {
+  html[data-section]:not([data-section=""]) .hb-header { position: static; }
+}
+
+.sb-not-found {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+  padding: var(--space-5);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.sb-not-found h1 {
+  margin: 0;
+  font-size: var(--text-display);
+  line-height: 1.1;
+}
+.sb-not-found p {
+  margin: var(--space-3) 0 0;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--brand-rule);
+}
+
+/* On the joining page, pair each membership with its fee and let the
+   eligibility text use the full line. Keep the season above the prices. */
+@media screen and (max-width: 40rem) {
+  html[data-section="joining"]:not([data-kind]) .content table {
+    display: block;
+    width: 100%;
+  }
+  html[data-section="joining"]:not([data-kind]) .content :is(thead, tbody) { display: block; }
+  html[data-section="joining"]:not([data-kind]) .content tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-3);
+  }
+  html[data-section="joining"]:not([data-kind]) .content :is(th, td) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  html[data-section="joining"]:not([data-kind]) .content th:not(:last-child) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  html[data-section="joining"]:not([data-kind]) .content :is(th:last-child, td:nth-child(2)) {
+    grid-column: 1 / -1;
+  }
+  html[data-section="joining"]:not([data-kind]) .content td:not(:nth-child(2)) {
+    grid-row: 1;
+    font-weight: 700;
+  }
+}
+
+/* Stack course, fleet and room details on phones. Keep the column headings available
+   to screen readers and repeat the labels beside their values. */
+@media screen and (max-width: 40rem) {
+  .sb-reader :is(.sb-courses, .sb-boats, .sb-rooms) :is(table, tbody) { display: block; width: 100%; }
+  .sb-reader :is(.sb-courses, .sb-boats, .sb-rooms) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sb-reader :is(.sb-courses, .sb-boats, .sb-rooms) tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-3);
+  }
+  .sb-reader :is(.sb-courses, .sb-boats, .sb-rooms) td { padding: 0; border: 0; background: transparent; }
+  .sb-reader :is(.sb-courses, .sb-boats, .sb-rooms) td:first-child { font-weight: 700; }
+  .sb-reader .sb-courses td:first-child { grid-column: 1 / -1; }
+  .sb-reader .sb-courses td:nth-child(3) { font-weight: 700; }
+  .sb-reader .sb-courses td:nth-child(3)::before { content: "Places " / ""; font-weight: 400; }
+  .sb-reader :is(.sb-courses, .sb-boats, .sb-rooms) td:last-child { grid-column: 1 / -1; }
+  .sb-reader .sb-courses td:last-child::before { content: "Before you enrol · " / ""; color: var(--brand-muted); }
+  .sb-reader .sb-boats td:nth-child(2) { grid-column: 2; grid-row: 1; font-weight: 700; }
+  .sb-reader .sb-boats td:nth-child(2)::before { content: "× " / ""; }
+  .sb-reader .sb-boats td:nth-child(3) { grid-column: 1 / -1; }
+  .sb-reader .sb-boats td:last-child::before { content: "Who sails them · " / ""; color: var(--brand-muted); }
+  .sb-reader .sb-rooms td:nth-child(2) { font-weight: 700; }
+  .sb-reader .sb-rooms tr:not(:last-child) td:nth-child(2)::before { content: "Seats " / ""; font-weight: 400; }
+  .sb-reader .sb-rooms tr:last-child td:nth-child(2) { grid-column: 1 / -1; font-weight: 400; }
+}

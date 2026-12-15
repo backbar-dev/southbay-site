@@ -5,7 +5,7 @@ weight: 4
 ---
 
 Anyone may join the club, whether they sail already or have never been on the
-water. Most new members start on a Learn to Sail course, and many of them
+water. Most new members start on a [Learn to Sail course](/joining/learn-to-sail/), and many of them
 bring their families.
 
 ## Kinds of membership
