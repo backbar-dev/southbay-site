@@ -1,5 +1,5 @@
 [tools]
-hugo-extended = "0.168.0"
+hugo-extended = "0.172.2"
 python = "3.13.18"
 
 [env]
