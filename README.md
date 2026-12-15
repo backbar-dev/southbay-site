@@ -1,5 +1,7 @@
 # South Bay Sailing Club
 
+Read the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for the shared workflow. With [Induction](https://github.com/backbar-dev/cli) installed, run `backbar guide site` and `backbar guide engineering`.
+
 This site is built from
 [Block](https://github.com/backbar-dev/block)
 and served by the department's server. `site.yaml` records its address and

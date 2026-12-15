@@ -1,9 +1,8 @@
 # Rules for working on this site
 
-This site is built by the department's server and served beside other
-sites and apps, some of which hold staff and patient information. A few
-rules are not negotiable. CI enforces each of them; this file explains them
-so that your changes pass the first time.
+Use the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for shared practices. Run `backbar guide site` when available. Follow this site's checks and release rules.
+
+This site shares a server with other sites and apps. CI enforces the rules below.
 
 Read `docs/COPY.md` before writing anything a person will read, and
 `docs/CONTENT.md` before adding pages or images.
