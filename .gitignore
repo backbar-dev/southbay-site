@@ -19,3 +19,7 @@ Thumbs.db
 
 # Python caches from scripts/site.py
 __pycache__/
+
+# Local development tools
+/.venv/
+/doctor.json
