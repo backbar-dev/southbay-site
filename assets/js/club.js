@@ -14,9 +14,7 @@
      its name is in the fixed vocabulary below, its tag is three capital
      letters or digits and its resource is one of the club's own words; every
      sentence is the site's own, and is written with textContent.
-   - Fixture data is never shown as live. A feed that says "fixture": true is
-     refused everywhere except a preview on this computer (localhost), where
-     it is shown under a notice that says it is fixture data.
+   - Feeds marked as fixtures are refused on every host.
 
    Every visible string is listed in STRINGS.md for the owner's approval. */
 (function () {
@@ -142,15 +140,6 @@
     section.setAttribute("data-state", state);
   }
 
-  function fixtureNotice(section) {
-    var box = section.querySelector(".sb-state");
-    var p = el("p", "sb-fixture", section.getAttribute("data-club-feed") === "monitor"
-      ? "These are fixture figures written for a preview. They are not measurements of the club's server."
-      : "These entries are fixture data written for a preview. No visitor did these things.");
-    box.insertBefore(p, box.firstChild);
-    section.setAttribute("data-fixture", "true");
-  }
-
   function fetchJSON(url) {
     var ctl = "AbortController" in window ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, TIMEOUT_MS) : null;
@@ -166,14 +155,6 @@
   function isFixture(data) {
     return !!data && typeof data === "object" && Object.prototype.hasOwnProperty.call(data, "fixture") &&
       data.fixture !== false && data.fixture !== null;
-  }
-
-  // A feed marked as a fixture is shown only on this computer's own preview
-  // (localhost), and refused everywhere else, so a fixture can never be
-  // shown as live on a deployed page.
-  function fixtureAllowed(data) {
-    if (!isFixture(data)) return true;
-    return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   }
 
   // ---- The noticeboard ---------------------------------------------------
@@ -249,7 +230,6 @@
     } else {
       setState(section, "current", "The noticeboard was updated at " + clock(gen) + ".", "circle-check");
     }
-    if (isFixture(data)) fixtureNotice(section);
   }
 
   // ---- The server's figures (Monitor's summary) --------------------------
@@ -356,7 +336,6 @@
     } else {
       setState(section, "current", "Monitor recorded this snapshot at " + clock(gen) + ".", "circle-check");
     }
-    if (isFixture(ans)) fixtureNotice(section);
   }
 
   function unavailable(section, kind) {
@@ -376,7 +355,7 @@
     if (!src) return;
     setState(section, "loading", kind === "monitor" ? "Loading the server's figures." : "Loading the noticeboard.", "hourglass");
     fetchJSON(src).then(function (data) {
-      if (!fixtureAllowed(data)) return unavailable(section, kind);
+      if (isFixture(data)) return unavailable(section, kind);
       if (kind === "monitor") drawMonitor(section, data); else drawNoticeboard(section, data);
     }).catch(function () { unavailable(section, kind); });
   }
