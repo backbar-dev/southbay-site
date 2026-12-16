@@ -1,0 +1,29 @@
+/* Keep long labels and enlarged text within the available column. */
+.hb { overflow-wrap: anywhere; }
+.hb-chip { white-space: normal; max-width: 100%; box-sizing: border-box; }
+.hb-facts dl { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+.hb-fact { grid-template-columns: 44px minmax(0, 1fr); }
+.hb-cards, .hb-section-cards { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
+
+/* Let the access and saved labels take as many lines as they need.
+   The link still covers the whole card. */
+.hb-section-card {
+  display: flex; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--brand-rule); border-radius: var(--hb-radius);
+  background: var(--brand-surface); transition: border-color var(--hb-motion) ease;
+}
+.hb-section-card:hover { border-color: var(--brand-ink); }
+.hb-section-cards .hb-section-card > a { flex: 1; height: auto; padding: 0; border: none; background: none; }
+.hb-section-card > a::after { content: ""; position: absolute; inset: 0; }
+.hb-section-card :is(.hb-chip, .hb-saved) { position: static; align-self: flex-start; }
+
+@media screen and (max-width: 900px) {
+  .hb-header-inner { container-type: inline-size; gap: var(--space-2); }
+  @container (width < 17rem) {
+    .hb-home img { display: none; }
+    .hb-home { font-size: var(--text-body); }
+    .hb-menu-button { padding-inline: var(--space-2); }
+  }
+  .hb-menu-button, .hb-menu-close { flex-shrink: 0; }
+}

@@ -43,7 +43,7 @@
 [data-brand-contract="2"] .hb-hero-rule { border-radius: 0; }
 /* A card is never shorter than four times its corner, the height the
    contract's layer cap assumes for a one-line card. */
-[data-brand-contract="2"] .hb-card a, [data-brand-contract="2"] .hb-section-card > a { min-height: calc(var(--radius-l) * 4); }
+[data-brand-contract="2"] .hb-card a, [data-brand-contract="2"] .hb-section-card { min-height: calc(var(--radius-l) * 4); }
 /* The page's actions are text, but each is a full target. */
 [data-brand-contract="2"] .hb-actions button, [data-brand-contract="2"] .hb-actions a { padding-block: var(--space-2); }
 
@@ -51,7 +51,7 @@
    are surfaces on the ground, edged in the pack's border. */
 [data-material="layers"] .hb-main, [data-material="glass"] .hb-main,
 [data-material="layers"] .hb-card a, [data-material="glass"] .hb-card a,
-[data-material="layers"] .hb-section-card > a, [data-material="glass"] .hb-section-card > a,
+[data-material="layers"] .hb-section-card, [data-material="glass"] .hb-section-card,
 [data-material="layers"] .hb-pager a, [data-material="glass"] .hb-pager a { border-width: var(--brand-border); }
 
 /* Paper and sheet: the page is the ground itself, and cards become ruled
@@ -60,7 +60,7 @@
   border: 0; border-radius: 0; background: none; padding-top: var(--space-2);
 }
 [data-material="paper"] .hb-card a, [data-material="sheet"] .hb-card a,
-[data-material="paper"] .hb-section-card > a, [data-material="sheet"] .hb-section-card > a,
+[data-material="paper"] .hb-section-card, [data-material="sheet"] .hb-section-card,
 [data-material="paper"] .hb-pager a, [data-material="sheet"] .hb-pager a {
   border: 0; border-top: var(--brand-border) solid var(--brand-rule); border-radius: 0;
   background: none; padding-left: 0; padding-right: 0;
