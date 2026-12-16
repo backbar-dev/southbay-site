@@ -26,7 +26,7 @@
 {{- $classCss := resources.FromString (print "css/brand-" $brand.name "-sections.css") $classes -}}
 {{- $parts := slice $packCss $classCss (resources.Get "brands/status/status.css") (resources.Get "css/handbook.css") -}}
 {{- /* A version 2 pack's type, scale, corners and material, after the layout so that they win. */ -}}
-{{- if $brand.v2 }}{{ $parts = $parts | append (resources.Get "css/brand-v2.css") }}{{ end -}}
+{{- if $brand.v2 }}{{ $parts = $parts | append (resources.Get "css/reflow.css") (resources.Get "css/brand-v2.css") }}{{ end -}}
 {{- /* South Bay: the club's own pages (home, noticeboard, live strip), last. */ -}}
 {{- with resources.Get "css/club.css" }}{{ $parts = $parts | append . }}{{ end -}}
 {{- $styles := $parts | resources.Concat "css/handbook.css" -}}
