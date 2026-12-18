@@ -12,6 +12,7 @@ set -euo pipefail
 
 dest="${1:?usage: install-tools.sh <directory>}"
 cd "$(dirname "$0")/.."
+make block
 hugo_version="$(tr -d '[:space:]' < .hugo-version)"
 
 case "$hugo_version" in

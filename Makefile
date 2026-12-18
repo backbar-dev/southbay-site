@@ -6,11 +6,15 @@ PYTHON ?= python3
 # A build for the checks, kept out of the repository. Hugo empties it first.
 CHECK_DIR ?= $(or $(TMPDIR),/tmp)/site-check-$(notdir $(CURDIR))
 
-.PHONY: doctor serve build access check snippet brands hugo-version
+.PHONY: block doctor serve build access check snippet brands hugo-version
 
 ## doctor: check local tools against the site pins.
 doctor:
 	@HUGO="$(HUGO)" PYTHON="$(PYTHON)" bash scripts/doctor.sh
+
+## block: fetch the pinned theme during setup. Builds stay offline.
+block:
+	git submodule update --init --checkout -- _block
 
 ## serve: preview the site at http://localhost:1313, rebuilt as you edit.
 serve: hugo-version
@@ -45,6 +49,9 @@ brands: access
 	  echo "make brands could not fetch $$mods. If the pack's repository is private, run gh auth setup-git so that Git can read it with your GitHub sign-in, then run make brands again." >&2; exit 1; }
 
 hugo-version:
+	@test -e _block/.git && test -f _block/themes/hextra/hugo.toml && \
+	  git diff --quiet --ignore-submodules=none -- _block || { \
+	  echo "Check the Block checkout with git submodule status. Run make block to install the pinned revision." >&2; exit 1; }
 	@want="$$(tr -d '[:space:]' < .hugo-version)"; \
 	pin="$$(sed -nE 's/^hugo-extended *= *"([0-9.]+)" *$$/\1/p' mise.toml)"; \
 	if [ "$$pin" != "$$want" ]; then echo "Set hugo-extended in mise.toml to the version in .hugo-version." >&2; exit 1; fi; \

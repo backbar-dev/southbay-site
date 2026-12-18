@@ -31,8 +31,9 @@ mise run setup
 mise exec -- make check
 ```
 
-Setup installs PyYAML in the local virtual environment and checks the
-tool versions. Run `mise exec -- make doctor` to repeat the checks offline.
+Setup fetches the pinned Block theme, installs PyYAML and checks the tools.
+After a change to the Block pin, run `make block` before working offline.
+Run `mise exec -- make doctor` to repeat the checks offline.
 If you manage the tools yourself, run `make doctor` to compare your
 versions with the project pins. The report goes to `doctor.json`.
 

@@ -1,13 +1,13 @@
 # Vendored files
 
-Every third-party file the site serves or builds with is copied into this
-repository, so the site never loads anything from another server and every
-build uses the same files. Renovate cannot update these; update each by hand
-as described below, then run `make check`.
+The site uses the copy of Hextra in the pinned Block submodule. Setup
+and CI run `make block`. A fresh clone with `--recurse-submodules` also
+includes it. The build and the browser use local files. Keep the exact
+Git revision on the server and leave remote submodule tracking off.
 
 | What | Version | Where | Source | Licence |
 |---|---|---|---|---|
-| Hextra (theme) | v0.13.0 | `themes/hextra/` | https://github.com/imfing/hextra/releases/tag/v0.13.0 (source tarball SHA-256 `b1ea7893a46f70b922d5c6a5c4daf164d6d1a7d0be162ea8de7e3fc996d91446`) | MIT, `themes/hextra/LICENSE` |
+| Hextra (theme) | v0.13.0 | `_block/themes/hextra/` | https://github.com/imfing/hextra/releases/tag/v0.13.0 (source tarball SHA-256 `b1ea7893a46f70b922d5c6a5c4daf164d6d1a7d0be162ea8de7e3fc996d91446`) | MIT, `_block/themes/hextra/LICENSE` |
 | FlexSearch (search) | 0.8.143 | `assets/js/flexsearch.bundle.min.js` | npm `flexsearch@0.8.143`, `dist/flexsearch.bundle.min.js` (SHA-256 `433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c`) | Apache-2.0, `assets/js/flexsearch.LICENSE` |
 | Decap CMS (content editor) | 3.14.1 | `static/admin/decap-cms.js` | npm `decap-cms@3.14.1`, `dist/decap-cms.js` (SHA-256 `cb3946aa8a5f6750aec9b537719123715c4e1cabe45dc6d50a47c2ce24f01f77`) | MIT, `static/admin/decap-cms.LICENSE`; bundled packages in `static/admin/decap-cms.js.LICENSE.txt` |
 
@@ -32,14 +32,10 @@ template's weekly self-test fails when the two differ.
 
 ## Updating a file
 
-- **Hextra:** download the release's source tarball, replace
-  `themes/hextra/` with its `assets`, `data`, `i18n`, `layouts`, `static`,
-  `hugo.toml`, `theme.toml`, `go.mod` and `LICENSE`, then compare each file
-  under `layouts/` with the theme's new copy of it. Then run
-  `testdata/run-cases.sh`. If `ok-protected-with-emergency` fails, the new
-  theme loads a root file missing from `SHARED_FILES` in `scripts/site.py`;
-  add its exact address there and send the server owner the new site block
-  from `make snippet`.
+- **Hextra:** update the theme in Block and run its template tests.
+  Check out the reviewed Block revision under `_block`, stage the gitlink
+  and check this site's layout overrides. Run `make check` before committing.
+  Keep the version, checksum and licence above in sync.
 - **FlexSearch or Decap:** download the package from the npm registry,
   check its integrity hash against the registry's, copy the file named
   above, and record the new version and SHA-256 here. For Decap, copy

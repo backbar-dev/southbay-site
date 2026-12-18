@@ -35,6 +35,7 @@ enableGitInfo = true
 defaultContentLanguage = "en"
 locale = "en-AU"
 
+themesDir = "_block/themes"
 theme = "hextra"
 
 # The brand pack comes from a Hugo module, vendored under _vendor/ so that
