@@ -1,0 +1,4 @@
+[submodule "_block"]
+	path = _block
+	url = https://github.com/backbar-dev/block.git
+	shallow = true

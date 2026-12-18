@@ -228,7 +228,7 @@ page, use the In short box:
   and image-zoom features fetch their scripts from a CDN, so they stay off.
 - Never add `resources.GetRemote`, `getJSON` or any other build-time
   download to a layout.
-- Never edit `themes/hextra/`. Override a theme file by copying it to the
+- Never edit `_block/themes/hextra/`. Override a theme file by copying it to the
   same path under `layouts/`, and say at the top of the copy what changed.
 - Images live beside the page that shows them, as a page bundle
   (`content/<section>/<page>/index.md` with the image in the same folder).
@@ -285,7 +285,7 @@ tell the author that the server owner needs to apply the change, and that
   `static/admin/config.yml`, and `data/site.json`. Run `make access`
   instead.
 - `_vendor/`, the brand pack modules, which change only with `make brands`.
-- `themes/hextra/`, `assets/js/flexsearch.bundle.min.js` and the vendored
+- `_block/`, `assets/js/flexsearch.bundle.min.js` and the vendored
   files in `static/admin/`, which change only with their `VENDOR.md` entry.
 - `.hugo-version`, which must match the server's Hugo.
 - `.github/workflows/`, unless the server owner asks.

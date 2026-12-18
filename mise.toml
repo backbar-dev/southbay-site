@@ -8,6 +8,7 @@ _.python.venv = { path = ".venv", create = true }
 [tasks.setup]
 description = "Install the site tools and check their versions"
 run = """
+make block
 .venv/bin/python3 -m pip --version >/dev/null 2>&1 || .venv/bin/python3 -m ensurepip
 .venv/bin/python3 -m pip --require-virtualenv install -r requirements.txt
 make doctor
