@@ -1,3 +1,7 @@
+/* Cross-page fades can intercept the next tap after Back.
+   Keep motion within the page so its links work as soon as they appear. */
+@view-transition { navigation: none; }
+
 /* Keep long labels and enlarged text within the available column. */
 .hb { overflow-wrap: anywhere; }
 .hb-chip { white-space: normal; max-width: 100%; box-sizing: border-box; }
