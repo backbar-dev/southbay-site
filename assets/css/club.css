@@ -67,40 +67,100 @@
 .sb-race-links a { color: inherit; text-decoration: none; }
 .sb-race-links a:hover { text-decoration: underline; }
 .hb:has(.sb-home) .hb-menu-button { display: block; color: var(--brand-ink); border: 1px solid var(--brand-edge); background: transparent; }
-.sb-regatta { font: 16px/1.42 var(--sb-sans); padding-bottom: 18px; }
-.sb-invitation { display: grid; grid-template-columns: 47% 53%; align-items: center; padding: 3% 0 2%; }
-.sb-date-flag { color: var(--sb-signal); letter-spacing: 1.7px; text-transform: uppercase; }
-[data-brand] .sb-invitation h1 { font: 590 clamp(42px,5.55vw,73px)/1 var(--sb-serif); letter-spacing: -.059em; margin: 20px 0; }
-.sb-invitation em { color: var(--sb-signal); }
-.sb-invitation p { max-width: 36ch; font-size: 19px; margin: 0 12px 26px 0; }
-.sb-home .sb-handout { display: inline-flex; align-items: center; gap: 25px; padding: 12px 20px; border-radius: 4px; background: var(--brand-link); color: white; text-decoration: none; font-weight: 650; }
-.sb-handout span { font-size: 20px; }
-.sb-home .sb-handout:hover { text-decoration: underline; }
-.sb-invitation figure { margin: 0; }
-.sb-invitation img { width: 100%; height: auto; display: block; border-radius: 50% 50% 1px 1px / 41% 41% 1px 1px; }
-.sb-invitation figcaption { text-align: right; font: 13px var(--sb-serif); margin-top: 6px; }
-.sb-schedule { display: grid; grid-template-columns: 1fr 1fr 1.2fr; border-block: 1px solid var(--brand-rule); padding: 22px 0; }
-.sb-schedule section + section { padding-left: 10%; border-left: 1px solid var(--brand-rule); }
-[data-brand] .sb-schedule h2 { font: 640 34px var(--sb-serif); letter-spacing: -1px; margin: 4px 0; }
-.sb-schedule small { font: 500 16px var(--sb-sans); letter-spacing: 0; }
-.sb-regatta summary { cursor: pointer; font-weight: 700; padding: 15px 0; }
-@media (max-width: 900px) {
-  .sb-schedule section + section { padding-left: 6%; }
-  [data-brand] .sb-schedule h2 { font-size: 28px; }
+.sb-regatta {
+  display: grid;
+  grid-template-areas: "invitation art" "schedule art" "visit visit";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: var(--space-5) clamp(var(--space-5), 5vw, var(--space-8));
+  padding-block: clamp(var(--space-5), 4vw, var(--space-8)) var(--space-5);
+  font: 1rem/1.45 var(--sb-sans);
 }
+.sb-invitation { grid-area: invitation; align-self: end; min-width: 0; }
+.sb-invitation .sb-date-flag {
+  color: var(--sb-signal);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+[data-brand] .sb-invitation h1 {
+  font: 590 clamp(2.45rem, 5.25vw, 4.55rem)/1 var(--sb-serif);
+  letter-spacing: -.055em;
+  margin: var(--space-3) 0;
+  overflow-wrap: anywhere;
+}
+.sb-invitation em { color: var(--sb-signal); }
+.sb-invitation p { max-width: 36ch; font-size: var(--text-lg); margin: 0 0 var(--space-4); }
+.sb-regatta-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sb-regatta-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--brand-link);
+  border-radius: var(--brand-radius-s);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.sb-home .sb-notice { background: var(--brand-link); color: white; text-decoration: none; }
+.sb-home .sb-notice:hover { text-decoration: underline; }
+.sb-home .sb-handout:hover { background: var(--brand-surface-2); }
+
+.sb-schedule {
+  grid-area: schedule;
+  align-self: start;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-block: 1px solid var(--brand-rule);
+  overflow-wrap: anywhere;
+}
+.sb-schedule > div { padding: var(--space-3) var(--space-2) var(--space-3) 0; }
+.sb-schedule > div + div { border-inline-start: 1px solid var(--brand-rule); padding-inline-start: var(--space-3); }
+.sb-schedule dt { font-weight: 650; }
+.sb-schedule dd { margin: 0; color: var(--brand-muted); font-size: var(--text-sm); }
+.sb-schedule strong {
+  display: block;
+  color: var(--brand-ink);
+  font: 640 clamp(1.6rem, 3vw, 2.15rem)/1.2 var(--sb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.sb-regatta-art { grid-area: art; align-self: center; margin: 0; }
+.sb-regatta-art img { width: 100%; height: auto; display: block; border-radius: 50% 50% 1px 1px / 41% 41% 1px 1px; }
+.sb-regatta-art figcaption { text-align: right; font: var(--text-xs) var(--sb-serif); margin-top: var(--space-2); }
+
+.sb-regatta-visit {
+  grid-area: visit;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  column-gap: clamp(var(--space-5), 5vw, var(--space-8));
+  border-block: 1px solid var(--brand-rule);
+}
+.sb-regatta-visit section { padding-block: var(--space-2) var(--space-4); }
+.sb-regatta-visit h2 { margin: 0; }
+.sb-regatta-visit h2 a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.sb-regatta-visit p { max-width: 40ch; margin: 0; }
+.sb-regatta-visit p + p { margin-top: var(--space-1); }
+
 @media (max-width: 680px) {
   .sb-race-links { display: none; }
   .hb .hb-header-inner { padding: 12px 0; }
   .hb .hb-home { font-size: 19px; gap: 8px; }
-  .sb-invitation, .sb-schedule { display: block; }
-  .sb-invitation { padding: 24px 0 8px; }
-  [data-brand] .sb-invitation h1 { font-size: clamp(39px,11vw,58px); margin: 10px 0; }
-  .sb-invitation p { font-size: 17px; margin-bottom: 16px; }
-  .sb-date-flag { font-size: 13px; }
-  .sb-invitation figure { margin-top: 22px; }
-  .sb-schedule { padding: 0; }
-  .sb-schedule section, .sb-schedule section + section { padding: 14px 0; border: none; }
-  .sb-schedule section + section { border-top: 1px solid var(--brand-rule); }
+  .sb-regatta { grid-template-areas: "invitation" "schedule" "art" "visit"; grid-template-columns: minmax(0, 1fr); }
+  [data-brand] .sb-invitation h1 { font-size: clamp(2.25rem, 10vw, 3.6rem); }
+  .sb-invitation p { font-size: var(--text-body); }
+  .sb-regatta-visit { grid-template-columns: minmax(0, 1fr); }
+  .sb-regatta-visit section + section { border-block-start: 1px solid var(--brand-rule); }
+}
+@media (min-width: 17.5rem) and (max-width: 23.75rem) {
+  .sb-schedule dt span { display: block; }
+}
+@media (max-width: 17.5rem) {
+  .sb-schedule { grid-template-columns: minmax(0, 1fr); }
+  .sb-schedule > div + div { border-inline-start: 0; border-block-start: 1px solid var(--brand-rule); padding-inline-start: 0; }
 }
 
 .sb-columns { display: grid; gap: var(--space-7); padding-top: var(--space-7); }

@@ -3,31 +3,46 @@
 {{- $members := site.GetPage "/handbook" -}}
 {{- $season := hugo.Data.club.season -}}
 {{- $fleet := hugo.Data.club.fleet -}}
+{{- $notice := site.GetPage "/racing/regatta-2027" -}}
+{{- $handout := $notice.Resources.Get "visitor-handout.txt" -}}
 {{- $art := resources.Get "club/sailcloth/community-daylight.svg" | fingerprint -}}
 <main id="content" class="sb-home">
   <article class="sb-regatta" aria-labelledby="regatta">
     <div class="sb-invitation">
-      <div>
-        <b class="sb-date-flag">23–24 January 2027</b>
-        <h1 id="regatta">Brannock Point<br><em>Regatta</em></h1>
-        <p>Join us for two days of racing and a Saturday evening barbecue at South Bay.</p>
-        <a class="sb-handout" href="{{ "racing/regatta-2027/visitor-handout.txt" | relURL }}" download>Visitor handout <span aria-hidden="true">↓</span></a>
+      <p class="sb-date-flag">23–24 January 2027</p>
+      <h1 id="regatta">Brannock Point<br><em>Regatta</em></h1>
+      <p>Join us for two days of racing and a Saturday evening barbecue at South Bay.</p>
+      <div class="sb-regatta-actions">
+        <a class="sb-notice" href="{{ $notice.RelPermalink }}">Read the notice of race <span aria-hidden="true">→</span></a>
+        <a class="sb-handout" href="{{ $handout.RelPermalink }}" download>Visitor handout <span aria-hidden="true">↓</span></a>
       </div>
-      <figure>
-        <img src="{{ $art.RelPermalink }}" width="600" height="400" alt="Three club members prepare a dinghy at the jetty.">
-        <figcaption>South Bay &nbsp;·&nbsp; Visiting crews welcome</figcaption>
-      </figure>
     </div>
-    <div class="sb-schedule">
-      <section><b>Saturday, 23 January</b><h2>11 am</h2>First start · Three races</section>
-      <section><b>Sunday, 24 January</b><h2>10.30 am</h2>First start · Three races</section>
-      <section><b>Entries close 15 January</b><h2>$45 <small>dinghy</small> &nbsp; $70 <small>keelboat</small></h2>Keelboats under 8 metres</section>
+    <dl class="sb-schedule">
+      <div>
+        <dt><time datetime="2027-01-23"><span>Saturday,</span> 23 January</time></dt>
+        <dd><strong><time datetime="11:00">11 am</time></strong>First start · Three races</dd>
+      </div>
+      <div>
+        <dt><time datetime="2027-01-24"><span>Sunday,</span> 24 January</time></dt>
+        <dd><strong><time datetime="10:30">10.30 am</time></strong>First start · Three races</dd>
+      </div>
+    </dl>
+    <figure class="sb-regatta-art">
+      <img src="{{ $art.RelPermalink }}" width="600" height="400" alt="Three club members prepare a dinghy at the jetty.">
+      <figcaption>South Bay &nbsp;·&nbsp; Visiting crews welcome</figcaption>
+    </figure>
+    <div class="sb-regatta-visit">
+      <section>
+        <h2><a href="{{ $notice.RelPermalink }}#entering">Entering <span aria-hidden="true">→</span></a></h2>
+        <p><strong>Entries close <time datetime="2027-01-15">15 January</time></strong></p>
+        <p><strong>$45</strong> dinghy &nbsp; <strong>$70</strong> keelboat</p>
+        <p class="sb-small">Keelboats under 8 metres</p>
+      </section>
+      <section>
+        <h2><a href="{{ $notice.RelPermalink }}#arriving">Arriving <span aria-hidden="true">→</span></a></h2>
+        <p>{{ $notice.Param "compoundArrival" }} The Race Officer assigns keelboat moorings.</p>
+      </section>
     </div>
-    <details>
-      <summary>Entry and arrival details</summary>
-      <p>Send the boat’s name, sail number and division to the racing office. Skippers need club membership and insurance. The compound opens to visitors on Friday 22 January. The Race Officer assigns keelboat moorings.</p>
-      <p><a href="{{ "racing/regatta-2027/" | relURL }}">Read the notice of race</a></p>
-    </details>
   </article>
   <nav id="sb-page-nav" class="sb-index" aria-labelledby="sb-index-label" tabindex="-1">
     <div class="sb-wrap">
