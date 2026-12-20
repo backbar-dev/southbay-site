@@ -2,6 +2,7 @@
 title: "The Brannock Point Regatta 2027"
 description: "The notice of race for visiting clubs, 23 and 24 January 2027."
 weight: 2
+compoundArrival: "Visiting boats may be left in the boat compound from Friday 22 January."
 ---
 
 The South Bay Sailing Club invites members of other clubs to the Brannock Point
@@ -31,6 +32,6 @@ for their boat.
 
 ## Arriving
 
-Visiting boats may be left in the boat compound from Friday 22 January.
+{{< param "compoundArrival" >}}
 Keelboats are given a mooring by the Race Officer, who asks each skipper for
 the boat's length and draft.
