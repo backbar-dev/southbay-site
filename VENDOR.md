@@ -1,13 +1,16 @@
 # Vendored files
 
-The site uses the copy of Hextra in the pinned Block submodule. Setup
-and CI run `make block`. A fresh clone with `--recurse-submodules` also
-includes it. The build and the browser use local files. Keep the exact
+The pinned Block submodule supplies Hextra and the brand helper used by
+`scripts/site.py`. Setup and CI run `make block`. A fresh clone with
+`--recurse-submodules` also includes Block. Run `make block` before
+running `scripts/site.py` commands directly in a checkout without the
+submodule. The build and the browser use local files. Keep the exact
 Git revision on the server and leave remote submodule tracking off.
 
 | What | Version | Where | Source | Licence |
 |---|---|---|---|---|
 | Hextra (theme) | v0.13.0 | `_block/themes/hextra/` | https://github.com/imfing/hextra/releases/tag/v0.13.0 (source tarball SHA-256 `b1ea7893a46f70b922d5c6a5c4daf164d6d1a7d0be162ea8de7e3fc996d91446`) | MIT, `_block/themes/hextra/LICENSE` |
+| Block brand helper | Pinned Block gitlink | `_block/scripts/block_brand.py` | [Block](https://github.com/backbar-dev/block) (SHA-256 `e4dff6a5c51d0e72fb4435d76654d1e082e963ae01196884e580e2eb55a30b5b`) | MIT, `_block/LICENSE` |
 | FlexSearch (search) | 0.8.143 | `assets/js/flexsearch.bundle.min.js` | npm `flexsearch@0.8.143`, `dist/flexsearch.bundle.min.js` (SHA-256 `433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c`) | Apache-2.0, `assets/js/flexsearch.LICENSE` |
 | Decap CMS (content editor) | 3.14.1 | `static/admin/decap-cms.js` | npm `decap-cms@3.14.1`, `dist/decap-cms.js` (SHA-256 `cb3946aa8a5f6750aec9b537719123715c4e1cabe45dc6d50a47c2ce24f01f77`) | MIT, `static/admin/decap-cms.LICENSE`; bundled packages in `static/admin/decap-cms.js.LICENSE.txt` |
 
