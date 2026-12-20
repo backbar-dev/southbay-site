@@ -33,13 +33,6 @@
 .sb-index a, .sb-return a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 .sb-index:focus-visible { outline-offset: -4px; }
 .sb-return { margin-block: var(--space-5) 0; }
-@media (max-width: 900px) {
-  .hb .hb-header-inner {
-    column-gap: min(var(--space-5), 4vw);
-    padding-inline: min(var(--space-4), 5vw);
-  }
-  .hb:has(.sb-home) .hb-menu-button { padding-inline: min(var(--space-4), 4vw); }
-}
 @media print { .sb-index, .sb-return { display: none; } }
 
 /* Sailcloth daylight, using the faces bundled with Label. */
@@ -66,7 +59,13 @@
 .sb-race-links { display: flex; gap: 12px; font: 600 15px var(--sb-sans); }
 .sb-race-links a { color: inherit; text-decoration: none; }
 .sb-race-links a:hover { text-decoration: underline; }
-.hb:has(.sb-home) .hb-menu-button { display: block; color: var(--brand-ink); border: 1px solid var(--brand-edge); background: transparent; }
+.hb:has(.sb-home) .hb-menu-button { display: block; }
+.hb-header .hb-menu-button { border-color: var(--brand-edge); }
+@media (max-width: 900px) {
+  .hb .hb-line { display: none; }
+  .hb .hb-header-inner { column-gap: min(var(--space-5), 4vw); }
+  .hb-header .hb-menu-button { padding-inline: min(var(--space-4), 4vw); }
+}
 .sb-regatta {
   display: grid;
   grid-template-areas: "invitation art" "schedule art" "visit visit";
@@ -148,7 +147,7 @@
 @media (max-width: 680px) {
   .sb-race-links { display: none; }
   .hb .hb-header-inner { padding: 12px 0; }
-  .hb .hb-home { font-size: 19px; gap: 8px; }
+  .hb .hb-home { font-size: 1.1875rem; gap: var(--space-2); }
   .sb-regatta { grid-template-areas: "invitation" "schedule" "art" "visit"; grid-template-columns: minmax(0, 1fr); }
   [data-brand] .sb-invitation h1 { font-size: clamp(2.25rem, 10vw, 3.6rem); }
   .sb-invitation p { font-size: var(--text-body); }
@@ -257,6 +256,7 @@
 
 /* Let the wordmark and reader content reflow when larger text leaves less room. */
 .hb-header .hb-home { min-inline-size: 0; overflow-wrap: anywhere; }
+.hb-header .hb-home > svg { flex: none; }
 .hb-header .hb-menu-button { flex-shrink: 0; }
 .hb-main .hb-page-head .hb-chip { white-space: normal; }
 .hb-main .content, .hb-page-head h1, .hb-card, .sb-row-main { overflow-wrap: anywhere; }
@@ -289,13 +289,7 @@ html[data-section]:not([data-section=""]) .hb-side {
   .sb-reader .hb-toc-phone { display: block; }
 }
 @media (max-width: 900px) {
-  html[data-section]:not([data-section=""]) .hb-header-inner {
-    column-gap: min(var(--space-5), 4vw);
-    padding-inline: min(var(--space-4), 5vw);
-  }
-  html[data-section]:not([data-section=""]) .hb-menu-button { padding-inline: min(var(--space-4), 4vw); }
-  html[data-section]:not([data-section=""]) .hb-menu-head { flex-wrap: wrap; gap: var(--space-2); }
-  html[data-section]:not([data-section=""]) .hb-menu > * { flex-shrink: 0; }
+  .hb-menu > * { flex-shrink: 0; }
 }
 @media (scripting: none) {
   html[data-section]:not([data-section=""]) .hb-header { position: static; }
