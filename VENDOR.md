@@ -25,13 +25,14 @@ checksum recorded in the script.
 
 | Tool | Version | Pinned in |
 |---|---|---|
-| Hugo, extended edition | the version in `.hugo-version` | `.hugo-version` and `scripts/install-tools.sh` |
+| Hugo | the version in `.hugo-version` | `.hugo-version` and `scripts/install-tools.sh` |
 | gitleaks | 8.30.1 | `scripts/install-tools.sh` |
 
-Hugo's version must match the Hugo that the server's orchestrator runs,
-which is the first line of `deploy/hugo-manifest.txt` in
-[hugo-orchestrate](https://github.com/uppertoe/hugo-orchestrate). The
-template's weekly self-test fails when the two differ.
+South Bay builds its pages with the Hugo version in `.hugo-version`.
+The demo server serves a copy of the finished pages. Updating Hugo here
+leaves that copy in place. If you build a copy on a server with
+[hugo-orchestrate](https://github.com/uppertoe/hugo-orchestrate), check that
+its `deploy/hugo-manifest.txt` includes this version before updating.
 
 ## Updating a file
 
@@ -43,9 +44,9 @@ template's weekly self-test fails when the two differ.
   check its integrity hash against the registry's, copy the file named
   above, and record the new version and SHA-256 here. For Decap, copy
   `dist/decap-cms.js.LICENSE.txt` too.
-- **Hugo:** change `.hugo-version` and the checksum in
-  `scripts/install-tools.sh` together, once the orchestrator runs the new
-  version.
+- Update `.hugo-version`, the Hugo pin in `mise.toml` and the checksum for the
+  standard Linux amd64 archive in `scripts/install-tools.sh` together. Run
+  `make check` and compare the pages with the previous build.
 
 ## Brand packs
 

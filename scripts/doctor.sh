@@ -50,11 +50,8 @@ for tool in git perl; do
   check "$tool" "$found" present "Install $tool with your system package manager."
 done
 setup="Run mise run setup, then use mise exec -- make doctor."
-check hugo_pins "$(pin hugo-extended)" "$(tr -d '[:space:]' < .hugo-version)" "Set hugo-extended in mise.toml to the version in .hugo-version."
-check hugo "$("${HUGO:-hugo}" version 2>/dev/null | version)" "$(pin hugo-extended)" "$setup"
-extended=
-if "${HUGO:-hugo}" version 2>/dev/null | grep -q extended; then extended=present; fi
-check hugo_extended "$extended" present "$setup"
+check hugo_pins "$(pin hugo)" "$(tr -d '[:space:]' < .hugo-version)" "Set Hugo in mise.toml to the version in .hugo-version."
+check hugo "$("${HUGO:-hugo}" version 2>/dev/null | version)" "$(pin hugo)" "$setup"
 python="${PYTHON:-python3}"
 check python "$("$python" -c 'import platform; print(platform.python_version())' 2>/dev/null | version)" "$(pin python)" "$setup"
 check pyyaml "$("$python" -c 'import yaml; print(yaml.__version__)' 2>/dev/null | version)" \

@@ -1,4 +1,4 @@
-# The site's everyday commands. Each needs Hugo (extended edition) at the
+# The site's everyday commands. Each needs Hugo at the
 # version in .hugo-version, and Python 3 with PyYAML for the checks.
 
 HUGO ?= hugo
@@ -20,7 +20,7 @@ block:
 serve: hugo-version
 	$(HUGO) server --environment production --disableFastRender
 
-## build: build the site into public/, as the server does.
+## build: build the production site into public/.
 build: hugo-version
 	$(HUGO) --environment production --destination public --cleanDestinationDir
 
@@ -53,12 +53,11 @@ hugo-version:
 	  git diff --quiet --ignore-submodules=none -- _block || { \
 	  echo "Check the Block checkout with git submodule status. Run make block to install the pinned revision." >&2; exit 1; }
 	@want="$$(tr -d '[:space:]' < .hugo-version)"; \
-	pin="$$(sed -nE 's/^hugo-extended *= *"([0-9.]+)" *$$/\1/p' mise.toml)"; \
-	if [ "$$pin" != "$$want" ]; then echo "Set hugo-extended in mise.toml to the version in .hugo-version." >&2; exit 1; fi; \
+	pin="$$(sed -nE 's/^hugo *= *"([0-9.]+)" *$$/\1/p' mise.toml)"; \
+	if [ "$$pin" != "$$want" ]; then echo "Set Hugo in mise.toml to the version in .hugo-version." >&2; exit 1; fi; \
 	have="$$($(HUGO) version 2>/dev/null | sed -n 's/^hugo v\([0-9.]*\).*/\1/p')"; \
-	hint="Run mise run setup and use mise exec -- make check. Alternatively, install the extended edition of Hugo $$want from https://github.com/gohugoio/hugo/releases/tag/v$$want (on a Mac, the hugo_extended_$${want}_darwin-universal download; Homebrew installs whichever version is newest), or run make with HUGO=/path/to/hugo."; \
+	hint="Run mise run setup and use mise exec -- make check. You can also install Hugo $$want from https://github.com/gohugoio/hugo/releases/tag/v$$want and run make with HUGO=/path/to/hugo."; \
 	if [ -z "$$have" ]; then echo "Hugo is not installed. $$hint" >&2; exit 1; fi; \
-	if ! $(HUGO) version | grep -q extended; then echo "Hugo $$have is installed without the extended edition, which the theme needs. $$hint" >&2; exit 1; fi; \
 	older="$$(printf '%s\n%s\n' "$$have" "$$want" | awk -F. '{ printf "%05d%05d%05d %s\n", $$1, $$2, $$3, $$0 }' | sort | head -n1 | cut -d' ' -f2)"; \
-	if [ "$$have" != "$$want" ] && [ "$$older" = "$$have" ]; then echo "Hugo $$have is older than $$want, which the server builds with, and an older Hugo fails on the theme with errors that look like template faults, so do not edit the layouts to fix them. $$hint" >&2; exit 1; fi; \
-	if [ "$$have" != "$$want" ]; then echo "Hugo $$have is installed, but the server builds with $$want. The preview may differ from the live site." >&2; fi
+	if [ "$$have" != "$$want" ] && [ "$$older" = "$$have" ]; then echo "Hugo $$have is older than the site requires. Install $$want before investigating theme errors. $$hint" >&2; exit 1; fi; \
+	if [ "$$have" != "$$want" ]; then echo "This preview uses Hugo $$have. The site is built with $$want and may look different." >&2; fi
