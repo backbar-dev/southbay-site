@@ -64,7 +64,7 @@ should be emergency, open to break-glass cards.
 
 ## Read-only public demonstration
 
-Use the pinned extended Hugo and run `make check` first. Run
+Use the pinned Hugo and run `make check` first. Run
 `python3 scripts/public_demo.py /path/to/new-output` to render only the public
 sections, the home page and the visit information. Use `--clock` with an
 ISO 8601 timestamp to reproduce the service worker. Only use output from a
