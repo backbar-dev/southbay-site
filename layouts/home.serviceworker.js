@@ -15,8 +15,14 @@
 'use strict';
 const BUILD = {{ now.Unix }};
 const SITE = {{ dict "access" $d.access "offline" $d.offline "days" $d.offline_days "sections" $sections | jsonify | safeJS }};
+{{ if site.Params.club.publicDemo -}}
+// Retire the old articles once. Keep saved tasks across routine rebuilds.
+const PAGES = 'hb-pages-club-tasks';
+const ASSETS = 'hb-assets-club-tasks';
+{{ else -}}
 const PAGES = 'hb-pages';
 const ASSETS = 'hb-assets';
+{{ end -}}
 const DAY = 24 * 60 * 60 * 1000;
 // Files every page loads, saved so that a saved page still shows properly.
 const ASSET_RE = /^\/(?:css|js|brands|images)\/|^\/[a-z]{2}\.search\.min\.|^\/favicon|^\/apple-touch-icon/;
@@ -37,6 +43,9 @@ function savable(path) {
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    {{ if site.Params.club.publicDemo -}}
+    await Promise.all([caches.delete('hb-pages'), caches.delete('hb-assets')]);
+    {{ end -}}
     if (!SITE.offline) {
       await caches.delete(PAGES);
       await caches.delete(ASSETS);
