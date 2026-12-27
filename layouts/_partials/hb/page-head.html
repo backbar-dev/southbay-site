@@ -5,11 +5,17 @@
   <a href="{{ site.Home.RelPermalink }}">Home</a>
   {{- if and .IsPage $sec.path }}{{ with $sec.landing }} <span aria-hidden="true">›</span> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
 </nav>
-<header class="hb-page-head {{ $sec.colour }}">
+{{- $race := .HasShortcode "regatta-days" }}
+<header class="hb-page-head {{ $sec.colour }}{{ if $race }} sb-notice-head{{ end }}">
+  {{- if $race }}
+  {{- $art := (.Resources.Get "under-sail.png").Resize "920x webp q85" }}
+  <img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="">
+  <p class="sb-date-flag">Notice of race</p>
+  {{- end }}
   {{ partial "hb/chip.html" (dict "access" $sec.access) }}
   <p class="hb-saved-note" hidden></p>
   <h1>{{ .Title }}</h1>
-  {{- with .Description }}<p class="hb-lede">{{ . }}</p>{{ end }}
+  {{- if not $race }}{{ with .Description }}<p class="hb-lede">{{ . }}</p>{{ end }}{{ end }}
   {{- if and .IsPage (not .Lastmod.IsZero) }}
   <p class="hb-updated">Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format (site.Params.dateFormat | default "2 January 2006") }}</time></p>
   {{- end }}

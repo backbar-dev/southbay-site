@@ -4,8 +4,7 @@ Visitor handout
 
 Racing
 
-Saturday 23 January 2027   First start at 11 am
-Sunday 24 January 2027     First start at 10.30 am
+@race-days@
 
 The regatta has three handicap races each day, with divisions for
 dinghies and keelboats under 8 metres. One race may be discarded once

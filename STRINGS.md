@@ -147,7 +147,12 @@ shown in lists, search results and the browser's tab. Pages under
 - The last home page link reads “Back to top”.
 
 - The Brannock Point Regatta 2027 download link reads “Visitor handout (TXT)”.
-- The handout wording is in `content/racing/regatta-2027/visitor-handout.txt`.
+- The handout wording is in `assets/club/visitor-handout.txt`. The notice, home page and handout read the first starts from `assets/club/race-days.json`.
+- The full download reads “Both days (TXT)” beside the print button.
+- Each section of the notice has a “Copy link” button named for the section.
+- The notice uses “Notice of race”, “Race days to print”, “First start”,
+  “Print or save as PDF” and “No race days selected.” A visitor without
+  scripts sees “Use your browser’s Print command to print or save a PDF.”
 
 ## Names used in the seed content
 

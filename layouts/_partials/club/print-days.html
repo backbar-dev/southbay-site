@@ -1,0 +1,21 @@
+{{- $handout := partialCached "club/visitor-handout.html" . .Path -}}
+<fieldset class="sb-race-days">
+  <legend>Race days to print</legend>
+  <div class="sb-race-day-choices">
+    {{- range partial "club/race-days.html" . }}
+    <label class="sb-race-day">
+      <input type="checkbox" name="race-day" value="{{ .date }}" checked>
+      <time class="sb-race-date" datetime="{{ .date }}">
+        <strong>{{ .weekday }}</strong> {{ .dayMonth }}
+      </time>
+      <span class="sb-race-start">First start <time datetime="{{ .firstStart }}">{{ .clock }}</time></span>
+    </label>
+    {{- end }}
+  </div>
+  <div class="sb-race-actions">
+    <button class="hb-print" type="button" hidden>Print or save as PDF</button>
+    <noscript>Use your browser’s Print command to print or save a PDF.</noscript>
+    <a href="{{ $handout.RelPermalink }}" download>Both days (TXT) <span aria-hidden="true">↓</span></a>
+  </div>
+  <p class="sb-race-empty">No race days selected.</p>
+</fieldset>

@@ -1,11 +1,13 @@
 ---
+build:
+  publishResources: false
 title: "Learn to Sail and other courses"
 description: "Courses for new sailors, for racing, and for the club's volunteers."
 weight: 1
 ---
 
 The club's instructors teach on Sunday mornings in school term, in the club's
-two-person dinghies on the sheltered reach inside the point. The club lends a
+two-person dinghies on [the sheltered reach inside the point](/about/clubhouse/). The club lends a
 buoyancy aid to every participant, and a rescue boat stays with each class.
 
 [Learn to Sail places for the first term of 2027](/news/learn-to-sail-2027/)
