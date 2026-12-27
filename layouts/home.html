@@ -22,7 +22,7 @@
       <a href="{{ . }}?q=trolley" rel="noreferrer">{{ partial "club/race-icon.html" 2 }}<span><small>Register</small> Find a trolley</span></a>
       {{- end }}
       {{- with $c.requestsURL }}
-      <a href="{{ . }}?hire=morning#clubroom" rel="noreferrer">{{ partial "club/race-icon.html" 3 }}<span><small>Requests</small> Clubroom enquiry</span></a>
+      <a id="hiring-the-clubroom" href="{{ . }}?hire=morning#clubroom" rel="noreferrer">{{ partial "club/race-icon.html" 3 }}<span><small>Requests</small> Clubroom enquiry</span></a>
       {{- end }}
       {{- if and (lt (len $tasks) 3) (eq (partial "hb/section.html" $desk).access "public") }}
       {{- with site.GetPage "/handbook/booking-club-boats" }}
