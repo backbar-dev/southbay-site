@@ -34,7 +34,7 @@
     },
     {
       "path": "handbook",
-      "access": "signed_in",
+      "access": "public",
       "offline": true,
       "colour": 4
     }

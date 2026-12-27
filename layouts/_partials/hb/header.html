@@ -26,3 +26,9 @@
   </div>
   {{ partial "hb/sections.html" (dict "page" .) }}
 </nav>
+{{ if eq .Section "handbook" }}<noscript>
+    <details class="hb-basic-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Sections">{{ partial "hb/sections.html" (dict "page" .) }}</nav>
+    </details>
+  </noscript>{{ end -}}

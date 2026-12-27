@@ -63,8 +63,8 @@ sections:
     access: public
     reason: Membership, fees and courses, written for people who are not yet members.
   - path: handbook
-    access: signed_in
-    reason: The members' handbook holds the club's safety rules, duty arrangements, local sailing guides and committee minutes, which only members who have signed in may read.
+    access: public
+    reason: Anyone can visit the Front desk and read the fictional club's handbook, including its sailing guides and committee minutes.
 
 # The pages a card's QR code can open, each with the label the gateway
 # shows. Each is in an emergency section, or in a protected section for a

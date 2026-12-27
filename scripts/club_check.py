@@ -6,7 +6,7 @@
 1. No fixture is published: no file under fixtures/, and no built file that
    carries a fixture's marker.
 2. The production feeds are the real ones: https addresses, never a fixture.
-3. The members' handbook stays out of every public index: no handbook page
+3. When restricted, the handbook stays out of every public index: no handbook page
    other than its landing page is named in the sitemap, a feed, the search
    index or any public page's links, and no handbook page's own sentences
    appear in any public file. Block's leak check covers this too; this
@@ -62,6 +62,36 @@ def check_regatta_links(out, regatta, handout, problems):
         fail(f"{regatta.parent}/index.xml: the regatta item does not link to {handout} from the feed URL", problems)
 
 
+def check_restricted_handbook(out, problems):
+    page_paths = set()
+    for idx in glob.glob(os.path.join(ROOT, "content", RESTRICTED, "*", "index.md")):
+        page_paths.add(f"/{RESTRICTED}/{os.path.basename(os.path.dirname(idx))}/")
+    sentences = set()
+    for idx in glob.glob(os.path.join(ROOT, "content", RESTRICTED, "**", "*.md"), recursive=True):
+        with open(idx, encoding="utf-8") as f:
+            body = f.read().split("---", 2)[-1]
+        for s in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", body)):
+            s = re.sub(r"[*_`#>|]", "", s).strip()
+            if len(s.split()) >= 9:
+                sentences.add(s)
+    for path in glob.glob(os.path.join(out, "**", "*"), recursive=True):
+        rel = os.path.relpath(path, out)
+        if not os.path.isfile(path) or rel.startswith(RESTRICTED + os.sep):
+            continue
+        if not rel.endswith((".html", ".xml", ".json", ".js", ".txt", ".webmanifest")):
+            continue
+        with open(path, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
+        for p in page_paths:
+            if p in text:
+                fail(f"{rel} names the members-only page {p}", problems)
+        for s in sentences:
+            if s in plain:
+                fail(f"{rel} repeats a sentence from the members' handbook: {s[:60]}...", problems)
+                break
+
+
 def main(argv):
     out = argv[0]
     problems: list[str] = []
@@ -99,34 +129,13 @@ def main(argv):
                 if not src.startswith("https://") or "fixture" in src:
                     fail(f"index.html reads a feed from {src!r}, which is not an https address of a real feed", problems)
 
-    # 3. The handbook stays out of public indexes and public pages.
-    page_paths = set()
-    for idx in glob.glob(os.path.join(ROOT, "content", RESTRICTED, "*", "index.md")):
-        page_paths.add(f"/{RESTRICTED}/{os.path.basename(os.path.dirname(idx))}/")
-    sentences = set()
-    for idx in glob.glob(os.path.join(ROOT, "content", RESTRICTED, "**", "*.md"), recursive=True):
-        with open(idx, encoding="utf-8") as f:
-            body = f.read().split("---", 2)[-1]
-        for s in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", body)):
-            s = re.sub(r"[*_`#>|]", "", s).strip()
-            if len(s.split()) >= 9:
-                sentences.add(s)
-    for path in glob.glob(os.path.join(out, "**", "*"), recursive=True):
-        rel = os.path.relpath(path, out)
-        if not os.path.isfile(path) or rel.startswith(RESTRICTED + os.sep):
-            continue
-        if not rel.endswith((".html", ".xml", ".json", ".js", ".txt", ".webmanifest")):
-            continue
-        with open(path, encoding="utf-8", errors="replace") as f:
-            text = f.read()
-        plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
-        for p in page_paths:
-            if p in text:
-                fail(f"{rel} names the members-only page {p}", problems)
-        for s in sentences:
-            if s in plain:
-                fail(f"{rel} repeats a sentence from the members' handbook: {s[:60]}...", problems)
-                break
+    # 3. Block generates section access from site.yaml before each build.
+    settings = json.loads((Path(ROOT) / "data/site.json").read_text())
+    handbook, = (s for s in settings["sections"] if s["path"] == RESTRICTED)
+    if handbook["access"] != "public":
+        check_restricted_handbook(out, problems)
+    elif not (Path(out) / RESTRICTED / "index.html").is_file():
+        fail("The public handbook landing page is missing.", problems)
 
     # 4. The regatta handout has working links and matches its source.
     regatta = Path("racing/regatta-2027")
@@ -142,7 +151,7 @@ def main(argv):
     for p in problems:
         print(f"club check: {p}", file=sys.stderr)
     if not problems:
-        print("Club check: no fixture is published, the feeds are real, the members' handbook stays out of every public file, and the regatta handout matches its page bundle.")
+        print("Club check: no fixture is published, the feeds are real, the handbook matches site.yaml, and the regatta handout matches its page bundle.")
     return 1 if problems else 0
 
 

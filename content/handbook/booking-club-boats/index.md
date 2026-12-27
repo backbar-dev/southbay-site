@@ -4,8 +4,7 @@ description: "Who may book, the sessions, and what to do before and after sailin
 weight: 2
 ---
 
-Members book the club's dinghies and the keelboat in the club's Bookings app,
-once an instructor has assessed them. The keelboat also needs the keelboat
+Members may book the club's dinghies and the keelboat once an instructor has assessed them. The keelboat also needs the keelboat
 endorsement, which the Principal Instructor gives after two sails with an
 endorsed skipper.
 
@@ -22,13 +21,20 @@ for Learn to Sail in the morning.
 
 ## Before you sail
 
-Collect the boat's sails and a radio from the race box, check the boat over on
-the ramp, and sign on at the board. If anything is broken or missing, report
-it in the club's Requests app before you launch, and choose another boat.
+1. Check your booking with the club. Saving a sailing plan does not reserve a boat.
+2. Collect the boat's sails and a radio from the race box.
+3. Check the boat over on the ramp.
+4. Sign on at the board.
+
+**If anything is broken or missing**, report it to the club before you launch.
+Choose other equipment.
+
+{{< find-trolley >}}
 
 ## After you sail
 
 Rinse the boat and its foils with fresh water, return the sails dry or hung to
-dry in the sail loft, and put the boat back on its rack. If you have to cancel,
-cancel in Bookings as early as you can, so another member can take the
-session.
+dry in the sail loft, and put the boat back on its rack.
+
+If you need to cancel a boat booking, tell the club early so another member
+can take the session. Removing a plan only changes your own list.

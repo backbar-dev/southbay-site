@@ -10,7 +10,7 @@ import tempfile
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = ("about", "joining", "news", "racing")
+SECTIONS = ("about", "joining", "news", "racing", "handbook")
 
 
 def export(destination, clock):
@@ -39,12 +39,18 @@ def export(destination, clock):
                         *(["--clock", clock] if clock else [])], check=True)
     if not (destination / "index.html").is_file():
         raise SystemExit("Missing public home page.")
+    for page in ("handbook", "handbook/booking-club-boats"):
+        if not (destination / page / "index.html").is_file():
+            raise SystemExit(f"Missing club page: {page}")
+    blocked = ('data-src=', 'data-access="signed_in"', 'data-access="protected"',
+               'data-access="emergency"', 'https://register.example.invalid/',
+               'https://bookings.example.invalid/', 'https://requests.example.invalid/')
     for path in destination.rglob("*"):
-        if path.is_symlink() or path.relative_to(destination).parts[0] == "handbook":
+        if path.is_symlink():
             raise SystemExit(f"Unexpected public export path: {path}")
         if path.suffix == ".html":
             text = path.read_text()
-            if any(x in text for x in ('/handbook/', 'data-src=', 'data-access="signed_in"')):
+            if any(x in text for x in blocked):
                 raise SystemExit(f"Unexpected link, feed or access label in {path}")
     subprocess.run([sys.executable, "scripts/site.py", "leaks", destination], check=True)
     subprocess.run([sys.executable, "scripts/club_check.py", destination], check=True)

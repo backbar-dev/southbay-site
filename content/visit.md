@@ -1,12 +1,11 @@
 ---
 title: "Visit the club"
-description: "Visits to the club open once the club's front desk is running."
+description: "The Front desk and handbook at South Bay Sailing Club."
 toc: false
 ---
 
-A visit lets you use the club's apps as three of its members, without
-registering or giving any personal details. Visits open once the club's front
-desk is running.
+South Bay Sailing Club is fictional. [Visit the Front desk](/handbook/) for
+the sailing checklist, duty arrangements and local guides.
 
-Until then, you can read about [the club](/about/), [its season](/racing/) and
+You can also read about [the club](/about/), [its season](/racing/) and
 [how to join](/joining/).

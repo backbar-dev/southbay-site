@@ -59,7 +59,7 @@ def visit(browser, origin, width):
 
 if __name__ == "__main__":
     root = Path(sys.argv[1]).resolve()
-    assert (root / "index.html").is_file() and not (root / "handbook").exists()
+    assert (root / "index.html").is_file() and (root / "handbook" / "index.html").is_file()
     handler = partial(SimpleHTTPRequestHandler, directory=root)
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()

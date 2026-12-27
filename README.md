@@ -7,9 +7,8 @@ who may read each part of it.
 
 South Bay Sailing Club is the fictional club in Backbar's living
 demonstration, at https://southbay.backbar.run/. The club, its members and its
-records are invented, and every address is at `example.invalid`. The site is
-public, apart from the members' handbook (`content/handbook/`), which only a
-member who has signed in may read. There is no content editor: the
+records are invented, and every address is at `example.invalid`. The Front desk and
+all eight handbook articles are public. There is no content editor: the
 demonstration shows the site's real edit history instead.
 
 - `layouts/home.html`, `assets/css/club.css` and `assets/js/club.js` make the
@@ -62,14 +61,15 @@ section that has become protected should hold nothing confidential until
 the server owner has applied the change. AGENTS.md explains when a section
 should be emergency, open to break-glass cards.
 
-## Read-only public demonstration
+## Public demonstration
 
 Use the pinned Hugo and run `make check` first. Run
 `python3 scripts/public_demo.py /path/to/new-output` to render only the public
 sections, the home page and the visit information. Use `--clock` with an
 ISO 8601 timestamp to reproduce the service worker. Only use output from a
-successful run. The ordinary site build includes the signed-in handbook and
-requires the server's access rules.
+successful run. The export checks the list of public sections against
+`site.yaml` and refuses a private handbook.
 
-The demonstration leaves the Front desk closed and links directly to Monitor.
-It does not load either feed. The normal build retains the configured feeds.
+The Front desk links to the sailing checklist. Set each app's URL in
+`[params.club]` once its journey is available. Leave the URL empty until
+then. The export links to Monitor without loading either feed.

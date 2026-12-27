@@ -1,0 +1,29 @@
+<svg class="sb-desk-sketch" aria-hidden="true" viewBox="0 0 84 84">
+  {{if eq . "bookings"}}
+  <circle class="sb-desk-tint" cx="45" cy="40" r="34"/>
+  <path d="M13 58h61L62 68H24Z" fill="currentColor"/>
+  <path d="M43 8v48m-4-43L15 52h24zm9 5v34h21z" fill="white"/>
+  <path d="M48 22v9l14 21h7ZM39 43v9H15l6-9Z" fill="currentColor"/>
+  <path d="M43 8h16l-7 4 7 4H43zM12 72q5 4 10 0t10 0t10 0t10 0t10 0t10 0"/>
+  {{else if eq . "register"}}
+  <circle class="sb-desk-tint" cx="42" cy="44" r="34"/>
+  <g transform="rotate(-14 42 42)">
+    <path d="M23 14h33l12 12v44H23Z" fill="white"/><path d="M56 14v13h12M17 26h12M17 36h12M17 46h12M17 56h12M38 29h11M38 56h18M38 62h12"/>
+    <path d="m38 42 6 6 13-14" stroke-width="4"/>
+  </g>
+  {{else if eq . "requests"}}
+  <circle class="sb-desk-tint" cx="42" cy="44" r="34"/>
+  <g transform="rotate(-9 42 42)">
+    <path d="M12 32 42 13l30 19v34H12Z" fill="currentColor"/><path d="M21 19h42v43H21z" fill="white"/>
+    <path d="M29 29h12M29 36h26M29 43h17"/>
+    <path d="M12 32l30 21 30-21v34H12z" fill="white"/>
+    <path d="m13 65 24-16m10 0 24 16"/>
+  </g>
+  {{else if eq . "handbook"}}
+  <circle class="sb-desk-tint" cx="42" cy="42" r="34"/>
+  <path d="M9 25q16-7 33 1 17-8 33-1v40q-17-6-33 2-17-8-33-2z" fill="currentColor"/>
+  <path d="M13 19q14-6 29 2 15-8 29-2v40q-15-6-29 2-15-8-29-2z" fill="white"/>
+  <path d="M42 21v40M21 28q6-2 13 1M21 35q6-2 13 1M21 42q6-2 10 0M50 44q4-2 12-1M50 51q6-2 12-1"/>
+  <path d="M52 17v19l5-5 5 4V16z" fill="currentColor"/>
+  {{end}}
+</svg>
