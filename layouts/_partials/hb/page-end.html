@@ -2,7 +2,7 @@
   previous and next pages in the same section. */ -}}
 {{- $sec := partial "hb/section.html" . -}}
 <div class="hb-actions">
-  <button class="hb-print" type="button">Print this page</button>
+  {{ if not (.HasShortcode "regatta-days") }}<button class="hb-print" type="button">Print this page</button>{{ end }}
   <button class="hb-copy-page" type="button">Copy a link to this page</button>
   {{- if and hugo.Data.site.cms .File $sec.path }}
     {{- $rel := strings.TrimPrefix (print $sec.path "/") .File.Dir | strings.TrimSuffix "/" -}}

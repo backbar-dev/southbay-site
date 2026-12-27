@@ -1,0 +1,8 @@
+{{- /* Feeds and search need the schedule and the full handout without the print controls. */ -}}
+{{- $handout := partialCached "club/visitor-handout.html" .Page .Page.Path -}}
+<div class="sb-race-summary">
+  {{- range partial "club/race-days.html" .Page }}
+  <p><time datetime="{{ .date }}">{{ .fullDate }}</time> · First start at <time datetime="{{ .firstStart }}">{{ .clock }}</time></p>
+  {{- end }}
+  <p><a href="{{ $handout.Permalink }}" download>Visitor handout (TXT)</a></p>
+</div>

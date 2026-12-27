@@ -2,14 +2,22 @@
 <header class="hb-header hb-motif-{{ $brand.info.motif | default "plain" }}">
   <div class="hb-header-inner">
     <a class="hb-home" href="{{ site.Home.RelPermalink }}">
-      <svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true"><path fill="#ad3c20" d="M3 29 30 2 23 29Z"/><path fill="#efb61e" d="M27 29 32 12 43 29Z"/><path fill="currentColor" d="M1 32H45L36 38H7Z"/></svg>
-      <span>{{ site.Title }}</span>
+      {{ partial "club/burgee.html" . }}
+      <span class="sb-wordmark">South Bay<span>Sailing Club</span></span>
     </a>
-    {{ if .IsHome }}<nav class="sb-race-links" aria-label="Race information">
-      <a href="{{ "racing/" | relURL }}">Racing</a> / <a href="{{ "racing/regatta-2027/" | relURL }}">Notice of race</a>
-    </nav>{{ end }}
+    {{ if .IsHome }}
+    <nav class="sb-race-links" aria-label="Club">
+      {{ partial "club/destinations.html" . }}
+    </nav>
+    {{ end }}
     <div class="hb-header-search">{{ partial "hb/search.html" (dict "id" "hb-q") }}</div>
-    <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu">Menu</button>
+    {{ if ne .Section "handbook" }}<noscript>
+      <details class="sb-plain-menu">
+        <summary>Menu</summary>
+        {{ partial "hb/sections.html" (dict "page" .) }}
+      </details>
+    </noscript>{{ end }}
+    <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 7h18M1 13h18"/></svg>Menu</button>
   </div>
   <div class="hb-line" aria-hidden="true"></div>
 </header>
@@ -20,6 +28,7 @@
     <button class="hb-menu-close" type="button">Close</button>
   </div>
   {{ partial "hb/search.html" (dict "id" "hb-q-phone") }}
+  {{ if .IsHome }}<div class="sb-shortcuts">{{ partial "club/destinations.html" . }}</div>{{ end }}
   <div class="hb-recent" hidden>
     <h2>Recently viewed</h2>
     <ul></ul>

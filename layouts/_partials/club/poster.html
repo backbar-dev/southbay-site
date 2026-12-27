@@ -1,0 +1,12 @@
+{{- /* Use a second composition on phones so the title and the boat stay together. */ -}}
+{{- $wide := .Resources.Get "under-sail.png" -}}
+{{- $phone := .Resources.Get "under-sail-tall.png" -}}
+{{- $big := $wide.Process "webp q88" -}}
+{{- $middle := $wide.Resize "1320x webp q86" -}}
+{{- $small := $phone.Resize "720x webp q85" -}}
+{{- $tall := $phone.Process "webp q86" -}}
+<picture class="sb-poster">
+  <source media="(max-width: 700px)" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $tall.RelPermalink }} {{ $tall.Width }}w" sizes="100vw" width="{{ $tall.Width }}" height="{{ $tall.Height }}">
+  <img src="{{ $big.RelPermalink }}" srcset="{{ $middle.RelPermalink }} {{ $middle.Width }}w, {{ $big.RelPermalink }} {{ $big.Width }}w" sizes="100vw" width="{{ $big.Width }}" height="{{ $big.Height }}" fetchpriority="high"
+    alt="A crew in a red-sailed dinghy rounds Brannock Point, with the fleet in pursuit.">
+</picture>

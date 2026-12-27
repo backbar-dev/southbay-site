@@ -94,6 +94,7 @@
   window.addEventListener('hashchange', land);
 
   // Copy a link to a heading or the page ----------------------------------------
+  var days = $('.sb-race-days');
   $$('.hb-main .content h2, .hb-main .content h3').forEach(function (h) {
     if (h.closest('.hb-facts')) return;
     var id = idOf(h);
@@ -101,8 +102,8 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'hb-anchor';
-    b.textContent = '#';
-    b.setAttribute('aria-label', 'Copy a link to this section');
+    b.textContent = days ? 'Copy link' : '#';
+    b.setAttribute('aria-label', days ? 'Copy link to ' + h.textContent.trim() : 'Copy a link to this section');
     b.addEventListener('click', function () {
       var url = location.origin + location.pathname + '#' + id;
       history.replaceState(null, '', '#' + id);
@@ -113,7 +114,16 @@
   var copyPage = $('.hb-copy-page');
   if (copyPage) copyPage.addEventListener('click', function () { copy(location.origin + location.pathname); });
   var print = $('.hb-print');
-  if (print) print.addEventListener('click', function () { window.print(); });
+  if (print) {
+    print.addEventListener('click', function () { window.print(); });
+    if (days) {
+      var updatePrint = function () { print.disabled = !days.querySelector('input:checked'); };
+      days.addEventListener('change', updatePrint);
+      window.addEventListener('pageshow', updatePrint);
+      updatePrint();
+      print.hidden = false;
+    }
+  }
 
   // Phone menu ------------------------------------------------------------------
   var menu = $('#hb-menu');
@@ -137,6 +147,12 @@
   }
   if (menuButton) menuButton.addEventListener('click', function () { openMenu(false); });
   if (backdrop) backdrop.addEventListener('click', closeMenu);
+  // Let the native fragment link move focus after the drawer closes.
+  $$('.sb-shortcuts a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) closeMenu();
+    });
+  });
   var closeButton = $('.hb-menu-close');
   if (closeButton) closeButton.addEventListener('click', closeMenu);
 

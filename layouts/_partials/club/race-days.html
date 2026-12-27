@@ -1,0 +1,11 @@
+{{- /* The club schedule owns dates and local first starts. Format them for the club's views. */ -}}
+{{- $days := slice -}}
+{{- range resources.Get "club/race-days.json" | transform.Unmarshal -}}
+  {{- $date := time.AsTime (printf "%sT00:00:00Z" .date) -}}
+  {{- $start := time.AsTime (printf "%sT%s:00Z" .date .firstStart) -}}
+  {{- $days = $days | append (dict
+    "date" .date "weekday" ($date.Format "Monday") "dayMonth" ($date.Format "2 January")
+    "fullDate" ($date.Format "Monday 2 January 2006") "firstStart" .firstStart
+    "clock" (replace ($start.Format "3.04 pm") ".00" "")) -}}
+{{- end -}}
+{{- return $days -}}

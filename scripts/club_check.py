@@ -12,7 +12,7 @@
    appear in any public file. Block's leak check covers this too; this
    check names the club's own promise directly.
 4. The public regatta page and Racing feed link to the visitor handout,
-   published byte for byte from the page bundle.
+   published from the notice's schedule and the approved handout text.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ import os
 import re
 import sys
 import tomllib
+from datetime import date, time
 from pathlib import Path
 from urllib.parse import urljoin
 from xml.etree import ElementTree
@@ -141,17 +142,28 @@ def main(argv):
     regatta = Path("racing/regatta-2027")
     handout = "visitor-handout.txt"
     check_regatta_links(Path(out), regatta, handout, problems)
-    source = Path(ROOT) / "content" / regatta / handout
+    source = Path(ROOT) / "assets" / "club" / handout
+    schedule = source.with_name("race-days.json")
     published = Path(out) / regatta / handout
-    if not published.is_file() or not source.is_file():
-        fail(f"{regatta}/{handout} is missing from the bundle or build", problems)
-    elif published.read_bytes() != source.read_bytes():
-        fail(f"{regatta}/{handout} differs from the page bundle", problems)
+    if not published.is_file():
+        fail(f"{regatta}/{handout} is missing from the build", problems)
+    else:
+        lines = []
+        for day in json.loads(schedule.read_text(encoding="utf-8")):
+            start_date = date.fromisoformat(day["date"])
+            first_start = time.fromisoformat(day["firstStart"])
+            label = f"{start_date:%A} {start_date.day} {start_date:%B %Y}"
+            clock = first_start.strftime("%I.%M %p").lstrip("0").replace(".00", "").lower()
+            lines.append(f"{label:27}First start at {clock}")
+        starts = "\n".join(lines).encode()
+        expected = source.read_bytes().replace(b"@race-days@", starts)
+        if published.read_bytes() != expected:
+            fail(f"{regatta}/{handout} differs from the notice schedule or handout text", problems)
 
     for p in problems:
         print(f"club check: {p}", file=sys.stderr)
     if not problems:
-        print("Club check: no fixture is published, the feeds are real, the handbook matches site.yaml, and the regatta handout matches its page bundle.")
+        print("Club check: no fixture is published, the feeds are real, the handbook matches site.yaml, and the regatta handout matches the notice schedule and handout text.")
     return 1 if problems else 0
 
 

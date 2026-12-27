@@ -12,6 +12,8 @@ def visit(browser, origin, width):
     page = browser.new_page(viewport={"width": width, "height": 800},
                             reduced_motion="reduce", service_workers="block")
     page.goto(origin + "/")
+    expect(page.locator(".sb-poster img")).to_be_visible()
+    expect(page.get_by_role("link", name="Visit the Front desk")).to_have_attribute("href", "/handbook/")
     page.keyboard.press("/")
     search = page.locator(".hb-search-input:focus")
     expect(search).to_have_count(1)
@@ -51,8 +53,10 @@ def visit(browser, origin, width):
     search.press("Enter")
     page.wait_for_url("**/racing/regatta-2027/**", timeout=5000)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.get_by_role("link", name="Visitor handout (TXT)").click()
-    expect(page.locator("body")).to_contain_text("Brannock Point Regatta 2027")
+    with page.expect_download() as handout:
+        page.get_by_role("link", name="Both days (TXT)").click()
+    assert handout.value.suggested_filename == "visitor-handout.txt"
+    assert "Brannock Point Regatta 2027" in handout.value.path().read_text()
     print(width, "PASS", page.url)
     page.close()
 

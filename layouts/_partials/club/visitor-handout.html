@@ -1,0 +1,7 @@
+{{- $source := resources.Get "club/visitor-handout.txt" -}}
+{{- $lines := slice -}}
+{{- range partial "club/race-days.html" . -}}
+  {{- $lines = $lines | append (printf "%-27sFirst start at %s" .fullDate .clock) -}}
+{{- end -}}
+{{- $target := path.Join (strings.TrimPrefix "/" .Path) "visitor-handout.txt" -}}
+{{- return (resources.FromString $target (replace $source.Content "@race-days@" (delimit $lines "\n"))) -}}
