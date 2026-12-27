@@ -145,7 +145,7 @@
     if (reduced.matches) { finish(); } else { menu.classList.add('hb-closing'); setTimeout(finish, 180); }
     menuButton.focus();
   }
-  if (menuButton) menuButton.addEventListener('click', function () { openMenu(false); });
+  if (menuButton) menuButton.addEventListener('click', function () { openMenu(true); });
   if (backdrop) backdrop.addEventListener('click', closeMenu);
   // Let the native fragment link move focus after the drawer closes.
   $$('.sb-shortcuts a[href^="#"]').forEach(function (link) {

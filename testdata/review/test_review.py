@@ -129,6 +129,15 @@ class Leaks(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         src = os.path.join(cls.tmp.name, "site")
         protected_club(src)
+        # Keep the multi-page leak exercise independent of the number of
+        # tasks in the public demo. The private text must actually render.
+        for number in range(4):
+            directory = os.path.join(src, "content", "handbook", f"review-{number}")
+            os.makedirs(directory)
+            with open(os.path.join(directory, "index.md"), "w", encoding="utf-8") as f:
+                f.write(f'---\ntitle: "Private review sheet {number}"\n---\n\n')
+                for entry in range(10):
+                    f.write(f'The crew of boat {number} logged test entry {entry} in the confidential workshop ledger.\n\n')
         cls.out = os.path.join(cls.tmp.name, "out")
         hugo_build(src, cls.out)
         cls.pages, cls.titles, cls.bodies = handbook_source(src)
@@ -140,6 +149,9 @@ class Leaks(unittest.TestCase):
 
     def test_the_handbook_has_inner_pages_to_protect(self):
         self.assertGreaterEqual(len(self.pages), 5, self.pages)
+        for number in range(4):
+            page = read(os.path.join(self.out, "handbook", f"review-{number}", "index.html"))
+            self.assertIn(f"The crew of boat {number} logged test entry 9", page)
         self.assertTrue(os.path.isfile(os.path.join(self.out, "handbook", "index.html")))
 
     def test_no_public_file_names_an_inner_handbook_page(self):
@@ -278,7 +290,7 @@ CANARY_PAGES = {
         "content/handbook/canary-url/index.md": f'---\ntitle: "{CANARY} url page"\nurl: "/canary-public-url/"\n---\n\n{CANARY} url text.\n',
     },
     "public-link": {
-        "content/news/canary-link/index.md": '---\ntitle: "A news post"\ndate: 2026-12-01\n---\n\nRead [the safety rules](/handbook/safety-rules/) before sailing.\n',
+        "content/racing/canary-link/index.md": '---\ntitle: "A news post"\ndate: 2026-12-01\n---\n\nRead [the gear checklist](/handbook/booking-club-boats/) before sailing.\n',
     },
 }
 
@@ -376,7 +388,8 @@ class Canaries(unittest.TestCase):
     def test_public_link_into_handbook_is_refused(self):
         src, out = self.build_with(CANARY_PAGES["public-link"])
         code, log = make_check(src)
-        self.assertNotEqual(code, 0, "a public news post links to /handbook/safety-rules/, and make check passed")
+        self.assertNotEqual(code, 0, "a public post links to /handbook/booking-club-boats/, and make check passed")
+        self.assertIn("handbook/booking-club-boats", log)
 
 
 # ---------------------------------------------------------------------------
@@ -838,7 +851,7 @@ class Feeds(unittest.TestCase):
     # -- design rules -------------------------------------------------------
 
     def test_no_content_from_other_sites(self):
-        for path in ("/", "/about/", "/news/", "/racing/results-2025-26/", "/joining/", "/visit/", "/handbook/"):
+        for path in ("/", "/racing/regatta-2027/", "/handbook/booking-club-boats/", "/handbook/"):
             page = self.open(PROD_HOST, None, summary(), build="production", scheme="https", path=path)
             self.assertEqual(self.offsite, [], path)
 

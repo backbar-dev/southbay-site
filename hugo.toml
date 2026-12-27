@@ -18,6 +18,8 @@ title = "South Bay Sailing Club"
 
 # Build a robots.txt. Protected pages also carry a noindex tag.
 enableRobotsTXT = true
+# The club has no tag or category archives.
+taxonomies = {}
 
 # Show "Last updated" dates from git history. The build server clones the
 # repository, so this works there as it does locally.

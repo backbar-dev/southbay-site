@@ -1,16 +1,18 @@
 {{- /* The page's opening: the trail back to its section, the section's
   access label, the title and the date it was last changed. */ -}}
 {{- $sec := partial "hb/section.html" . -}}
+{{ if not (.HasShortcode "regatta-days") }}
 <nav class="hb-crumbs" aria-label="Breadcrumb">
   <a href="{{ site.Home.RelPermalink }}">Home</a>
   {{- if and .IsPage $sec.path }}{{ with $sec.landing }} <span aria-hidden="true">›</span> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
 </nav>
+{{ end }}
 {{- $race := .HasShortcode "regatta-days" }}
 <header class="hb-page-head {{ $sec.colour }}{{ if $race }} sb-notice-head{{ end }}">
   {{- if $race }}
   {{- $art := (.Resources.Get "under-sail.png").Resize "920x webp q85" }}
   <img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="">
-  <p class="sb-date-flag">Notice of race</p>
+  <p class="sb-date-flag">Race-day timetable</p>
   {{- end }}
   {{ partial "hb/chip.html" (dict "access" $sec.access) }}
   <p class="hb-saved-note" hidden></p>

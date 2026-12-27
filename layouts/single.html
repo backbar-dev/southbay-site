@@ -1,13 +1,19 @@
-{{- /* Project override of Hextra's single.html: a page in the Handbook
-  layout, with the section menu beside it and "On this page" inside it. */ -}}
+{{- /* South Bay uses a single reading column. The persistent club bar
+       replaces the section tree and article-to-article pager. */ -}}
 {{ define "main" }}
 <div class="hb-shell">
-  {{ partial "hb/side.html" . }}
   <main id="content" class="hb-main sb-reader">
     {{ partial "hb/page-head.html" . }}
     {{ if .HasShortcode "regatta-days" }}{{ partial "club/print-days.html" . }}{{ end }}
-    <div class="content{{ if eq .RelPermalink "/joining/learn-to-sail/" }} sb-courses{{ else if eq .RelPermalink "/about/fleet/" }} sb-boats{{ else if eq .RelPermalink "/about/clubhouse/" }} sb-rooms{{ end }}">{{ .Content }}</div>
-    {{ partial "hb/page-end.html" . }}
+    <div class="content">{{ .Content }}</div>
+    {{- $desk := site.GetPage "/handbook" -}}
+    <nav class="sb-linked" aria-label="Related tasks">
+      {{ if eq (partial "hb/section.html" $desk).access "public" }}
+      {{ with site.GetPage "/handbook/booking-club-boats" }}<a href="{{ .RelPermalink }}">Pack for the day</a>{{ end }}
+      {{ end }}
+      {{ with site.Params.club.registerURL }}<a href="{{ . }}?category=dinghy" rel="noreferrer">Check the dinghies</a>{{ end }}
+      {{ with site.Params.club.requestsURL }}<a href="{{ . }}/new" rel="noreferrer">Ask about race day</a>{{ end }}
+    </nav>
   </main>
 </div>
 {{ end }}

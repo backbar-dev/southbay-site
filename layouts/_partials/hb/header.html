@@ -1,43 +1,30 @@
-{{- $brand := partialCached "hb/brand.html" "brand" -}}
-<header class="hb-header hb-motif-{{ $brand.info.motif | default "plain" }}">
+{{- /* Keep the same destinations in view at every width, including without JS. */ -}}
+<header class="hb-header">
   <div class="hb-header-inner">
-    <a class="hb-home" href="{{ site.Home.RelPermalink }}">
+    <a class="hb-home" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
       {{ partial "club/burgee.html" . }}
       <span class="sb-wordmark">South Bay<span>Sailing Club</span></span>
     </a>
-    {{ if .IsHome }}
-    <nav class="sb-race-links" aria-label="Club">
-      {{ partial "club/destinations.html" . }}
-    </nav>
-    {{ end }}
-    <div class="hb-header-search">{{ partial "hb/search.html" (dict "id" "hb-q") }}</div>
-    {{ if ne .Section "handbook" }}<noscript>
-      <details class="sb-plain-menu">
-        <summary>Menu</summary>
-        {{ partial "hb/sections.html" (dict "page" .) }}
-      </details>
-    </noscript>{{ end }}
-    <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 7h18M1 13h18"/></svg>Menu</button>
+    <nav class="sb-race-links" aria-label="South Bay">{{ partial "club/destinations.html" . }}</nav>
+    <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu">Search</button>
   </div>
-  <div class="hb-line" aria-hidden="true"></div>
 </header>
 <div class="hb-backdrop" hidden></div>
-<nav id="hb-menu" class="hb-menu" aria-label="Site" hidden>
+<nav id="hb-menu" class="hb-menu" aria-label="Search South Bay" hidden>
   <div class="hb-menu-head">
     <p class="hb-menu-title">{{ site.Title }}</p>
     <button class="hb-menu-close" type="button">Close</button>
   </div>
   {{ partial "hb/search.html" (dict "id" "hb-q-phone") }}
-  {{ if .IsHome }}<div class="sb-shortcuts">{{ partial "club/destinations.html" . }}</div>{{ end }}
+  <div class="sb-shortcuts">
+    {{ with site.GetPage "/handbook" }}<a href="{{ .RelPermalink }}">Front desk</a>{{ end }}
+    {{ if eq (partial "hb/section.html" (site.GetPage "/handbook")).access "public" }}
+    {{ with site.GetPage "/handbook/booking-club-boats" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    {{ end }}
+    {{ with site.GetPage "/racing/regatta-2027" }}<a href="{{ .RelPermalink }}">Race-day timetable</a>{{ end }}
+  </div>
   <div class="hb-recent" hidden>
     <h2>Recently viewed</h2>
     <ul></ul>
   </div>
-  {{ partial "hb/sections.html" (dict "page" .) }}
 </nav>
-{{ if eq .Section "handbook" }}<noscript>
-    <details class="hb-basic-menu">
-      <summary>Menu</summary>
-      <nav aria-label="Sections">{{ partial "hb/sections.html" (dict "page" .) }}</nav>
-    </details>
-  </noscript>{{ end -}}

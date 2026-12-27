@@ -1,145 +1,60 @@
 {{ define "main" }}
 {{- $c := site.Params.club -}}
-{{- $members := site.GetPage "/handbook" -}}
-{{- $season := hugo.Data.club.season -}}
-{{- $fleet := hugo.Data.club.fleet -}}
-{{- $notice := site.GetPage "/racing/regatta-2027" -}}
-{{- $days := partial "club/race-days.html" $notice -}}
-{{- $today := (time.In "Australia/Melbourne" now).Format "2006-01-02" -}}
-{{- $lastDay := (index (last 1 $days) 0).date -}}
-{{- $upcoming := le $today $lastDay -}}
-{{- $handout := partialCached "club/visitor-handout.html" $notice $notice.Path -}}
-{{- $learn := site.GetPage "/joining/learn-to-sail" -}}
+{{- $desk := site.GetPage "/handbook" -}}
+{{- $race := site.GetPage "/racing/regatta-2027" -}}
+{{- $tasks := partial "club/tasks.html" . -}}
 <main id="content" class="sb-home">
-  <article id="sb-page-nav" class="sb-regatta" aria-labelledby="regatta" tabindex="-1">
-    <div class="sb-scene">
-      {{ partial "club/poster.html" $notice }}
-      <div class="sb-invitation">
-        {{ if $upcoming }}
-        <p class="sb-date-flag">{{ partial "club/signal.html" . }}23–24 January 2027</p>
-        <h1 id="regatta">Brannock Point<br><em>Regatta</em></h1>
-        <p class="sb-welcome">Join us for two days of racing and a Saturday evening barbecue at South Bay.</p>
-        <a class="sb-notice" href="{{ $notice.RelPermalink }}">Read the notice of race <span aria-hidden="true">→</span></a>
-        {{ else }}
-        <p class="sb-date-flag">{{ partial "club/signal.html" . }}Brannock Point</p>
-        <h1 id="regatta">South Bay<br><em>Sailing Club</em></h1>
-        <a class="sb-notice" href="{{ "racing/" | relURL }}">Full programme and results <span aria-hidden="true">→</span></a>
-        {{ end }}
-      </div>
+  <div class="sb-scene">
+    {{ partial "club/poster.html" $race }}
+    <div class="sb-invitation">
+      <p class="sb-date-flag">{{ partial "club/signal.html" . }}Brannock Point</p>
+      <h1>South Bay<br><em>Sailing Club</em></h1>
+      <a class="sb-notice" href="{{ $desk.RelPermalink }}">Visit the Front desk <span aria-hidden="true">→</span></a>
     </div>
-    {{ if $upcoming }}
-    <div class="sb-rail">
-      <dl class="sb-wrap sb-schedule">
-        {{- range $i, $day := $days }}
-        <div>
-          <dt>{{ partial "club/race-icon.html" $i }}<time datetime="{{ .date }}">{{ .weekday }} {{ .dayMonth }}</time></dt>
-          <dd><time datetime="{{ .firstStart }}">{{ .clock }}</time> first start</dd>
-        </div>
-        {{- end }}
-        <div>
-          {{ if le $today $notice.Params.entryDeadline }}
-          <dt>{{ partial "club/race-icon.html" 2 }}Entries close</dt>
-          <dd><a href="{{ $notice.RelPermalink }}#entering"><time datetime="{{ $notice.Params.entryDeadline }}">{{ (time.AsTime $notice.Params.entryDeadline).Format "Monday 2 January" }}</time> <span aria-hidden="true">→</span></a></dd>
-          {{ else }}
-          <dt>{{ partial "club/race-icon.html" 2 }}Arriving</dt>
-          <dd><a href="{{ $notice.RelPermalink }}#arriving">Boat compound <span aria-hidden="true">→</span></a></dd>
-          {{ end }}
-        </div>
-        <div>
-          <dt>{{ partial "club/race-icon.html" 3 }}Visiting crews</dt>
-          <dd><a href="{{ $handout.RelPermalink }}" download>Visitor handout <span aria-hidden="true">↓</span></a></dd>
-        </div>
-      </dl>
-    </div>
-    {{ end }}
-  </article>
-
-  <div class="sb-wrap sb-columns">
-    <section class="sb-season" aria-labelledby="sb-season-title">
-      <p class="sb-kicker">{{ $season.name }} season</p>
-      <h2 tabindex="-1" id="sb-season-title">Club programme</h2>
-      <fieldset class="sb-agenda">
-        <legend>Club programme</legend>
-        <input id="sb-dates" type="radio" name="programme" checked><label for="sb-dates">Key dates</label>
-        <input id="sb-regular" type="radio" name="programme"><label for="sb-regular">Every week</label>
-        <div class="sb-panels">
-          <ul class="sb-dates">
-            {{- range last 4 $season.events }}
-            <li>
-              <time datetime="{{ .date }}"><strong>{{ (time.AsTime .date).Format "02" }}{{ if eq .date "2027-01-23" }}–24{{ end }}</strong>{{ (time.AsTime .date).Format "Jan" }}</time>
-              {{ if eq .date "2027-01-23" }}<a href="{{ $notice.RelPermalink }}">{{ .title }}</a>{{ else }}<span>{{ .title }}</span>{{ end }}
-            </li>
-            {{- end }}
-          </ul>
-          <ul class="sb-week">
-            {{- range $season.weekly }}
-            <li>
-              <span class="sb-day">{{ .when }}</span>
-              {{ if .url }}<a href="{{ .url | relURL }}">{{ .title }}</a>{{ else }}<span>{{ .title }}</span>{{ end }}
-            </li>
-            {{- end }}
-          </ul>
-        </div>
-      </fieldset>
-      <a class="sb-more" href="{{ "racing/" | relURL }}">Full programme and results <span aria-hidden="true">→</span></a>
-    </section>
-    <section class="sb-course" aria-labelledby="sb-learn-title">
-      {{- $shed := ($learn.Resources.Get "at-the-ramp.png").Resize "1120x webp q85" -}}
-      {{- $small := $shed.Resize "640x webp q85" -}}
-      <img src="{{ $shed.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $shed.RelPermalink }} 1120w" sizes="(min-width: 960px) 40vw, 90vw" width="{{ $shed.Width }}" height="{{ $shed.Height }}" alt="Sailors rig a dinghy at the boat shed on the sheltered side of Brannock Point." loading="lazy">
-      <p class="sb-kicker">Sunday mornings</p>
-      <h2 tabindex="-1" id="sb-learn-title">Learn to Sail</h2>
-      <p>The club’s instructors teach in two-person dinghies on the sheltered reach inside the point. Level 1 runs on four Sunday mornings from 7 February.</p>
-      <a class="sb-more" href="{{ $learn.RelPermalink }}">Courses and fees <span aria-hidden="true">→</span></a>
-    </section>
   </div>
 
+  <nav class="sb-rail" aria-label="Club activities">
+    <div class="sb-wrap sb-launch">
+      {{- with $c.bookingsURL }}
+      <a href="{{ . }}" rel="noreferrer">{{ partial "club/race-icon.html" 0 }}<span><small>Bookings</small> Plan a sail</span></a>
+      {{- end }}
+      {{- with $c.registerURL }}
+      <a href="{{ . }}?q=trolley" rel="noreferrer">{{ partial "club/race-icon.html" 2 }}<span><small>Register</small> Find a trolley</span></a>
+      {{- end }}
+      {{- with $c.requestsURL }}
+      <a href="{{ . }}?hire=morning#clubroom" rel="noreferrer">{{ partial "club/race-icon.html" 3 }}<span><small>Requests</small> Clubroom enquiry</span></a>
+      {{- end }}
+      {{- if and (lt (len $tasks) 3) (eq (partial "hb/section.html" $desk).access "public") }}
+      {{- with site.GetPage "/handbook/booking-club-boats" }}
+      <a href="{{ .RelPermalink }}">{{ partial "club/race-icon.html" 0 }}<span><small>Before you sail</small> Pack for the day</span></a>
+      {{- end }}
+      {{- end }}
+      <a href="{{ $race.RelPermalink }}">{{ partial "club/race-icon.html" 1 }}<span><small>Regatta</small> Print race times</span></a>
+    </div>
+  </nav>
+
+  {{ with $c.registerURL }}
+  {{- $catalogue := . -}}
   <section class="sb-fleet" aria-labelledby="sb-fleet-title">
     <div class="sb-wrap">
-      <p class="sb-kicker">South Bay Sailing Club</p>
+      <p class="sb-kicker">Register</p>
       <div class="sb-fleet-heading">
-        <h2 tabindex="-1" id="sb-fleet-title">The club’s boats</h2>
-        <a class="sb-more" href="{{ "about/fleet/" | relURL }}">Meet the fleet <span aria-hidden="true">→</span></a>
+        <h2 id="sb-fleet-title">Check the fleet</h2>
+        <a class="sb-more" href="{{ $catalogue }}" rel="noreferrer">All equipment <span aria-hidden="true">→</span></a>
       </div>
       <ul class="sb-profiles">
-        {{- range $i, $boat := $fleet.boats }}
-        <li>
+        {{- range $i, $boat := hugo.Data.club.fleet.boats }}
+        <li><a href="{{ $catalogue }}{{ .filter }}" rel="noreferrer">
           {{ partial "club/fleet-boat.html" $i }}
-          <h3>{{ .name }}</h3>
-          <p class="sb-small">{{ .count }} {{ if eq (int .count) 1 }}boat{{ else }}boats{{ end }} · {{ .kept }}</p>
-          <p>{{ .sailed_by }}</p>
-        </li>
+          <span>{{ .name }} <span aria-hidden="true">→</span></span>
+        </a></li>
         {{- end }}
       </ul>
     </div>
   </section>
-  <div class="sb-wrap sb-columns sb-bulletin">
-    <section class="sb-news" aria-labelledby="sb-news-title">
-      <p class="sb-kicker">From the clubhouse</p>
-      <h2 tabindex="-1" id="sb-news-title">News</h2>
-      <ul class="sb-rows">
-        {{- range first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
-        <li>
-          <time class="sb-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-          <span><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="sb-small">{{ .Description }}</span></span>
-        </li>
-        {{- end }}
-      </ul>
-      <a class="sb-more" href="{{ "news/" | relURL }}">All the club’s news <span aria-hidden="true">→</span></a>
-    </section>
-    {{ if $c.publicDemo }}
-    <section class="sb-join">
-      {{ partial "club/burgee.html" . }}
-      <h2>First time here?</h2>
-      <p>South Bay Sailing Club has sailed from Brannock Point since 1953. Families can start with the junior squad on Saturdays or a <a href="{{ $learn.RelPermalink }}">Learn to Sail course</a> on Sundays during school term.</p>
-      <a class="sb-more" href="{{ "about/" | relURL }}">Meet the club <span aria-hidden="true">→</span></a>
-      <a class="sb-more" href="{{ "joining/" | relURL }}">Memberships and fees <span aria-hidden="true">→</span></a>
-      {{ if $upcoming }}
-      <a class="sb-more" href="{{ $notice.RelPermalink }}#arriving">Arriving for the regatta <span aria-hidden="true">→</span></a>
-      {{ end }}
-    </section>
-    {{ else }}
-    <section class="sb-board" aria-labelledby="sb-board-title" aria-describedby="sb-board-about"
+  {{ end }}
+  {{ if not $c.publicDemo }}
+    <section class="sb-wrap sb-board" aria-labelledby="sb-board-title" aria-describedby="sb-board-about"
       data-club-feed="noticeboard"{{ with $c.feeds.noticeboard }} data-src="{{ . }}"{{ end }}>
       <h2 tabindex="-1" id="sb-board-title">Around the club</h2>
       <p id="sb-board-about" class="sb-small">The noticeboard lists what visitors to the club have done recently. It never shows a visitor's name or anything a visitor typed.</p>
@@ -153,18 +68,6 @@
       <dl class="sb-counts" hidden></dl>
       <ol class="sb-events" hidden></ol>
     </section>
-    {{ end }}
-  </div>
-
-  {{ with $members }}
-  <section class="sb-wrap sb-members" aria-labelledby="sb-members-title">
-    <h2 tabindex="-1" id="sb-members-title">For members</h2>
-    <p>The members' handbook holds the rules members sail under, the duty arrangements, guides to the club's water and the committee's minutes.{{ if ne (partial "hb/section.html" .).access "public" }} Members sign in to read it.{{ end }}</p>
-    <p><a href="{{ "handbook/" | relURL }}">Visit the Front desk</a></p>
-  </section>
-
-  {{ end }}
-  {{ if not $c.publicDemo }}
   <section class="sb-wrap sb-strip" aria-labelledby="sb-strip-title" data-club-feed="monitor"{{ with $c.feeds.monitor }} data-src="{{ . }}"{{ end }}>
     <h2 tabindex="-1" id="sb-strip-title">The club's server</h2>
     <p class="sb-small">One small server runs this website and all of the club's apps. Monitor measures the server and publishes what it finds.</p>
@@ -175,6 +78,5 @@
     <p><a href="{{ $c.observatoryURL }}">How our systems run</a></p>
   </section>
   {{ end }}
-  <p class="sb-wrap sb-return"><a href="#sb-page-nav">Back to top</a></p>
 </main>
 {{ end }}

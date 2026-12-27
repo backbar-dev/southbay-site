@@ -1,12 +1,4 @@
 {{ define "main" }}
-{{- $club := site.Params.club -}}
-{{- $guide := site.GetPage "/handbook/booking-club-boats" -}}
-{{- $choices := slice
-  (dict "key" "bookings" "tool" "Bookings" "title" "Save or view a sailing plan" "href" $club.bookingsURL)
-  (dict "key" "register" "tool" "Register" "title" "Find gear or report damage" "href" $club.registerURL)
-  (dict "key" "requests" "tool" "Requests" "title" "Ask the club or read replies" "href" $club.requestsURL)
-  (dict "key" "handbook" "tool" "Handbook" "title" "Before you sail" "href" (printf "%s#before-you-sail" $guide.RelPermalink))
--}}
 <main id="content" class="sb-desk">
   <header class="sb-desk-cover">
     <picture>
@@ -14,31 +6,8 @@
       <img src="{{ (.Resources.Get "sea.webp").RelPermalink }}" width="1920" height="819" fetchpriority="high" alt="">
     </picture>
     <h1>Front <em>desk</em></h1>
-    {{ if $club.bookingsURL }}
-    <p>Saving a plan does not reserve a boat.{{ if $club.requestsURL }} Ask the club about bookings in Requests.{{ end }}</p>
-    {{ else }}
-    <p>Check what to do before you sail and find the guide for your next duty.</p>
-    {{ end }}
   </header>
-  <nav class="sb-desk-links" aria-label="Club tasks">
-    {{ range $choices }}{{ if .href }}
-    <a class="sb-desk-{{ .key }}" href="{{ .href }}" referrerpolicy="no-referrer">
-      {{ partial "club/desk-sketch.html" .key }}
-      <span><small>{{ .tool }}</small>{{ .title }}</span>
-      <svg class="sb-desk-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
-    </a>
-    {{ end }}{{ end }}
-  </nav>
-  <section aria-labelledby="manual" class="sb-desk-manual">
-    <h2 id="manual">{{ .Title }}</h2>
-    {{ .Content }}
-    <ul>
-      {{ range .Pages.ByWeight }}
-      <li><a href="{{ .RelPermalink }}"><strong>{{ .LinkTitle }}</strong>{{ with .Description }}<span>{{ . }}</span>{{ end }}</a></li>
-      {{ end }}
-    </ul>
-  </section>
+  {{ .Content }}
   <p class="hb-saved-note" hidden></p>
-  {{ partial "hb/page-end.html" . }}
 </main>
 {{ end }}
