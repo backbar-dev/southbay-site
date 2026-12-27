@@ -137,6 +137,7 @@
 .sb-join svg { margin-bottom: 1rem; }
 .sb-join .sb-more + .sb-more { margin-top: 0; }
 .sb-return { padding-bottom: 2rem; }
+.sb-members a, .sb-return a { text-decoration: underline; }
 .sb-members, .sb-strip { padding-block: 2rem; }
 @media (max-width: 60rem) {
   .sb-columns { grid-template-columns: minmax(0,1fr); gap: 3rem; }
