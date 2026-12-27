@@ -14,6 +14,7 @@
       <p>Join us for two days of racing and a Saturday evening barbecue at South Bay.</p>
       <div class="sb-regatta-actions">
         <a class="sb-notice" href="{{ $notice.RelPermalink }}">Read the notice of race <span aria-hidden="true">→</span></a>
+        {{ with $members }}<a class="sb-handout" href="{{ .RelPermalink }}">Front desk <span aria-hidden="true">→</span></a>{{ end }}
         <a class="sb-handout" href="{{ $handout.RelPermalink }}" download>Visitor handout <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -128,8 +129,8 @@
   {{ with $members }}
   <section class="sb-wrap sb-members" aria-labelledby="sb-members-title">
     <h2 tabindex="-1" id="sb-members-title">For members</h2>
-    <p>The members' handbook holds the rules members sail under, the duty arrangements, guides to the club's water and the committee's minutes. Members sign in to read it.</p>
-    <p><a href="{{ "handbook/" | relURL }}">Open the members' handbook</a></p>
+    <p>The members' handbook holds the rules members sail under, the duty arrangements, guides to the club's water and the committee's minutes.{{ if ne (partial "hb/section.html" .).access "public" }} Members sign in to read it.{{ end }}</p>
+    <p><a href="{{ "handbook/" | relURL }}">Visit the Front desk</a></p>
   </section>
 
   {{ end }}

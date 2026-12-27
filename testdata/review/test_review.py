@@ -5,8 +5,8 @@ design rather than from the implementation.
 
 Four groups:
 
-  Leaks      the members' handbook stays out of every public output file of
-             a production build: indexes, RSS, sitemap, search, generated
+  Leaks      a signed-in copy of the handbook stays out of every public
+             output file of a production build: indexes, RSS, sitemap, search, generated
              JSON/JS, manifests, aliases and other alternate routes.
   Canaries   hostile handbook pages (tags, aliases, nested sections, extra
              output formats, front matter that overrides the cascade) are
@@ -120,16 +120,18 @@ def windows(bodies, n=8):
 
 
 # ---------------------------------------------------------------------------
-#  Leaks: the production build as it stands
+#  Leaks: a club that restricts its handbook to signed-in members
 # ---------------------------------------------------------------------------
 
 class Leaks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
-        cls.out = cls.tmp.name
-        hugo_build(ROOT, cls.out)
-        cls.pages, cls.titles, cls.bodies = handbook_source(ROOT)
+        src = os.path.join(cls.tmp.name, "site")
+        protected_club(src)
+        cls.out = os.path.join(cls.tmp.name, "out")
+        hugo_build(src, cls.out)
+        cls.pages, cls.titles, cls.bodies = handbook_source(src)
         cls.files = dict(public_files(cls.out))
 
     @classmethod
@@ -283,7 +285,13 @@ CANARY_PAGES = {
 
 def copy_site(dest):
     """A copy of the site with its own Git history (the site reads Git dates)."""
-    shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(".git", "public", "resources", "__pycache__", ".check-out"))
+    shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(".git", "_block", "public", "resources", "__pycache__", ".check-out"))
+    # make check verifies the theme checkout as well as the site files.
+    theme = os.path.join(ROOT, "_block")
+    revision = subprocess.check_output(["git", "-C", theme, "rev-parse", "HEAD"], text=True).strip()
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", "--no-checkout", theme, "_block"],
+                   cwd=dest, check=True)
+    subprocess.run(["git", "-C", "_block", "checkout", "-q", "--detach", revision], cwd=dest, check=True)
     git = ["git", "-c", "user.name=review", "-c", "user.email=review@example.invalid", "-c", "commit.gpgsign=false"]
     subprocess.run(["git", "init", "-q"], cwd=dest, check=True)
     subprocess.run(git + ["add", "-A"], cwd=dest, check=True)
@@ -305,12 +313,26 @@ def make_check(src):
     return r.returncode, r.stdout + r.stderr
 
 
+def protected_club(src):
+    """Exercise the signed-in branch even when the published club is public."""
+    import yaml
+    copy_site(src)
+    config = os.path.join(src, "site.yaml")
+    with open(config, encoding="utf-8") as f:
+        site = yaml.safe_load(f)
+    handbook, = (section for section in site["sections"] if section["path"] == "handbook")
+    handbook.update(access="signed_in", reason="Only signed-in club members may read the handbook.")
+    with open(config, "w", encoding="utf-8") as f:
+        yaml.safe_dump(site, f, sort_keys=False)
+    subprocess.run([sys.executable, "scripts/site.py", "access"], cwd=src, check=True)
+
+
 class Canaries(unittest.TestCase):
     def build_with(self, files):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp, True)
         src = os.path.join(tmp, "site")
-        copy_site(src)
+        protected_club(src)
         for rel, body in files.items():
             p = os.path.join(src, rel)
             os.makedirs(os.path.dirname(p), exist_ok=True)

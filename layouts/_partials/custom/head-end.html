@@ -45,3 +45,7 @@
 {{- end }}
   <link rel="stylesheet" href="{{ $styles.RelPermalink }}"{{ with $styles.Data.Integrity }} integrity="{{ . }}"{{ end }} />
   <meta name="theme-color" content="{{ index (findRESubmatch `--brand-band:\s*(#[0-9a-fA-F]{6})` $packCss.Content 1) 0 1 }}" />
+{{- if eq .Section "handbook" }}
+  {{- $desk := resources.Get "css/desk.css" | resources.Copy "handbook/desk.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $desk.RelPermalink }}" integrity="{{ $desk.Data.Integrity }}" />
+{{- end }}

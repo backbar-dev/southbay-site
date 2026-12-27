@@ -1,6 +1,8 @@
 ---
 title: "Members' handbook"
-description: "The club's rules, guides and procedures, for members who have signed in."
+description: "The club's sailing checklist, rules, guides and committee minutes."
+linkTitle: "Front desk"
+layout: desk
 weight: 5
 ---
 

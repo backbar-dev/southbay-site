@@ -6,15 +6,6 @@
 # may read it.
 baseURL = "https://southbay.backbar.run/"
 title = "South Bay Sailing Club"
-# Signed_in sections are kept out of everything that the organisation's network
-# or a card can fetch, on a protected site as on a public one.
-cascade = [
-  { target = { path = "{/handbook,/handbook/**}" }, build = { list = "local" }, sitemap = { disable = true }, params = { excludeSearch = true, noindex = true } },
-  { target = { path = "/handbook" }, params = { sidebar = { exclude = true } } },
-]
-# Tag and category pages list every page that carries the term, local
-# pages included, so a site with protected sections has none.
-disableKinds = ["taxonomy", "term"]
 # <<< end of generated block
 
 # =============================================================================
@@ -171,6 +162,10 @@ theme = "hextra"
   # The build journal's page for this site, with the site's edit history
   # (backbar-dev/build-journal, /apps/website/).
   journalURL = "https://journal.backbar.run/apps/website/"
+  # Link each app only once its public address works.
+  bookingsURL = ""
+  registerURL = ""
+  requestsURL = ""
   [params.club.feeds]
     # Monitor's public summary (backbar.monitor.api/1). Monitor allows this
     # site's origin to read it (its SITE_ORIGIN setting).
