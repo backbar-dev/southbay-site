@@ -1,28 +1,32 @@
 # South Bay Sailing Club
 
-This site is built from
-[Block](https://github.com/backbar-dev/block)
-and served by the department's server. `site.yaml` records its address and
-who may read each part of it.
+South Bay is a fictional club in Backbar's demonstration. This repository uses
+[Block](https://github.com/backbar-dev/block) and configures
+`https://southbay.backbar.run/` in `site.yaml`.
 
-South Bay Sailing Club is the fictional club in Backbar's living
-demonstration, at https://southbay.backbar.run/. The club, its members and its
-records are invented, and every address is at `example.invalid`. The Front desk and
-all eight handbook articles are public. There is no content editor: the
-demonstration shows the site's real edit history instead.
+The home page and Front desk lead to sailing plans in Bookings, equipment in
+Register, and enquiries in Requests. The dinghy checklist and regatta print
+schedule also work independently. Set each app URL in `[params.club]` in
+`hugo.toml` once its journey is available. An empty URL hides that app's links
+and shortcuts. The demo uses fictional details, and the content editor is
+disabled.
 
-- `layouts/home.html`, `assets/css/club.css` and `assets/js/club.js` make the
-  club's home page: the season, the noticeboard, the fleet, the news and the
-  strip of the server's figures. `docs/FEEDS.md` describes the two feeds.
-- `scripts/club_check.py` runs in `make check`. The browser tests in
-  `testdata/club/test_feeds.py` and `testdata/review/test_review.py` use
-  temporary builds and intercept fixture responses in Playwright.
-- `STRINGS.md` lists every visible string, for the owner's approval. The
-  site is not deployed until the owner approves it.
+## Build variants
 
-## Local tools
+- The normal Hugo build follows the access settings generated from
+  `site.yaml`. The current configuration is public. For a restricted section,
+  Hugo excludes its pages from public search, feeds and the sitemap. The server
+  enforces access to the pages themselves. The normal home page includes the
+  noticeboard and Monitor panels. [Feed contracts](docs/FEEDS.md)
+- `python3 scripts/public_demo.py /path/to/new-output` builds the home page
+  and the allowlisted public sections into a new directory. The export checks
+  the allowlist against `site.yaml`, refuses a restricted handbook, and omits
+  both feed panels. Use the pinned Hugo and pass an ISO 8601 timestamp with
+  `--clock` for a reproducible service-worker timestamp.
 
-With mise installed, run these commands in the checkout.
+## Local development
+
+Set up the local tools with mise.
 
 ```sh
 mise install
@@ -30,46 +34,30 @@ mise run setup
 mise exec -- make check
 ```
 
-Setup fetches the pinned Block theme, installs PyYAML and checks the tools.
-After a change to the Block pin, run `make block` before working offline.
-Run `mise exec -- make doctor` to repeat the checks offline.
-If you manage the tools yourself, run `make doctor` to compare your
-versions with the project pins. The report goes to `doctor.json`.
-
-## Editing
-
-Open this repository with your assistant, which follows [AGENTS.md](AGENTS.md), and
-run `make check` before every commit.
-
-`docs/CONTENT.md` explains how pages, sections and images work, and
-`docs/COPY.md` describes the site's writing style.
-
-## Everyday commands
+Setup fetches the pinned Block theme and installs the local dependencies.
+Run `make block` after changing the Block pin. Use `make doctor` to check
+the installed tools against the pins.
 
 | Command | What it does |
 |---|---|
-| `make serve` | Shows the site at http://localhost:1313 and rebuilds it as you edit. |
-| `make check` | Runs everything CI runs. |
-| `make access` | Rewrites the settings that follow from `site.yaml`. |
-| `make snippet` | Prints what the server owner adds to the server. |
+| `make serve` | Previews the normal Hugo build at http://localhost:1313. |
+| `make check` | Validates the site, builds it, and runs the leak and club checks. |
+| `make access` | Regenerates the access settings from `site.yaml`. |
+| `make snippet` | Prints the routing changes for the server owner. |
 
-## Changing who may read a section
+The Playwright tests in `testdata/club/test_feeds.py` and
+`testdata/review/test_review.py` build temporary copies and intercept feed
+requests. Fixture files belong under `testdata/club/fixtures/`, outside the
+published site. The feed client rejects responses marked as fixtures.
 
-Change `site.yaml`, run `make access` and `make check`, then send the output
-of `make snippet` to the server owner. `docs/DEPLOYING.md` explains why a
-section that has become protected should hold nothing confidential until
-the server owner has applied the change. AGENTS.md explains when a section
-should be emergency, open to break-glass cards.
+## Editing and access
 
-## Public demonstration
+[AGENTS.md](AGENTS.md) covers confidentiality and access. Keep secrets,
+private addresses and patient information out of the repository. Use
+fictional details in the public demo. For an access change, edit
+`site.yaml`, run `make access` and `make check`, and give the server owner
+the output of `make snippet`. Keep confidential material out of newly
+restricted sections until the server owner has applied the routing change.
+[Deployment instructions](docs/DEPLOYING.md)
 
-Use the pinned Hugo and run `make check` first. Run
-`python3 scripts/public_demo.py /path/to/new-output` to render only the public
-sections, the home page and the visit information. Use `--clock` with an
-ISO 8601 timestamp to reproduce the service worker. Only use output from a
-successful run. The export checks the list of public sections against
-`site.yaml` and refuses a private handbook.
-
-The Front desk links to the sailing checklist. Set each app's URL in
-`[params.club]` once its journey is available. Leave the URL empty until
-then. The export links to Monitor without loading either feed.
+[Content guide](docs/CONTENT.md) · [Copy guide](docs/COPY.md) · [Site wording](STRINGS.md)

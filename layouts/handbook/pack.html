@@ -1,0 +1,12 @@
+{{ define "main" }}
+<main id="content" class="sb-desk sb-kit">
+  <header class="sb-desk-cover" id="before-you-sail">
+    {{- $photo := (.Resources.Get "at-the-ramp.png").Resize "1120x webp q85" }}
+    <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="">
+    <p class="sb-kicker">Before you sail</p>
+    <h1>Gear <em>check</em></h1>
+  </header>
+  {{ .Content }}
+  <p class="hb-saved-note" hidden></p>
+</main>
+{{ end }}

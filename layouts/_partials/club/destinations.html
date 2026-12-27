@@ -1,6 +1,6 @@
-<a href="#sb-season-title">Programme</a>
-<a href="#sb-learn-title">Learn to Sail</a>
-<a href="#sb-fleet-title">Fleet</a>
-<a href="#sb-news-title">News</a>
-{{ with site.GetPage "/handbook" }}<a href="{{ .RelPermalink }}">Front desk</a>{{ end }}
-<a href="{{ "joining/" | relURL }}">Join the club</a>
+{{- with site.GetPage "/handbook" }}
+<a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>Front desk</a>
+{{- end }}
+{{- range partial "club/tasks.html" . }}
+<a href="{{ .href }}" rel="noreferrer">{{ .tool }}</a>
+{{- end }}

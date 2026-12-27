@@ -1,0 +1,9 @@
+{{- /* The same configured member routes drive the masthead and the desk.
+       A blank address removes the task, including every shortcut into it. */ -}}
+{{- $club := site.Params.club -}}
+{{- $tasks := slice
+  (dict "key" "bookings" "tool" "Bookings" "title" "Plan a sail" "href" $club.bookingsURL)
+  (dict "key" "register" "tool" "Register" "title" "Find gear or report damage" "href" $club.registerURL)
+  (dict "key" "requests" "tool" "Requests" "title" "Ask the club or read replies" "href" $club.requestsURL)
+-}}
+{{- return (where $tasks "href" "ne" "") -}}

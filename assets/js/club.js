@@ -360,7 +360,30 @@
     }).catch(function () { unavailable(section, kind); });
   }
 
+  // Ticks belong to this tab. Never record a visit or a claim about a boat.
+  function gearList(form) {
+    var items = form.querySelectorAll('input[name="kit"]');
+    var output = form.querySelector("output");
+    var key = "southbay-kit-1";
+    function paint() {
+      var packed = Array.from(items).filter(function (item) { return item.checked; });
+      output.textContent = packed.length + " of " + items.length + " packed";
+      try { sessionStorage.setItem(key, JSON.stringify(packed.map(function (item) { return item.value; }))); }
+      catch (_) { /* The checklist still works when storage is disabled. */ }
+    }
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(key) || "[]");
+      if (Array.isArray(saved)) items.forEach(function (item) { item.checked = saved.includes(item.value); });
+    } catch (_) {}
+    form.addEventListener("change", paint);
+    form.addEventListener("reset", function () { requestAnimationFrame(paint); });
+    form.querySelector(".hb-print").hidden = false;
+    paint();
+  }
+
   function start() {
+    var kit = document.querySelector(".sb-pack");
+    if (kit) gearList(kit);
     var home = document.querySelector(".sb-home");
     var header = document.querySelector(".hb-header");
     if (home && header && "ResizeObserver" in window) {

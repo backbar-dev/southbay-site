@@ -1,0 +1,37 @@
+{{- $club := site.Params.club -}}
+{{- $tasks := partial "club/tasks.html" . -}}
+  {{- if $tasks }}
+  <p class="sb-visit-note">Everyone can see what you enter. Use fictional details only. The demo resets every 12 hours.</p>
+  {{- end }}
+  <nav class="sb-desk-links" aria-label="Club tasks">
+    {{- $links := $tasks | append (dict "key" "handbook" "tool" "Before you sail" "title" "Pack for the day" "href" ("handbook/booking-club-boats/" | relURL)) }}
+    {{- range $links }}
+    <a class="sb-desk-{{ .key }}" href="{{ .href }}" referrerpolicy="no-referrer">
+      {{ partial "club/desk-sketch.html" .key }}
+      <span><small>{{ .tool }}</small> {{ .title }}</span>
+      <svg class="sb-desk-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+    </a>
+    {{- end }}
+  </nav>
+  <section class="sb-quick" aria-labelledby="shortcuts">
+    <h2 id="shortcuts">Quick starts</h2>
+    {{- with $club.requestsURL }}
+    <div id="hiring-the-clubroom">
+      <h3>Clubroom enquiry</h3>
+      <a href="{{ . }}?hire=morning#clubroom" rel="noreferrer">Morning event</a>
+      <a href="{{ . }}?hire=setup#clubroom" rel="noreferrer">Include set-up time</a>
+    </div>
+    {{- end }}
+    {{- if or $club.registerURL $club.requestsURL }}
+    <div>
+      <h3>Launching trolley 3</h3>
+      {{ with $club.registerURL }}<a href="{{ . }}/SBSC-TRL-003" rel="noreferrer">Inspect the trolley</a>{{ end }}
+      {{ with $club.requestsURL }}<a href="{{ . }}/01KBP000000000000000000001" rel="noreferrer">Follow the repair</a>{{ end }}
+    </div>
+    {{- end }}
+    <div>
+      <h3>Brannock Point Regatta</h3>
+      <a href="{{ "racing/regatta-2027/" | relURL }}">Choose race days to print</a>
+      <a href="{{ "racing/regatta-2027/visitor-handout.txt" | relURL }}" download>Download both days (TXT)</a>
+    </div>
+  </section>
