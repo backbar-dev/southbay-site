@@ -116,13 +116,6 @@
   var print = $('.hb-print');
   if (print) {
     print.addEventListener('click', function () { window.print(); });
-    if (days) {
-      var updatePrint = function () { print.disabled = !days.querySelector('input:checked'); };
-      days.addEventListener('change', updatePrint);
-      window.addEventListener('pageshow', updatePrint);
-      updatePrint();
-      print.hidden = false;
-    }
   }
 
   // Phone menu ------------------------------------------------------------------
