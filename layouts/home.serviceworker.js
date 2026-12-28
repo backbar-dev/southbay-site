@@ -19,6 +19,12 @@ const SITE = {{ dict "access" $d.access "offline" $d.offline "days" $d.offline_d
 // Retire the old articles once. Keep saved tasks across routine rebuilds.
 const PAGES = 'hb-pages-club-tasks';
 const ASSETS = 'hb-assets-club-tasks';
+// South Bay publishes the checklist style and illustrations beside the pages.
+const CLUB_ART = /^\/(?:handbook|racing)\/.+\.(?:css|webp)$/;
+{{ if and hugo.IsProduction site.Params.search.enable -}}
+{{- $index := resources.Get "json/search-data.json" | resources.ExecuteAsTemplate (printf "%s.search-data.json" .Language.Lang) . | minify | fingerprint -}}
+const CLUB_INDEX = {{ $index.RelPermalink | jsonify | safeJS }};
+{{ end -}}
 {{ else -}}
 const PAGES = 'hb-pages';
 const ASSETS = 'hb-assets';
@@ -169,6 +175,15 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/admin')) return;
   if (request.mode === 'navigate') {
     event.respondWith(page(event));
+  {{ if site.Params.club.publicDemo -}}
+  {{ if and hugo.IsProduction site.Params.search.enable -}}
+  } else if (url.pathname !== CLUB_INDEX && /^\/en\.search-data\.min\.[a-f0-9]{64}\.json$/.test(url.pathname)) {
+    // An already open tab can still ask for the old public task index.
+    event.respondWith(fetch(CLUB_INDEX));
+  {{ end -}}
+  } else if (CLUB_ART.test(url.pathname) && savable(url.pathname) && accessOf(url.pathname) === 'public') {
+    event.respondWith(asset(event));
+  {{ end -}}
   } else if (SITE.offline && ASSET_RE.test(url.pathname)) {
     event.respondWith(asset(event));
   }
