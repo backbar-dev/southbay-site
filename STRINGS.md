@@ -10,8 +10,8 @@ Australian English and name the action in link and button labels.
 | Search South Bay | `layouts/_partials/club/shortcuts.html` | Find a task or page, Race-day timetable, Clubroom enquiry for a morning event, Clubroom enquiry with set-up time, Follow the repair of trolley 3 |
 | Home | `layouts/home.html` | South Bay Sailing Club, Visit the Front desk, Plan a sail, Find a trolley, Requests · Morning, Clubroom enquiry, Print race times |
 | Front desk | `layouts/_shortcodes/club-desk.html` | Plan a sail, Find gear or report damage, Ask the club or read replies, Pack for the day, Quick starts |
-| Dinghy gear checklist | `layouts/_shortcodes/club-pack.html` | Dinghy kit, Find in Register, Clear ticks, Print checklist |
-| Brannock Point Regatta 2027 | `content/racing/regatta-2027/index.md`, `layouts/_partials/club/print-days.html` | Race days to print, First start, Print or save as PDF, Both days (TXT), No race days selected |
+| Dinghy gear checklist | `layouts/_shortcodes/club-pack.html` | Dinghy kit, Find in Register, Clear ticks, Print checklist, Ask about missing gear |
+| Brannock Point Regatta 2027 | `content/racing/regatta-2027/index.md`, `layouts/single.html`, `layouts/_partials/club/print-days.html` | Race days to print, First start, Plan regatta practice, Ask about race day, Print or save as PDF, Both days (TXT), No race days selected |
 
 The app links follow the configured URLs. When at least one app is linked,
 the Front desk says “Everyone can see what you enter. Use fictional details
