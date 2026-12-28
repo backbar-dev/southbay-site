@@ -8,10 +8,12 @@
     <div class="content">{{ .Content }}</div>
     {{- $desk := site.GetPage "/handbook" -}}
     <nav class="sb-linked" aria-label="Related tasks">
+      {{ with site.Params.club.bookingsURL }}<a href="{{ . }}?example=regatta" rel="noreferrer">Plan regatta practice</a>{{ end }}
       {{ if eq (partial "hb/section.html" $desk).access "public" }}
       {{ with site.GetPage "/handbook/booking-club-boats" }}<a href="{{ .RelPermalink }}">Pack for the day</a>{{ end }}
       {{ end }}
       {{ with site.Params.club.registerURL }}<a href="{{ . }}?category=dinghy" rel="noreferrer">Check the dinghies</a>{{ end }}
+      {{ with site.Params.club.requestsURL }}<a href="{{ . }}/new?example=race" rel="noreferrer">Ask about race day</a>{{ end }}
     </nav>
   </main>
 </div>

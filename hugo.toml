@@ -165,9 +165,9 @@ theme = "hextra"
   # (backbar-dev/build-journal, /apps/website/).
   journalURL = "https://journal.backbar.run/apps/website/"
   # Link each app only once its public address works.
-  bookingsURL = ""
-  registerURL = ""
-  requestsURL = ""
+  bookingsURL = "https://bookings.demo.backbar.run/bookings"
+  registerURL = "https://register.demo.backbar.run/assets"
+  requestsURL = "https://requests.demo.backbar.run/requests"
   [params.club.feeds]
     # Monitor's public summary (backbar.monitor.api/1). Monitor allows this
     # site's origin to read it (its SITE_ORIGIN setting).

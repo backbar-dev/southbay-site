@@ -49,9 +49,32 @@
   .hb .hb-menu-button { border: 0; padding: 0; min-width: 44px; justify-content: center; }
 }
 .sb-race-links svg { display: none; }
+
+/* Keep the four South Bay destinations in the same slots as the apps. */
+@media screen and (min-width: 700px) and (min-width: 43.75rem) {
+  .hb .hb-header-inner:has(.sb-apps) {
+    display: grid; align-items: center; gap: .5rem;
+    grid-template-columns: minmax(0, 1fr) clamp(22rem, 48vw, 29rem) max(6rem, 50% - 15rem);
+    box-sizing: border-box; min-height: 64px;
+    padding: 10px max(3%, 50% - 46rem);
+    width: 100%; max-width: none;
+  }
+  .hb .hb-header-inner .sb-race-links.sb-apps {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+    order: 0; border: 0; margin: 0;
+  }
+  .hb .sb-apps a {
+    display: flex; align-items: center; justify-content: center;
+    box-sizing: border-box; min-height: 44px; white-space: nowrap;
+    font-size: .9375rem;
+  }
+  .hb .hb-header-inner:has(.sb-apps) .hb-home svg { height: 44px; width: auto; }
+  .hb .hb-header-inner:has(.sb-apps) .sb-wordmark span { margin-top: .1em; }
+  .hb .hb-header-inner:has(.sb-apps) .hb-menu-button { justify-self: end; }
+}
 /* Put the same four destinations under the thumb as in the member apps.
-   Keep the inline menu in short windows and when scripts are unavailable. */
-@media screen and (min-width: 20rem) and (max-width: 699px) and (min-height: 31rem) and (scripting: enabled) {
+   Keep inline links with scripts disabled or very little usable height. */
+@media screen and (min-width: 20rem) and (max-width: 699px) and (min-height: 20rem) and (scripting: enabled) {
   html:has(.sb-apps) {
     --sb-tabs: calc(4rem + env(safe-area-inset-bottom, 0px));
     scroll-padding-bottom: calc(var(--sb-tabs) + .5rem);
