@@ -1,5 +1,6 @@
 {{- /* The drawer filters real links. Specific results use the same fixed
        destinations as the desk and checklist, never the visitor's text. */ -}}
+{{- $packing := .HasShortcode "club-pack" -}}
 {{- $desk := site.GetPage "/handbook" -}}
 {{- $public := eq (partial "hb/section.html" $desk).access "public" -}}
 <nav class="sb-shortcuts" aria-label="Shortcuts">
@@ -20,13 +21,13 @@
     {{ with site.Params.club.registerURL }}
       {{ $register := . }}
       {{ range partial "club/kit.html" $ }}
-        <a data-app="register" hidden href="{{ $register }}?q={{ .query }}" rel="noreferrer"><span>Find a {{ lower .name }}</span> <small>Register</small></a>
+        <a data-app="register" hidden href="{{ $register }}?q={{ .query }}{{ if $packing }}&amp;via=kit{{ end }}" rel="noreferrer"><span>Find a {{ lower .name }}</span> <small>Register</small></a>
       {{ end }}
     {{ end }}
   {{ end }}
   {{ if site.Params.club.publicDemo }}
     {{ with site.Params.club.registerURL }}
-      <a data-app="register" hidden href="{{ . }}/SBSC-TRL-003" rel="noreferrer"><span>Inspect launching trolley 3</span> <small>Register</small></a>
+      <a data-app="register" hidden href="{{ . }}/SBSC-TRL-003{{ if $packing }}?via=kit{{ end }}" rel="noreferrer"><span>Inspect launching trolley 3</span> <small>Register</small></a>
     {{ end }}
   {{ end }}
   {{ with site.Params.club.requestsURL }}
