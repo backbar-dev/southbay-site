@@ -1,8 +1,6 @@
 {{- $club := site.Params.club -}}
 {{- $tasks := partial "club/tasks.html" . -}}
-  {{- if $tasks }}
-  <p class="sb-visit-note">Everyone can see what you enter. Use fictional details only. The demo resets every 12 hours.</p>
-  {{- end }}
+  {{ partial "club/visit-note.html" $tasks }}
   <nav class="sb-desk-links" aria-label="Club tasks">
     {{- $links := $tasks | append (dict "key" "handbook" "tool" "Before you sail" "title" "Pack for the day" "href" ("handbook/booking-club-boats/" | relURL)) }}
     {{- range $links }}

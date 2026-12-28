@@ -14,6 +14,7 @@
   </div>
 
   <nav class="sb-rail" aria-label="Club activities">
+    {{ with $tasks }}<div class="sb-wrap">{{ partial "club/visit-note.html" . }}</div>{{ end }}
     <div class="sb-wrap sb-launch">
       {{- with $c.bookingsURL }}
       <a href="{{ . }}" rel="noreferrer">{{ partial "club/race-icon.html" 0 }}<span><small>Bookings</small> Plan a sail</span></a>
