@@ -126,9 +126,18 @@ def main(argv):
     home = os.path.join(out, "index.html")
     if os.path.exists(home):
         with open(home, encoding="utf-8") as f:
-            for src in re.findall(r'data-src="([^"]*)"', f.read()):
+            html = f.read()
+            for src in re.findall(r'data-src="([^"]*)"', html):
                 if not src.startswith("https://") or "fixture" in src:
                     fail(f"index.html reads a feed from {src!r}, which is not an https address of a real feed", problems)
+
+        # Check the rendered drawer against the independent home-page action.
+        # Both disappear when Requests is unavailable.
+        _, _, rest = html.partition('id="hb-menu"')
+        drawer, _, body = rest.partition('</dialog>')
+        room = r'<a\b[^>]*\shref="([^"]+\?hire=morning#clubroom)"'
+        if not drawer or re.findall(room, drawer) != re.findall(room, body):
+            fail("Check the clubroom shortcut in the home page search drawer.", problems)
 
     # 3. Block generates section access from site.yaml before each build.
     settings = json.loads((Path(ROOT) / "data/site.json").read_text())

@@ -1,0 +1,39 @@
+{{- /* The drawer filters real links. Specific results use the same fixed
+       destinations as the desk and checklist, never the visitor's text. */ -}}
+{{- $desk := site.GetPage "/handbook" -}}
+{{- $public := eq (partial "hb/section.html" $desk).access "public" -}}
+<nav class="sb-shortcuts" aria-label="Shortcuts">
+  {{ with $desk }}<a href="{{ .RelPermalink }}">Front desk</a>{{ end }}
+  {{ with site.GetPage "/racing/regatta-2027" }}
+    <a href="{{ .RelPermalink }}" data-terms="regatta times schedule print">Race-day timetable</a>
+  {{ end }}
+  {{ if $public }}
+    {{ with site.GetPage "/handbook/booking-club-boats" }}
+      <a href="{{ .RelPermalink }}" data-terms="pack kit">Dinghy gear checklist</a>
+    {{ end }}
+  {{ end }}
+  {{ $terms := dict "register" "all equipment" "bookings" "sailing outing" "requests" "messages" }}
+  {{ range partial "club/tasks.html" . }}
+    <a data-app="{{ .key }}" data-terms="{{ index $terms .key }}" href="{{ .href }}" rel="noreferrer"><span>{{ .title }}</span> <small>{{ .tool }}</small></a>
+  {{ end }}
+  {{ if $public }}
+    {{ with site.Params.club.registerURL }}
+      {{ $register := . }}
+      {{ range partial "club/kit.html" $ }}
+        <a data-app="register" hidden href="{{ $register }}?q={{ .query }}" rel="noreferrer"><span>Find a {{ lower .name }}</span> <small>Register</small></a>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if site.Params.club.publicDemo }}
+    {{ with site.Params.club.registerURL }}
+      <a data-app="register" hidden href="{{ . }}/SBSC-TRL-003" rel="noreferrer"><span>Inspect launching trolley 3</span> <small>Register</small></a>
+    {{ end }}
+  {{ end }}
+  {{ with site.Params.club.requestsURL }}
+    <a data-app="requests" href="{{ . }}?hire=morning#clubroom" data-terms="hire book morning" rel="noreferrer"><span>Clubroom enquiry</span> <small>Requests</small></a>
+    <a data-app="requests" hidden href="{{ . }}?hire=setup#clubroom" data-terms="early access setup" rel="noreferrer"><span>Clubroom enquiry with set-up time</span> <small>Requests</small></a>
+    {{ if site.Params.club.publicDemo }}
+    <a data-app="requests" data-terms="launching" href="{{ . }}/01KBP000000000000000000001" rel="noreferrer"><span>Follow the repair of trolley 3</span> <small>Requests</small></a>
+    {{ end }}
+  {{ end }}
+</nav>

@@ -1,5 +1,5 @@
 // The Handbook layout's script: moving around a page, search as you type,
-// the phone menu, and saving pages for offline use. It loads from the site
+// the task drawer, and saving pages for offline use. It loads from the site
 // itself, deferred, and sets no inline style or script, so it runs under a
 // strict Content Security Policy. Every animation stops when the reader
 // asks for reduced motion.
@@ -8,7 +8,6 @@
 
   var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var phone = window.matchMedia('(max-width: 900px)');
   var RECENT_KEY = 'hb-recent';
   var FORGOT_KEY = 'hb-forgot-at';
   var RECENT_MAX = 8;
@@ -118,128 +117,135 @@
     print.addEventListener('click', function () { window.print(); });
   }
 
-  // Phone menu ------------------------------------------------------------------
+  // The dialog keeps keyboard focus inside and returns it to the opener.
   var menu = $('#hb-menu');
   var menuButton = $('.hb-menu-button');
-  var backdrop = $('.hb-backdrop');
-  function openMenu(focusSearch) {
-    if (!menu) return;
-    menu.hidden = false;
-    backdrop.hidden = false;
+  function openMenu() {
+    if (!menu || menu.open) return;
+    menu.showModal();
     menuButton.setAttribute('aria-expanded', 'true');
-    var target = focusSearch ? $('.hb-search-input', menu) : $('.hb-menu-close', menu);
-    if (target) target.focus();
+    menu.scrollTop = 0;
     markSaved();
   }
-  function closeMenu() {
-    if (!menu || menu.hidden) return;
-    menuButton.setAttribute('aria-expanded', 'false');
-    var finish = function () { menu.hidden = true; backdrop.hidden = true; menu.classList.remove('hb-closing'); };
-    if (reduced.matches) { finish(); } else { menu.classList.add('hb-closing'); setTimeout(finish, 180); }
-    menuButton.focus();
-  }
-  if (menuButton) menuButton.addEventListener('click', function () { openMenu(true); });
-  if (backdrop) backdrop.addEventListener('click', closeMenu);
-  // Let the native fragment link move focus after the drawer closes.
-  $$('.sb-shortcuts a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) closeMenu();
+  if (menu && menuButton) {
+    menuButton.addEventListener('click', openMenu);
+    menu.addEventListener('close', function () {
+      if (!menu.open) menuButton.setAttribute('aria-expanded', 'false');
     });
-  });
-  var closeButton = $('.hb-menu-close');
-  if (closeButton) closeButton.addEventListener('click', closeMenu);
-
-  // Search as you type ------------------------------------------------------------
-  var sections = {};
-  $$('.hb-side-sections .hb-section, #hb-menu .hb-section').forEach(function (li) {
-    var chip = $('.hb-chip', li);
-    sections[li.dataset.section] = { cls: (li.className.match(/hb-c[a-z0-9]+/) || ['hb-caccent'])[0], chip: chip ? chip.outerHTML : '' };
-  });
-
-  function escapeHTML(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    menu.addEventListener('click', function (e) {
+      // Also close on ordinary links within this page, before the browser
+      // scrolls to a fragment. Modified clicks leave this tab alone.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.target.closest('a, .hb-menu-close') ||
+          (e.target === menu && e.clientX < menu.getBoundingClientRect().left)) menu.close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.isComposing || e.defaultPrevented) return;
+      if (e.key === 'Escape' && menu.open) {
+        e.preventDefault();
+        menu.close();
+      }
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      e.preventDefault();
+      openMenu();
     });
   }
 
+  // Match configured tasks first. An index hit can point at a whole section
+  // containing several unrelated actions, or be unavailable offline.
   $$('.hb-search').forEach(function (box) {
     var input = $('.hb-search-input', box);
     var list = $('.hb-results', box);
-    var kbd = $('.hb-kbd', box);
-    var active = -1;
+    var shortcuts = $$('.sb-shortcuts a', menu);
     var seq = 0;
-    if (kbd) kbd.addEventListener('click', function () { input.focus(); });
+    var active = -1;
 
-    function close() {
-      // A dismissed query may still be loading the index.
+    function clear() {
       seq++;
+      active = -1;
       list.hidden = true;
       list.replaceChildren();
       input.setAttribute('aria-expanded', 'false');
       input.removeAttribute('aria-activedescendant');
-      active = -1;
     }
     function select(i) {
       var items = $$('li[role="option"]', list);
       items.forEach(function (li, n) { li.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
       active = i;
-      if (items[i]) { input.setAttribute('aria-activedescendant', items[i].id); items[i].scrollIntoView({ block: 'nearest' }); }
+      if (items[i]) {
+        input.setAttribute('aria-activedescendant', items[i].id);
+        items[i].scrollIntoView({ block: 'nearest' });
+      }
     }
-    function render(q, groups) {
-      if (!groups.length) {
+    function pageLink(group) {
+      var match = group.matches[0] || {};
+      var link = document.createElement('a');
+      link.href = match.route || group.route;
+      var title = document.createElement('span');
+      title.textContent = group.title;
+      link.appendChild(title);
+      if (match.title && match.title !== group.title) {
+        var detail = document.createElement('small');
+        detail.textContent = match.title;
+        link.appendChild(detail);
+      }
+      return link;
+    }
+    function show(links, empty) {
+      if (!links.length) {
         var none = document.createElement('li');
-        none.innerHTML = '<p>' + escapeHTML('No page matches “' + q + '”. Try a shorter word.') + '</p>';
+        none.setAttribute('role', 'status');
+        none.textContent = empty;
         list.appendChild(none);
       }
-      groups.slice(0, 8).forEach(function (g, i) {
-        var route = g.route || (g.matches[0] && g.matches[0].route) || '';
-        var first = route.split('/').filter(Boolean)[0] || '';
-        var sec = sections[first] || { cls: 'hb-caccent', chip: '' };
-        var match = g.matches[0] || {};
+      links.forEach(function (link, i) {
         var li = document.createElement('li');
         li.setAttribute('role', 'option');
         li.id = input.id + '-opt-' + i;
-        li.className = sec.cls;
-        li.innerHTML = '<a href="' + escapeHTML(match.route || route) + '"><span class="hb-result-title">' + escapeHTML(g.title) + '</span>' +
-          (match.content ? '<span class="hb-result-text">' + escapeHTML(match.content.slice(0, 140)) + '</span>' : '') + sec.chip + '</a>';
+        link.hidden = false;
+        li.appendChild(link);
         list.appendChild(li);
       });
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-      active = -1;
     }
-    input.addEventListener('focus', function () { if (window.hextraSearch) window.hextraSearch.preload(); });
     input.addEventListener('input', function () {
+      clear();
       var q = input.value.trim();
-      close();
-      if (!q || !window.hextraSearch) return;
+      if (!q) return;
+      var words = q.toLowerCase().split(/\s+/);
+      var matches = shortcuts.filter(function (link) {
+        var text = (link.textContent + ' ' + (link.dataset.terms || '')).toLowerCase();
+        return words.every(function (word) { return text.includes(word); });
+      });
+      if (matches.length) {
+        show(matches.map(function (link) { return link.cloneNode(true); }));
+        return;
+      }
       var mine = seq;
-      window.hextraSearch.search(q).then(function (groups) { if (mine === seq) render(q, groups); }, function () {});
+      var unavailable = 'Page search needs a connection.';
+      if (!window.hextraSearch) { show([], unavailable); return; }
+      window.hextraSearch.search(q).then(function (groups) {
+        if (mine === seq) show(groups.slice(0, 8).map(pageLink), 'No task or page matches. Try a shorter word.');
+      }, function () { if (mine === seq) show([], unavailable); });
     });
     input.addEventListener('keydown', function (e) {
-      var n = $$('li[role="option"]', list).length;
-      if (e.key === 'Escape') { close(); input.blur(); }
-      else if (e.key === 'ArrowDown' && n) { e.preventDefault(); select((active + 1) % n); }
-      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); select(active < 0 ? n - 1 : (active - 1 + n) % n); }
-      else if (e.key === 'Enter' && active >= 0) {
+      if (e.isComposing) return;
+      var links = $$('li a', list);
+      if (!links.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); select((active + 1) % links.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); select(active < 0 ? links.length - 1 : (active - 1 + links.length) % links.length); }
+      else if (e.key === 'Enter') {
         e.preventDefault();
-        var a = $('#' + input.id + '-opt-' + active + ' a', list);
-        if (a) location.href = a.href;
+        links[Math.max(0, active)].click();
       }
     });
-    input.addEventListener('blur', function () { setTimeout(function () { if (!box.contains(document.activeElement)) close(); }, 150); });
-  });
-
-  // The / key focuses the search box; Escape closes the phone menu.
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeMenu(); return; }
-    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    e.preventDefault();
-    if (phone.matches || !$('.hb-header-search')?.offsetWidth) { openMenu(true); return; }
-    var input = $('.hb-header-search .hb-search-input') || $('.hb-search-input');
-    if (input) input.focus();
+    menu.addEventListener('close', function () {
+      if (menu.open) return;
+      input.value = '';
+      clear();
+    });
   });
 
   // Recently viewed -------------------------------------------------------------
@@ -287,16 +293,20 @@
     try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX))); } catch (e) {}
   }
   if (root.dataset.recent === 'true') {
+    var colours = new Map();
+    $$('.hb-side-sections .hb-section').forEach(function (li) {
+      var colour = li.className.match(/hb-c[a-z0-9]+/);
+      if (colour) colours.set(li.dataset.section, colour[0]);
+    });
     var recent = readRecent();
     $$('.hb-recent').forEach(function (box) {
       var ul = $('ul', box);
       recent.forEach(function (r) {
         if (typeof r.path !== 'string' || r.path.charAt(0) !== '/' || r.path.charAt(1) === '/') return;
-        var sec = sections[r.section] || { cls: 'hb-caccent' };
         var li = document.createElement('li');
         var a = document.createElement('a');
         a.href = r.path;
-        a.className = sec.cls;
+        a.className = colours.get(r.section) || 'hb-caccent';
         a.textContent = r.title;
         li.appendChild(a);
         ul.appendChild(li);

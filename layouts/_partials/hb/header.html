@@ -6,25 +6,18 @@
       <span class="sb-wordmark">South Bay<span>Sailing Club</span></span>
     </a>
     <nav class="sb-race-links{{ if eq (len (partial "club/tasks.html" .)) 3 }} sb-apps{{ end }}" aria-label="South Bay">{{ partial "club/destinations.html" . }}</nav>
-    <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu">Search</button>
+    <button class="hb-menu-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="hb-menu">Search</button>
   </div>
 </header>
-<div class="hb-backdrop" hidden></div>
-<nav id="hb-menu" class="hb-menu" aria-label="Search South Bay" hidden>
+<dialog id="hb-menu" class="hb-menu" aria-label="Search South Bay">
   <div class="hb-menu-head">
-    <p class="hb-menu-title">{{ site.Title }}</p>
+    <p class="hb-menu-title">Search <em>South Bay</em></p>
     <button class="hb-menu-close" type="button">Close</button>
   </div>
   {{ partial "hb/search.html" (dict "id" "hb-q-phone") }}
-  <div class="sb-shortcuts">
-    {{ with site.GetPage "/handbook" }}<a href="{{ .RelPermalink }}">Front desk</a>{{ end }}
-    {{ if eq (partial "hb/section.html" (site.GetPage "/handbook")).access "public" }}
-    {{ with site.GetPage "/handbook/booking-club-boats" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
-    {{ end }}
-    {{ with site.GetPage "/racing/regatta-2027" }}<a href="{{ .RelPermalink }}">Race-day timetable</a>{{ end }}
-  </div>
+  {{ partial "club/shortcuts.html" . }}
   <div class="hb-recent" hidden>
     <h2>Recently viewed</h2>
     <ul></ul>
   </div>
-</nav>
+</dialog>
