@@ -7,6 +7,7 @@ Australian English and name the action in link and button labels.
 
 | Page | Source | Main wording |
 |---|---|---|
+| Search South Bay | `layouts/_partials/club/shortcuts.html` | Find a task or page, Race-day timetable, Clubroom enquiry, Clubroom enquiry with set-up time, Follow the repair of trolley 3 |
 | Home | `layouts/home.html` | South Bay Sailing Club, Visit the Front desk, Plan a sail, Find a trolley, Clubroom enquiry, Print race times |
 | Front desk | `layouts/_shortcodes/club-desk.html` | Plan a sail, Find gear or report damage, Ask the club or read replies, Pack for the day, Quick starts |
 | Dinghy gear checklist | `layouts/_shortcodes/club-pack.html` | Dinghy kit, Find in Register, Clear ticks, Print checklist |

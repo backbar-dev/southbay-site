@@ -42,9 +42,6 @@
   grid-template-columns: repeat(2, minmax(0,1fr));
   column-gap: clamp(1.4rem, 3.5vw, 3rem);
 }
-.sb-desk-bookings { --tone: #006754; --wash: #dbf2eb; }
-.sb-desk-register { --tone: #a6370d; --wash: #ffebe2; }
-.sb-desk-requests { --tone: #802050; --wash: #fbe6f1; }
 .sb-desk-handbook { --tone: #234e85; --wash: #e2edfa; }
 .sb-desk-links a {
   display: flex;
