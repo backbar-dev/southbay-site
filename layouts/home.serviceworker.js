@@ -51,6 +51,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     {{ if site.Params.club.publicDemo -}}
     await Promise.all([caches.delete('hb-pages'), caches.delete('hb-assets')]);
+    if (SITE.offline) await pruneClubAssets().catch(() => {});
     {{ end -}}
     if (!SITE.offline) {
       await caches.delete(PAGES);
@@ -147,6 +148,23 @@ async function page(event) {
 // is used first; any other file is fetched first and the saved copy is the
 // fallback. A file the gate answered with the sign-in page is not saved.
 const HASHED_RE = /\.[0-9a-f]{8,}\.[a-z0-9]+$|_hu_[0-9a-f]{12,16}/;
+{{ if site.Params.club.publicDemo -}}
+// Saved club pages can come from different builds. Their HTML names every
+// versioned script, stylesheet and picture directly. Keep all those versions.
+async function pruneClubAssets() {
+  const assets = await caches.open(ASSETS);
+  const keys = await assets.keys();
+  const pages = await caches.open(PAGES);
+  const copies = await pages.matchAll();
+  const html = await Promise.all(copies.map(copy => copy.text()));
+  for (const key of keys) {
+    const path = new URL(key.url).pathname;
+    if (HASHED_RE.test(path) && !html.some(page => page.includes(path))) {
+      await assets.delete(key);
+    }
+  }
+}
+{{ end -}}
 async function asset(event) {
   const cache = await caches.open(ASSETS);
   const hashed = HASHED_RE.test(new URL(event.request.url).pathname);
