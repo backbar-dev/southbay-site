@@ -30,8 +30,8 @@
     {{ end }}
   {{ end }}
   {{ with site.Params.club.requestsURL }}
-    <a data-app="requests" href="{{ . }}?hire=morning#clubroom" data-terms="hire book morning" rel="noreferrer"><span>Clubroom enquiry</span> <small>Requests</small></a>
-    <a data-app="requests" hidden href="{{ . }}?hire=setup#clubroom" data-terms="early access setup" rel="noreferrer"><span>Clubroom enquiry with set-up time</span> <small>Requests</small></a>
+    <a data-app="requests" href="{{ . }}?hire=morning#clubroom" data-terms="hire booking" rel="noreferrer"><span>Clubroom enquiry for a morning event</span> <small>Requests</small></a>
+    <a data-app="requests" hidden href="{{ . }}?hire=setup#clubroom" data-terms="hire booking early access setup" rel="noreferrer"><span>Clubroom enquiry with set-up time</span> <small>Requests</small></a>
     {{ if site.Params.club.publicDemo }}
     <a data-app="requests" data-terms="launching" href="{{ . }}/01KBP000000000000000000001" rel="noreferrer"><span>Follow the repair of trolley 3</span> <small>Requests</small></a>
     {{ end }}

@@ -8,6 +8,20 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
+def early_choices(page, origin):
+    # A missed feed script must not cost a member their ticks on the next visit.
+    for path, selector, checked in (
+        ("/handbook/booking-club-boats/", 'input[value="training sail"]', True),
+        ("/racing/regatta-2027/", 'input[name="race-day"]', False),
+    ):
+        page.route("**/js/club.min.*.js", lambda route: route.abort(), times=1)
+        page.goto(origin + path)
+        choice = page.locator(selector).first
+        choice.set_checked(checked)
+        page.reload()
+        expect(choice).to_be_checked(checked=checked)
+
+
 def visit(browser, origin, width):
     page = browser.new_page(viewport={"width": width, "height": 800},
                             reduced_motion="reduce", service_workers="block")
@@ -42,8 +56,7 @@ def visit(browser, origin, width):
     expect(options.first).to_be_visible()
     search.press("ArrowUp")
     expect(options.last).to_have_attribute("aria-selected", "true")
-    title = page.locator(".hb-result-title", has_text="Brannock Point Regatta 2027")
-    regatta = options.filter(has=title).first
+    regatta = options.filter(has_text="Race-day timetable")
     expect(regatta).to_be_visible()
     for _ in range(options.count()):
         search.press("ArrowDown")
@@ -57,6 +70,7 @@ def visit(browser, origin, width):
         page.get_by_role("link", name="Both days (TXT)").click()
     assert handout.value.suggested_filename == "visitor-handout.txt"
     assert "Brannock Point Regatta 2027" in handout.value.path().read_text()
+    early_choices(page, origin)
     print(width, "PASS", page.url)
     page.close()
 

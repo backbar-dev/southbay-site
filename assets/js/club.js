@@ -360,42 +360,7 @@
     }).catch(function () { unavailable(section, kind); });
   }
 
-  // Remember only the ticked items in this tab while a member visits another app.
-  function rememberTicks(group, key) {
-    var items = Array.from(group.querySelectorAll('input[type="checkbox"]'));
-    var output = group.querySelector("output");
-    var print = group.querySelector(".hb-print");
-    function paint() {
-      var picked = items.filter(function (item) { return item.checked; });
-      if (output) output.textContent = picked.length + " of " + items.length + " packed";
-      else print.disabled = !picked.length;
-      return picked;
-    }
-    function save() {
-      var values = paint().map(function (item) { return item.value; });
-      try { sessionStorage.setItem(key, JSON.stringify(values)); }
-      catch (_) { /* Both lists also work without storage. */ }
-    }
-    function restore() {
-      try {
-        var saved = JSON.parse(sessionStorage.getItem(key));
-        if (Array.isArray(saved)) items.forEach(function (item) { item.checked = saved.includes(item.value); });
-      } catch (_) {}
-      paint();
-    }
-    // Back may restore an older copy of the page after a later visit.
-    window.addEventListener("pageshow", restore);
-    group.addEventListener("change", save);
-    group.addEventListener("reset", function () { requestAnimationFrame(save); });
-    print.hidden = false;
-    restore();
-  }
-
   function start() {
-    var kit = document.querySelector(".sb-pack");
-    if (kit) rememberTicks(kit, "southbay-kit-1");
-    var days = document.querySelector(".sb-race-days");
-    if (days) rememberTicks(days, "southbay-days-" + days.querySelector("input").value);
     var home = document.querySelector(".sb-home");
     var header = document.querySelector(".hb-header");
     if (home && header && "ResizeObserver" in window) {
