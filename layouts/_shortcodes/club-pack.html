@@ -21,6 +21,5 @@
   </form>
   <nav class="sb-linked" aria-label="Related tasks">
     {{ with $club.bookingsURL }}<a href="{{ . }}" rel="noreferrer">View or change sailing plans</a>{{ end }}
-    {{ with $club.requestsURL }}<a href="{{ . }}/new" rel="noreferrer">Ask about missing gear</a>{{ end }}
     <a href="{{ "racing/regatta-2027/" | relURL }}">Choose race days to print</a>
   </nav>

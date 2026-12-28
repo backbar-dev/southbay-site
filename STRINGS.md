@@ -7,14 +7,14 @@ Australian English and name the action in link and button labels.
 
 | Page | Source | Main wording |
 |---|---|---|
-| Home | `layouts/home.html` | South Bay Sailing Club, Visit the Front desk, Plan a sail, Find a trolley, Enquire about the clubroom, Choose race days to print |
+| Home | `layouts/home.html` | South Bay Sailing Club, Visit the Front desk, Plan a sail, Find a trolley, Clubroom enquiry, Print race times |
 | Front desk | `layouts/_shortcodes/club-desk.html` | Plan a sail, Find gear or report damage, Ask the club or read replies, Pack for the day, Quick starts |
 | Dinghy gear checklist | `layouts/_shortcodes/club-pack.html` | Dinghy kit, Find in Register, Clear ticks, Print checklist |
 | Brannock Point Regatta 2027 | `content/racing/regatta-2027/index.md`, `layouts/_partials/club/print-days.html` | Race days to print, First start, Print or save as PDF, Both days (TXT), No race days selected |
 
 The app links follow the configured URLs. When at least one app is linked,
-the Front desk says “This demo is shared. Use fictional details only. Records
-reset every 12 hours.”
+the Front desk says “Everyone can see what you enter. Use fictional details
+only. The demo resets every 12 hours.”
 
 The footer reads “A fictional sailing club running on Backbar.” The race
 page and the text handout take the first starts from

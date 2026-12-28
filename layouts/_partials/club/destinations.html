@@ -1,6 +1,6 @@
 {{- with site.GetPage "/handbook" }}
-<a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>Front desk</a>
+<a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ else if not $.IsHome }} aria-current="location"{{ end }}>{{ partial "club/switch-icon.html" "desk" }}Front desk</a>
 {{- end }}
 {{- range partial "club/tasks.html" . }}
-<a href="{{ .href }}" rel="noreferrer">{{ .tool }}</a>
+<a href="{{ .href }}" rel="noreferrer">{{ partial "club/switch-icon.html" .key }}{{ .tool }}</a>
 {{- end }}

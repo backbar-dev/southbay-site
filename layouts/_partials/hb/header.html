@@ -5,7 +5,7 @@
       {{ partial "club/burgee.html" . }}
       <span class="sb-wordmark">South Bay<span>Sailing Club</span></span>
     </a>
-    <nav class="sb-race-links" aria-label="South Bay">{{ partial "club/destinations.html" . }}</nav>
+    <nav class="sb-race-links{{ if eq (len (partial "club/tasks.html" .)) 3 }} sb-apps{{ end }}" aria-label="South Bay">{{ partial "club/destinations.html" . }}</nav>
     <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu">Search</button>
   </div>
 </header>
