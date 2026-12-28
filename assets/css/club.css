@@ -126,6 +126,14 @@
 .sb-home .sb-notice:hover { color: #fff; background: #a32e1c; }
 .sb-home .sb-notice:focus-visible { outline-color: var(--brand-ink); }
 .sb-rail { color: #fff; background: #102f45; }
+.sb-rail .sb-visit-note {
+  margin: 0;
+  padding-block: .85rem;
+  border-bottom: 1px solid #ffffff36;
+  color: #d5edf2;
+  font: 500 .95rem/1.45 var(--sb-sans);
+  text-wrap: balance;
+}
 .sb-launch { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 .sb-launch a {
   display: flex; gap: 1rem; align-items: center;

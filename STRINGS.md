@@ -14,8 +14,9 @@ Australian English and name the action in link and button labels.
 | Brannock Point Regatta 2027 | `content/racing/regatta-2027/index.md`, `layouts/single.html`, `layouts/_partials/club/print-days.html` | Race days to print, First start, Plan regatta practice, Ask about race day, Print or save as PDF, Both days (TXT), No race days selected |
 
 The app links follow the configured URLs. When at least one app is linked,
-the Front desk says “Everyone can see what you enter. Use fictional details
-only. The demo resets every 12 hours.”
+the home page and Front desk use the same notice from
+`layouts/_partials/club/visit-note.html` before the tasks. “Everyone can see
+what you enter. Use fictional details only. The demo resets every 12 hours.”
 
 The footer reads “A fictional sailing club running on Backbar.” The race
 page and the text handout take the first starts from
