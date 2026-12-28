@@ -85,7 +85,9 @@
   // Landing highlight on the heading a link points to --------------------------
   function land() {
     if (!location.hash) return;
-    var el = headingOf(decodeURIComponent(location.hash.slice(1)));
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var el = headingOf(id);
     if (!el || !/^H[2-4]$/.test(el.tagName)) return;
     el.classList.add('hb-landed');
     setTimeout(function () { el.classList.remove('hb-landed'); }, 1100);
@@ -256,7 +258,15 @@
   // access card is never recorded, and opening one clears the list, because
   // the device is then being used by someone else.
   function readRecent() {
-    try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch (e) { return []; }
+    try {
+      var entries = JSON.parse(localStorage.getItem(RECENT_KEY));
+      if (!Array.isArray(entries)) return [];
+      return entries.filter(function (r) {
+        // Only paths this site records. Browsers also treat a backslash as a slash.
+        return r && typeof r.title === 'string' && typeof r.path === 'string' &&
+          r.path.startsWith('/') && !r.path.startsWith('//') && !/[\\\x00-\x20]/.test(r.path);
+      }).slice(0, RECENT_MAX);
+    } catch (e) { return []; }
   }
   function clearRecent() {
     try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
@@ -303,7 +313,6 @@
     $$('.hb-recent').forEach(function (box) {
       var ul = $('ul', box);
       recent.forEach(function (r) {
-        if (typeof r.path !== 'string' || r.path.charAt(0) !== '/' || r.path.charAt(1) === '/') return;
         var li = document.createElement('li');
         var a = document.createElement('a');
         a.href = r.path;
