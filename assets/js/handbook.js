@@ -115,6 +115,7 @@
   var print = $('.hb-print');
   if (print) {
     print.addEventListener('click', function () { window.print(); });
+    print.hidden = false;
   }
 
   // The dialog keeps keyboard focus inside and returns it to the opener.
