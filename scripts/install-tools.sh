@@ -14,7 +14,7 @@ make block
 hugo_version="$(tr -d '[:space:]' < .hugo-version)"
 
 case "$hugo_version" in
-  0.173.1) hugo_sha256=0cc7262712d5e0da6a391c2d50d5aad54c49a7a42cb5e26c34a0ff7621eb3ab7 ;;
+  0.173.2) hugo_sha256=39c0e752107a8c38249cc44d5202c702b449a691619f977c4d011bec052c8d02 ;;
   *) echo "install-tools.sh: no checksum is recorded for Hugo $hugo_version; add it here" >&2; exit 1 ;;
 esac
 gitleaks_version=8.30.1
