@@ -9,7 +9,7 @@ Australian English and name the action in link and button labels.
 |---|---|---|
 | Search South Bay | `layouts/_partials/club/shortcuts.html` | Find a task or page, Reserve a dinghy, My reservations, Race-day timetable, Clubroom enquiry for a morning event, Clubroom enquiry with set-up time, Follow the repair of trolley 3 |
 | Home | `layouts/home.html` | South Bay Sailing Club, Visit the Front desk, Reserve a dinghy, Bookings · No boat held, Plan a sail, Find a trolley, Requests · Morning, Clubroom enquiry, Print race times |
-| Front desk | `layouts/_shortcodes/club-desk.html` | Plan a sail without reserving, Find gear or report damage, Ask the club or read replies, Pack for the day, Quick starts, Weekend sailing |
+| Front desk | `layouts/_shortcodes/club-desk.html` | Weekend sailing, Reserve a dinghy, My reservations, Plan a sail without reserving, Find gear or report damage, Ask the club or read replies, Pack for the day, Quick starts |
 | Dinghy gear checklist | `layouts/_shortcodes/club-pack.html` | Dinghy kit, My reservations, Find in Register, Clear ticks, Print checklist, Ask about missing gear |
 | Brannock Point Regatta 2027 | `content/racing/regatta-2027/index.md`, `layouts/single.html`, `layouts/_partials/club/print-days.html` | Race days to print, First start, Plan regatta practice, Ask about race day, Print or save as PDF, Both days (TXT), No race days selected |
 

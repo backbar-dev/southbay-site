@@ -94,6 +94,18 @@ def visit(browser, origin, width):
         page.get_by_role("link", name="Both days (TXT)").click()
     assert handout.value.suggested_filename == "visitor-handout.txt"
     assert "Brannock Point Regatta 2027" in handout.value.path().read_text()
+
+    page.goto(origin + "/handbook/")
+    page.evaluate("document.fonts.ready")
+    for name, path in (("Reserve a dinghy", "/assets?category=dinghy&status=Available"),
+                       ("My reservations", "/reservations")):
+        action = page.get_by_role("main").get_by_role("link", name=name, exact=True)
+        expect(action).to_have_attribute("href", register + path)
+        expect(action).to_be_in_viewport(ratio=1)
+        if width in (320, 390):
+            # The fixed phone bar can cover a link still inside the viewport.
+            rect = action.bounding_box()
+            assert rect["y"] + rect["height"] <= page.locator(".sb-apps").bounding_box()["y"]
     early_choices(page, origin)
     print(width, "PASS", page.url)
     page.close()
