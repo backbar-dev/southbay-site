@@ -6,7 +6,7 @@
   {{- $register = printf "%s?via=kit" $register -}}
 {{- end -}}
 {{- $tasks := slice
-  (dict "key" "bookings" "tool" "Bookings" "title" "Plan a sail" "href" $club.bookingsURL)
+  (dict "key" "bookings" "tool" "Bookings" "title" "Plan a sail without reserving" "href" $club.bookingsURL)
   (dict "key" "register" "tool" "Register" "title" "Find gear or report damage" "href" $register)
   (dict "key" "requests" "tool" "Requests" "title" "Ask the club or read replies" "href" $club.requestsURL)
 -}}

@@ -227,6 +227,14 @@
       var matches = shortcuts.filter(function (link) {
         return containsWords(link.textContent + ' ' + (link.dataset.terms || ''));
       });
+      // “Book a sail” describes a task. Give the verb priority over
+      // the partial match in the app name “Bookings”.
+      if (words.includes('book')) {
+        var task = matches.find(function (link) {
+          return (link.dataset.terms || '').split(' ').includes('book');
+        });
+        if (task) matches = [task].concat(matches.filter(function (link) { return link !== task; }));
+      }
       if (!matches.length && pages.length) {
         matches = pages.filter(function (link) { return containsWords(link.dataset.page); });
       }
