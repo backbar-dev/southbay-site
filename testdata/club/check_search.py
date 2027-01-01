@@ -43,6 +43,9 @@ def visit(browser, origin, width):
         ("booking", bookings),
         ("register", register + "/assets"),
         ("reserve a dinghy", register + "/assets?category=dinghy&status=Available"),
+        ("book a sail", register + "/assets?category=dinghy&status=Available"),
+        ("dinghy booking", register + "/assets?category=dinghy&status=Available"),
+        ("save a plan", bookings),
         ("my reservations", register + "/reservations"),
     ):
         search.fill(query)
