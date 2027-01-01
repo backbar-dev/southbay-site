@@ -3,14 +3,17 @@
 {{- $packing := .HasShortcode "club-pack" -}}
 {{- $desk := site.GetPage "/handbook" -}}
 {{- $public := eq (partial "hb/section.html" $desk).access "public" -}}
+{{- /* Only the public export includes page text. Keep access decisions
+       with the page, even if a section later becomes restricted. */ -}}
+{{- $demo := site.Params.club.publicDemo -}}
 <nav class="sb-shortcuts" aria-label="Shortcuts">
-  {{ with $desk }}<a href="{{ .RelPermalink }}">Front desk</a>{{ end }}
+  {{ with $desk }}<a href="{{ .RelPermalink }}"{{ if and $demo $public }} data-page="{{ .Title }} {{ .Plain }}"{{ end }}>Front desk</a>{{ end }}
   {{ with site.GetPage "/racing/regatta-2027" }}
-    <a href="{{ .RelPermalink }}" data-terms="regatta times schedule print">Race-day timetable</a>
+    <a href="{{ .RelPermalink }}" data-terms="brannock point regatta times schedule print"{{ if and $demo (eq (partial "hb/section.html" .).access "public") }} data-page="{{ .Title }} {{ .Plain }}"{{ end }}>Race-day timetable</a>
   {{ end }}
   {{ if $public }}
     {{ with site.GetPage "/handbook/booking-club-boats" }}
-      <a href="{{ .RelPermalink }}" data-terms="pack kit">Dinghy gear checklist</a>
+      <a href="{{ .RelPermalink }}" data-terms="pack kit"{{ if $demo }} data-page="{{ .Title }} {{ .Plain }}"{{ end }}>Dinghy gear checklist</a>
     {{ end }}
   {{ end }}
   {{ $terms := dict "register" "all equipment" "bookings" "sailing outing" "requests" "messages" }}

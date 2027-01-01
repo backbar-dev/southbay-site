@@ -161,6 +161,7 @@
     var input = $('.hb-search-input', box);
     var list = $('.hb-results', box);
     var shortcuts = $$('.sb-shortcuts a', menu);
+    var pages = shortcuts.filter(function (link) { return link.hasAttribute('data-page'); });
     var seq = 0;
     var active = -1;
 
@@ -218,19 +219,26 @@
       var q = input.value.trim();
       if (!q) return;
       var words = q.toLowerCase().split(/\s+/);
-      var matches = shortcuts.filter(function (link) {
-        var text = (link.textContent + ' ' + (link.dataset.terms || '')).toLowerCase();
+      var empty = 'No task or page matches. Try a shorter word.';
+      function containsWords(text) {
+        text = text.toLowerCase();
         return words.every(function (word) { return text.includes(word); });
+      }
+      var matches = shortcuts.filter(function (link) {
+        return containsWords(link.textContent + ' ' + (link.dataset.terms || ''));
       });
-      if (matches.length) {
-        show(matches.map(function (link) { return link.cloneNode(true); }));
+      if (!matches.length && pages.length) {
+        matches = pages.filter(function (link) { return containsWords(link.dataset.page); });
+      }
+      if (matches.length || pages.length) {
+        show(matches.map(function (link) { return link.cloneNode(true); }), empty);
         return;
       }
       var mine = seq;
       var unavailable = 'Page search needs a connection.';
       if (!window.hextraSearch) { show([], unavailable); return; }
       window.hextraSearch.search(q).then(function (groups) {
-        if (mine === seq) show(groups.slice(0, 8).map(pageLink), 'No task or page matches. Try a shorter word.');
+        if (mine === seq) show(groups.slice(0, 8).map(pageLink), empty);
       }, function () { if (mine === seq) show([], unavailable); });
     });
     input.addEventListener('keydown', function (e) {
