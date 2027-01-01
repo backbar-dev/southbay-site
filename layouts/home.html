@@ -6,7 +6,7 @@
 {{- $tasks := partial "club/tasks.html" . -}}
 <main id="content" class="sb-home">
   <div class="sb-scene">
-    {{ partial "club/poster.html" $race }}
+    {{ partial "club/poster.html" (dict "race" $race "home" true) }}
     <div class="sb-invitation">
       <p class="sb-date-flag">{{ partial "club/signal.html" . }}Brannock Point</p>
       <h1>South Bay<br><em>Sailing Club</em></h1>

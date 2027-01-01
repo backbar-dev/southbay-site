@@ -1,10 +1,15 @@
 {{ define "main" }}
 <main id="content" class="sb-desk">
   <header class="sb-desk-cover">
+    {{- if site.Params.club.publicDemo }}
+    {{- /* Reuse the home page's exact image candidates on the public trail. */}}
+    {{ partial "club/poster.html" (dict "race" (site.GetPage "/racing/regatta-2027") "home" false) }}
+    {{- else }}
     <picture>
       <source media="(max-width: 40rem)" srcset="{{ (.Resources.Get "cove.webp").RelPermalink }}">
       <img src="{{ (.Resources.Get "sea.webp").RelPermalink }}" width="1920" height="819" fetchpriority="high" alt="">
     </picture>
+    {{- end }}
     <h1>Front <em>desk</em></h1>
   </header>
   {{ .Content }}

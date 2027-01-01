@@ -35,11 +35,14 @@
   <link rel="stylesheet" href="{{ "brands/fonts/fonts.css" | relURL }}" />
 {{- end }}
 {{- if $brand.v2 }}
-  {{- /* The pack's heading and body faces, fetched early so the first view is
-    drawn in them, when vps-site-brands serves them; each file is the face's
-    name without spaces, then -Variable.woff2. */ -}}
+  {{- /* The club home, Front desk and packing list use --sb-serif and
+    --sb-sans for their first screen. Reader pages use the pack's type. */ -}}
+  {{- $faces := slice $brand.info.type.heading $brand.info.type.body -}}
+  {{- if and (eq $brand.name "sailcloth") (or .IsHome (eq .Section "handbook")) -}}
+    {{- $faces = slice "Source Serif 4" "Figtree" -}}
+  {{- end -}}
   {{- $kitFaces := slice "Atkinson Hyperlegible Next" "Figtree" "Public Sans" "Unbounded" "Source Serif 4" "IBM Plex Sans" "Source Sans 3" -}}
-  {{- range uniq (slice $brand.info.type.heading $brand.info.type.body) }}{{ if in $kitFaces . }}
+  {{- range uniq $faces }}{{ if in $kitFaces . }}
   <link rel="preload" href="{{ printf "brands/fonts/%s-Variable.woff2" (replace . " " "") | relURL }}" as="font" type="font/woff2" crossorigin />
   {{- end }}{{ end }}
 {{- end }}
