@@ -16,6 +16,13 @@
   --sb-signal: #ae341f;
   --sb-gutter: 6.3vw;
 }
+/* Avoid fetching the reader's other two fonts just for the footer,
+   search and shared controls on the club's task pages. */
+:root[data-brand="sailcloth"][data-section=""]:not([data-kind]),
+:root[data-brand="sailcloth"][data-section="handbook"] {
+  --brand-font-heading: var(--sb-serif);
+  --brand-font-body: var(--sb-sans);
+}
 .hb .hb-header { color: var(--brand-ink); background: var(--brand-ground); box-shadow: 0 1px 0 #102e4524; }
 .hb .hb-header::after { display: none; }
 .hb .hb-header-inner, .sb-wrap { box-sizing: border-box; width: calc(100% - 2 * var(--sb-gutter)); max-width: 92rem; margin: auto; }
