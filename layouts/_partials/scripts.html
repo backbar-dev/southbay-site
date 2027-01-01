@@ -1,7 +1,7 @@
-{{- /* Project override of Hextra's scripts partial. It keeps the theme's core
-  scripts (tabs, code copy) and the search index, drops the search dialog,
-  which the Handbook header replaces with its own search box, and adds the
-  Handbook script. Nothing loads from another site. */ -}}
+{{- /* South Bay overrides Hextra's scripts. The public export has three pages
+  to search directly in the drawer, no feeds and no theme widgets. Keep
+  the Handbook for keyboard controls, printing and offline use. */ -}}
+{{- if not site.Params.club.publicDemo -}}
 {{- /* The theme's core scripts that the page content uses: code copy, tabs,
   file trees, task lists and alerts. The ones for the theme's own navbar,
   sidebar, table of contents and back-to-top button are left out, because
@@ -22,12 +22,14 @@
   {{- end }}
     <script defer src="{{ $jsSearch.RelPermalink }}"{{ with $jsSearch.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
 {{- end -}}
+{{- end -}}
 {{- $hb := resources.Get "js/handbook.js" -}}
 {{- if hugo.IsProduction }}{{ $hb = $hb | minify | fingerprint }}{{ end }}
 <script defer src="{{ $hb.RelPermalink }}"{{ with $hb.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
-{{- /* South Bay: the noticeboard and the live strip fetch their feeds. */ -}}
+{{- if and .IsHome (not site.Params.club.publicDemo) -}}
 {{- with resources.Get "js/club.js" -}}
   {{- $club := . -}}
   {{- if hugo.IsProduction }}{{ $club = $club | minify | fingerprint }}{{ end }}
 <script defer src="{{ $club.RelPermalink }}"{{ with $club.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{- end -}}
 {{- end -}}

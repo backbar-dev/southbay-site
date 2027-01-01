@@ -9,12 +9,11 @@ from playwright.sync_api import expect, sync_playwright
 
 
 def early_choices(page, origin):
-    # A missed feed script must not cost a member their ticks on the next visit.
+    # Both tasks keep their ticks without loading the normal site’s feeds.
     for path, selector, checked in (
         ("/handbook/booking-club-boats/", 'input[value="training sail"]', True),
         ("/racing/regatta-2027/", 'input[name="race-day"]', False),
     ):
-        page.route("**/js/club.min.*.js", lambda route: route.abort(), times=1)
         page.goto(origin + path)
         choice = page.locator(selector).first
         choice.set_checked(checked)
@@ -33,14 +32,24 @@ def visit(browser, origin, width):
     expect(search).to_have_count(1)
     box = page.locator(".hb-search:has(input:focus)")
     options = box.get_by_role("option")
-    # Dismiss in the same event turn, before the real index answers.
-    search.evaluate("""async input => {
+    # The public drawer has the text of all three pages, including words
+    # outside the task labels. Search must work without another request.
+    page.context.set_offline(True)
+    search.fill("sail loft")
+    expect(options.filter(has_text="Dinghy gear checklist")).to_have_count(1)
+    search.fill("Sunday 24")
+    expect(options.filter(has_text="Race-day timetable")).to_have_count(1)
+    search.fill("fictional details")
+    expect(options.filter(has_text="Front desk")).to_have_count(1)
+    search.fill("zzzzzzz")
+    expect(box.get_by_role("status")).to_contain_text("No task or page matches")
+    search.evaluate("""input => {
         input.value = 'Brannock';
         input.dispatchEvent(new Event('input'));
         input.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
-        await window.hextraSearch.search('Brannock');
     }""")
     expect(page.locator('.hb-search-input[aria-expanded=true]')).to_have_count(0)
+    page.context.set_offline(False)
     page.keyboard.press("/")
     search.fill("Brannock Point")
     expect(options.first).to_be_visible()
