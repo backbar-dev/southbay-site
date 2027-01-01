@@ -1,0 +1,10 @@
+{{- /* Only the shared demo connects the Bookings picker to Register. */ -}}
+{{- $c := site.Params.club -}}
+{{- $catalogue := strings.TrimSuffix "/" ($c.registerURL | default "") -}}
+{{- $links := dict "choose" "" "list" "" -}}
+{{- if and $c.publicDemo $c.bookingsURL (strings.HasSuffix $catalogue "/assets") -}}
+  {{- $links = dict
+    "choose" (printf "%s?category=dinghy&status=Available" $catalogue)
+    "list" (printf "%s/reservations" (strings.TrimSuffix "/assets" $catalogue)) -}}
+{{- end -}}
+{{- return $links -}}
