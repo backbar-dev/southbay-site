@@ -34,6 +34,21 @@
 }
 .sb-desk h1 em { color: #bf341c; font-weight: 620; }
 .sb-desk :is(a:focus-visible,button:focus-visible) { outline: 3px solid var(--brand-focus); outline-offset: 3px; }
+.sb-sailing {
+  margin-top: 1rem;
+  gap: .5rem 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--brand-rule);
+}
+.sb-sailing a:first-child {
+  gap: .75em;
+  padding: 0 1rem;
+  border-radius: 4px;
+  background: var(--brand-ink);
+  color: #fff;
+  text-decoration: none;
+}
+.sb-sailing a:first-child:hover { background: var(--sb-signal); }
 .sb-desk-links {
   list-style: none;
   margin: 0;

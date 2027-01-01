@@ -2,6 +2,12 @@
 {{- $dinghies := partial "club/dinghies.html" . -}}
 {{- $tasks := partial "club/tasks.html" . -}}
   {{ partial "club/visit-note.html" $tasks }}
+  {{- if $dinghies.choose }}
+  <nav class="sb-linked sb-sailing" aria-label="Weekend sailing">
+    <a href="{{ $dinghies.choose }}" rel="noreferrer">Reserve a dinghy <span aria-hidden="true">→</span></a>
+    <a href="{{ $dinghies.list }}" rel="noreferrer">My reservations</a>
+  </nav>
+  {{- end }}
   <nav class="sb-desk-links" aria-label="Club tasks">
     {{- $links := $tasks | append (dict "key" "handbook" "tool" "Before you sail" "title" "Pack for the day" "href" ("handbook/booking-club-boats/" | relURL)) }}
     {{- range $links }}
@@ -14,13 +20,6 @@
   </nav>
   <section class="sb-quick" aria-labelledby="shortcuts">
     <h2 id="shortcuts">Quick starts</h2>
-    {{- if $dinghies.choose }}
-    <div>
-      <h3>Weekend sailing</h3>
-      <a href="{{ $dinghies.choose }}" rel="noreferrer">Reserve a dinghy</a>
-      <a href="{{ $dinghies.list }}" rel="noreferrer">My reservations</a>
-    </div>
-    {{- end }}
     {{- with $club.requestsURL }}
     <div id="hiring-the-clubroom">
       <h3>Clubroom enquiry</h3>
