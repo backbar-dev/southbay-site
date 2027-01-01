@@ -1,4 +1,5 @@
 {{- $club := site.Params.club -}}
+{{- $dinghies := partial "club/dinghies.html" . -}}
   <form class="sb-pack" autocomplete="off">
     <fieldset>
       <legend>Dinghy kit</legend>
@@ -16,6 +17,7 @@
     </div>
   </form>
   <nav class="sb-linked" aria-label="Related tasks">
+    {{ if $dinghies.list }}<a href="{{ $dinghies.list }}" rel="noreferrer">My reservations</a>{{ end }}
     {{ with $club.bookingsURL }}<a href="{{ . }}" rel="noreferrer">View or change sailing plans</a>{{ end }}
     {{ with $club.requestsURL }}<a href="{{ . }}/new?example=gear" rel="noreferrer">Ask about missing gear</a>{{ end }}
     <a href="{{ "racing/regatta-2027/" | relURL }}">Choose race days to print</a>

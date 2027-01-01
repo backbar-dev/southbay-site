@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{- $c := site.Params.club -}}
+{{- $dinghies := partial "club/dinghies.html" . -}}
 {{- $desk := site.GetPage "/handbook" -}}
 {{- $race := site.GetPage "/racing/regatta-2027" -}}
 {{- $tasks := partial "club/tasks.html" . -}}
@@ -16,11 +17,16 @@
   <nav class="sb-rail" aria-label="Club activities">
     {{ with $tasks }}<div class="sb-wrap">{{ partial "club/visit-note.html" . }}</div>{{ end }}
     <div class="sb-wrap sb-launch">
+      {{- if $dinghies.choose }}
+      <a href="{{ $dinghies.choose }}" rel="noreferrer">{{ partial "club/race-icon.html" 0 }}<span><small>Register</small> Reserve a dinghy</span></a>
+      <a href="{{ $c.bookingsURL }}" rel="noreferrer">{{ partial "club/race-icon.html" 2 }}<span><small>Bookings</small> Plan a sail</span></a>
+      {{- else }}
       {{- with $c.bookingsURL }}
       <a href="{{ . }}" rel="noreferrer">{{ partial "club/race-icon.html" 0 }}<span><small>Bookings</small> Plan a sail</span></a>
       {{- end }}
       {{- with $c.registerURL }}
       <a href="{{ . }}?q=trolley" rel="noreferrer">{{ partial "club/race-icon.html" 2 }}<span><small>Register</small> Find a trolley</span></a>
+      {{- end }}
       {{- end }}
       {{- with $c.requestsURL }}
       <a id="hiring-the-clubroom" href="{{ . }}?hire=morning#clubroom" rel="noreferrer">{{ partial "club/race-icon.html" 3 }}<span><small>Requests · Morning</small> Clubroom enquiry</span></a>

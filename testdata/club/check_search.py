@@ -35,6 +35,18 @@ def visit(browser, origin, width):
     # The public drawer has the text of all three pages, including words
     # outside the task labels. Search must work without another request.
     page.context.set_offline(True)
+    # Enter opens the first match. Broad queries still select each app.
+    register = "https://register.demo.backbar.run"
+    bookings = "https://bookings.demo.backbar.run/bookings"
+    for query, destination in (
+        ("sail", bookings),
+        ("booking", bookings),
+        ("register", register + "/assets"),
+        ("reserve a dinghy", register + "/assets?category=dinghy&status=Available"),
+        ("my reservations", register + "/reservations"),
+    ):
+        search.fill(query)
+        expect(options.first.locator("a")).to_have_attribute("href", destination)
     search.fill("sail loft")
     expect(options.filter(has_text="Dinghy gear checklist")).to_have_count(1)
     search.fill("Sunday 24")

@@ -1,5 +1,6 @@
 {{- /* The drawer filters real links. Specific results use the same fixed
        destinations as the desk and checklist, never the visitor's text. */ -}}
+{{- $dinghies := partial "club/dinghies.html" . -}}
 {{- $packing := .HasShortcode "club-pack" -}}
 {{- $desk := site.GetPage "/handbook" -}}
 {{- $public := eq (partial "hb/section.html" $desk).access "public" -}}
@@ -13,12 +14,17 @@
   {{ end }}
   {{ if $public }}
     {{ with site.GetPage "/handbook/booking-club-boats" }}
-      <a href="{{ .RelPermalink }}" data-terms="pack kit"{{ if $demo }} data-page="{{ .Title }} {{ .Plain }}"{{ end }}>Dinghy gear checklist</a>
+      <a href="{{ .RelPermalink }}" data-terms="pack kit"{{ if and $demo (eq (partial "hb/section.html" .).access "public") }} data-page="{{ .Title }} {{ .Plain }}"{{ end }}>Dinghy gear checklist</a>
     {{ end }}
   {{ end }}
   {{ $terms := dict "register" "all equipment" "bookings" "sailing outing" "requests" "messages" }}
   {{ range partial "club/tasks.html" . }}
     <a data-app="{{ .key }}" data-terms="{{ index $terms .key }}" href="{{ .href }}" rel="noreferrer"><span>{{ .title }}</span> <small>{{ .tool }}</small></a>
+  {{ end }}
+  {{/* Enter takes the first match. Keep the apps ahead of their specific tasks. */}}
+  {{ if $dinghies.choose }}
+    <a data-app="register" data-terms="book boat sailing session dinghies" href="{{ $dinghies.choose }}{{ if $packing }}&amp;via=kit{{ end }}" rel="noreferrer"><span>Reserve a dinghy</span> <small>Register</small></a>
+    <a data-app="register" data-terms="cancel booking dinghy boat" href="{{ $dinghies.list }}" rel="noreferrer"><span>My reservations</span> <small>Register</small></a>
   {{ end }}
   {{ if $public }}
     {{ with site.Params.club.registerURL }}

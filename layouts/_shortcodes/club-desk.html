@@ -1,4 +1,5 @@
 {{- $club := site.Params.club -}}
+{{- $dinghies := partial "club/dinghies.html" . -}}
 {{- $tasks := partial "club/tasks.html" . -}}
   {{ partial "club/visit-note.html" $tasks }}
   <nav class="sb-desk-links" aria-label="Club tasks">
@@ -13,6 +14,13 @@
   </nav>
   <section class="sb-quick" aria-labelledby="shortcuts">
     <h2 id="shortcuts">Quick starts</h2>
+    {{- if $dinghies.choose }}
+    <div>
+      <h3>Weekend sailing</h3>
+      <a href="{{ $dinghies.choose }}" rel="noreferrer">Reserve a dinghy</a>
+      <a href="{{ $dinghies.list }}" rel="noreferrer">My reservations</a>
+    </div>
+    {{- end }}
     {{- with $club.requestsURL }}
     <div id="hiring-the-clubroom">
       <h3>Clubroom enquiry</h3>
